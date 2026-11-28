@@ -81,6 +81,7 @@ pub mod saved_param; //module to save all the configuration information for the 
 pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
 pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
 pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
+mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
 
 //DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
 pub mod display;

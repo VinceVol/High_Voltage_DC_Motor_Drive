@@ -5,7 +5,6 @@ use defmt::info;
 use defmt_rtt as _;
 use embassy_embedded_hal::shared_bus::asynch::i2c::I2cDevice;
 use embassy_rp::gpio::{Input, Output};
-use hv_moto_coto::autotune::atune_btn_run;
 use hv_moto_coto::button::button_runner;
 use hv_moto_coto::display::display_runner;
 use hv_moto_coto::motor::run_motor;
@@ -63,7 +62,6 @@ async fn main(spawner: Spawner) {
         .unwrap(),
     );
     let _ = spawner.spawn(run_motor(flash_p).unwrap());
-    let _ = spawner.spawn(atune_btn_run(p.PIN_7, flash_p).unwrap());
 
     let _ = spawner.spawn(button_runner(knob_i2c).unwrap());
     let _ = spawner.spawn(display_runner(disp_i2c, flash_p).unwrap());

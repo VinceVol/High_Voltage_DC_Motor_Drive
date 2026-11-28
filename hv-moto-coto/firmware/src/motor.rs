@@ -96,7 +96,6 @@ pub async fn run_motor(
             // TODO -- FIX AUTOTUNE-----------------------------------------------
         }
 
-        //TODO move to sep fn----------------------------------------------------
         //Direction change reaction
         if let Some(new_dir_set) = DIR_REQ_SIG.try_take() {
             if new_dir_set == dir_stpt {
@@ -114,7 +113,6 @@ pub async fn run_motor(
             current_ticker.reset();
             speed_ticker.reset();
         }
-        //TODO move to sep fn----------------------------------------------------
 
         //React to whichever ticker is up next
         match select::select(speed_ticker.next(), current_ticker.next()).await {

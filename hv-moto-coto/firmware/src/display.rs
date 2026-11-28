@@ -33,6 +33,7 @@ use ssd1306::{
     I2CDisplayInterface, Ssd1306Async,
 };
 
+use crate::manual_tune::enter_man_tune_screen;
 use crate::saved_param::MotorMode;
 use crate::{
     bus_init::TwiDevice, button::ButtonSignal, safety::ControllerCond,
@@ -246,7 +247,7 @@ pub async fn enter_main_screen<'a, DI>(
 
 pub async fn enter_menu<'a, DI>(
     rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
-    _i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
+    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
     _safety_watch: &mut Receiver<'a, CriticalSectionRawMutex, ControllerCond, 5>,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<
@@ -307,6 +308,9 @@ pub async fn enter_menu<'a, DI>(
             match selected_value {
                 MenuOptions::Autotune => {
                     ControllerConfig::gen_floor_tbl(rpm_raw_watch, flash_mut).await;
+                }
+                MenuOptions::ManualTune => {
+                    enter_man_tune_screen(rpm_raw_watch, i_watch, display, flash_mut).await;
                 }
                 MenuOptions::SetManualAuto => adjust_manual_auto(display, flash_mut).await,
                 //if the set rpm range menu is selected the n pull up the adjstment screen and store
