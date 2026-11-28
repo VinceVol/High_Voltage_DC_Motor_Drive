@@ -13,16 +13,25 @@ use embassy_time::{Duration, Ticker};
 use signal_filters::{MedianFilter5, Pt2Filterf32, SignalFilter};
 
 use crate::{
-    AUTOTUNE_OVERRIDE, CHANGE_THRESHOLD, I_CORR_NUM, I_CORR_OFF, I_INTR, I_REF_RATE_US, I_WATCH,
-    MAX_SPINDLE_SPEED, MESA_MON_DEL_MS, MOTOR_MODE, RPM_REQ_WATCH, V_CORR_NUM, V_CORR_OFF,
-    V_REF_RATE_US, V_WATCH,
+    saved_param::ControllerConfig, CHANGE_THRESHOLD, FLASH_MUT_SIZE, I_CORR_NUM, I_CORR_OFF,
+    I_INTR, I_REF_RATE_US, I_WATCH, MESA_MON_DEL_MS, PWM_OVERRIDE, RPM_REQ_WATCH, V_CORR_NUM,
+    V_CORR_OFF, V_REF_RATE_US, V_WATCH,
 };
+use embassy_rp::{
+    flash::{Async, Flash},
+    peripherals::FLASH,
+};
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
 
 #[embassy_executor::task]
 pub async fn adc_runner(
     vol_sens_pin: Peri<'static, PIN_28>,
     mesa_com_pin: Peri<'static, PIN_27>,
     adc_p: Peri<'static, ADC>,
+    flash_mut: &'static Mutex<
+        CriticalSectionRawMutex,
+        Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+    >,
 ) {
     //ADC Peripheral setup
     bind_interrupts!(struct Irqs {
@@ -42,7 +51,7 @@ pub async fn adc_runner(
 
     //need to keep track of autotune to ignore the mesa inputs
     let mut autotune_enabled: bool = false;
-    let mut autotune_watch = AUTOTUNE_OVERRIDE.receiver().unwrap();
+    let mut autotune_watch = PWM_OVERRIDE.receiver().unwrap();
 
     //Current sense requires filtering
     let mut i_spike_filter = MedianFilter5::<f32>::new();
@@ -58,6 +67,11 @@ pub async fn adc_runner(
     let mut m_spike_filter = MedianFilter5::<f32>::new();
     let mut m_lowpass_filter = Pt2Filterf32::new();
     m_lowpass_filter.set_cutoff_frequency(70.0, (MESA_MON_DEL_MS as f32) / 1000000f32);
+
+    //Load flash parameters ahead of time as whenever they're changed the system reboots
+    // anyway
+    let motor_mode = ControllerConfig::load_mode(flash_mut).await;
+    let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
 
     //Check the adc at MESA_MON_DEL_MS frequency and if the voltage has changed past a given
     // threshold then send a updated speed to the REQ signal line
@@ -106,8 +120,9 @@ pub async fn adc_runner(
             }
             Either3::Third(_) => {
                 //If you;re in manual mode then skip reading/ sending this adc info
-                if !MOTOR_MODE.load(core::sync::atomic::Ordering::Relaxed) {
-                    continue;
+                match motor_mode {
+                    crate::saved_param::MotorMode::Manual => continue,
+                    _ => (),
                 }
                 //check if autotune has been updated
                 if let Some(new_tune) = autotune_watch.try_changed() {
@@ -128,10 +143,7 @@ pub async fn adc_runner(
                         if (good_v as i16 - last_set_pnt as i16).abs() > CHANGE_THRESHOLD {
                             last_set_pnt = good_v;
                             RPM_REQ_WATCH.sender().send(
-                                ((MAX_SPINDLE_SPEED.load(core::sync::atomic::Ordering::Relaxed)
-                                    as u64
-                                    * filtered_voltage as u64)
-                                    / 4095u64) as u16,
+                                ((max_speed as u64 * filtered_voltage as u64) / 4095u64) as u16,
                             );
                         }
                         // info!("raw_req_v: {}, filt v: {}", good_v, filtered_voltage);

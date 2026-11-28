@@ -16,7 +16,6 @@ panic-probe = { version = "0.3", features = ["print-defmt"] }
 embassy-executor = { version = "0.10.0", features = ["executor-thread", "platform-cortex-m"] }
 embassy-rp = { version = "0.10.0", features = ["_rp235x", "critical-section-impl", "rp235xa", "time-driver"] }
 embassy-time = "0.5.1"
-cyw43 = "0.7.0"
 static_cell = "2.1.1"
 embassy-sync = { version = "0.8.0", features = ["defmt"] }
 embassy-futures = { version = "0.1.2", features = ["defmt"] }
@@ -28,7 +27,6 @@ embedded-graphics = { version = "0.8.2", features = ["defmt"] }
 ssd1306 = { version = "0.10.0", features = ["async"] }
 embassy-embedded-hal = { version = "0.6.0", features = ["defmt", "time"] }
 modulino = { path = "../../../modulino-rs", features = ["async"] }
-emb_txt_hndlr = { path = "../../../emb_txt_hndlr"}
 embedded-menu = "0.7.0"
 heapless = "0.9.4"
 display-interface = "0.5.0"

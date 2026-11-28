@@ -11,9 +11,14 @@ use embassy_rp::{
 use embassy_time::Instant;
 
 use crate::{
-    roll_current::RollingCurrent, I_CORR_OFF, I_WATCH, MAX_CURRENT_MA, PWM_WATCH, RPM_FILT_WATCH,
-    SAFETY_WATCH, V_WATCH,
+    roll_current::RollingCurrent, saved_param::ControllerConfig, FLASH_MUT_SIZE, I_CORR_OFF,
+    I_WATCH, PWM_WATCH, RPM_FILT_WATCH, SAFETY_WATCH, V_WATCH,
 };
+use embassy_rp::{
+    flash::{Async, Flash},
+    peripherals::FLASH,
+};
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
 
 #[derive(Clone, Copy)]
 pub enum ControllerCond {
@@ -86,7 +91,13 @@ const STALL_RPM: u16 = 20;
 // const STALL_PWM: u16 = 100;
 // const HALL_ERR_CNT_THRESH: u8 = 4; //how many filtered rpm reads can return an error before we throw flag
 #[embassy_executor::task]
-pub async fn are_we_safe(q5_en: Peri<'static, PIN_20>) {
+pub async fn are_we_safe(
+    q5_en: Peri<'static, PIN_20>,
+    flash_mut: &'static Mutex<
+        CriticalSectionRawMutex,
+        Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+    >,
+) {
     let mut i_watch = I_WATCH.receiver().unwrap();
     let mut v_watch = V_WATCH.receiver().unwrap();
     let mut rpm_watch = RPM_FILT_WATCH.receiver().unwrap();
@@ -129,6 +140,10 @@ pub async fn are_we_safe(q5_en: Peri<'static, PIN_20>) {
     }
     //CAP PRE CHARGE -------------------------------------------------------------
 
+    //Load flash parameters ahead of time as whenever they're changed the system reboots
+    // anyway
+    let max_i = ControllerConfig::load_max_i(flash_mut).await;
+
     let mut _cur_pwm = pwm_watch.get().await;
     let mut _cur_rpm = STALL_RPM + 1;
     let mut _hall_error_cnt = 0;
@@ -144,9 +159,7 @@ pub async fn are_we_safe(q5_en: Peri<'static, PIN_20>) {
         .await
         {
             embassy_futures::select::Either4::First(_) => {
-                if curr_roll.mean()
-                    > MAX_CURRENT_MA.load(core::sync::atomic::Ordering::Relaxed) as f32
-                {
+                if curr_roll.mean() > max_i as f32 {
                     SAFETY_WATCH
                         .sender()
                         .send(ControllerCond::NG(ControllerError::CurrentOOR));

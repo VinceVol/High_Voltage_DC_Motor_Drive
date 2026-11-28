@@ -10,7 +10,6 @@ use hv_moto_coto::button::button_runner;
 use hv_moto_coto::display::display_runner;
 use hv_moto_coto::motor::run_motor;
 use hv_moto_coto::safety::{are_we_safe, be_safe};
-use hv_moto_coto::saved_param::ControllerConfig;
 use hv_moto_coto::{adc_runner, mesa};
 use panic_probe as _;
 
@@ -32,9 +31,6 @@ async fn main(spawner: Spawner) {
     info!("I2C initialized on RP2350!");
     let flash_p = flash_init(p.FLASH, p.DMA_CH2);
 
-    //Initialize all the relavent atomics based on flash mem
-    ControllerConfig::init_atomics(flash_p).await;
-
     //IMPORTANT -- Layout screwup means all these pins need to be useless inputs --IMPORTANT
     let _gp16 = Input::new(p.PIN_16, embassy_rp::gpio::Pull::None);
     let _gp17 = Input::new(p.PIN_17, embassy_rp::gpio::Pull::None);
@@ -49,10 +45,10 @@ async fn main(spawner: Spawner) {
     // let mut led = Output::new(p.PIN_20, Level::Low);
     let _ = spawner.spawn(run_hall(p.PIN_6.into()).unwrap());
     info!("Hall sense initiated");
-    let _ = spawner.spawn(adc_runner::adc_runner(p.PIN_28, p.PIN_27, p.ADC).unwrap());
+    let _ = spawner.spawn(adc_runner::adc_runner(p.PIN_28, p.PIN_27, p.ADC, flash_p).unwrap());
     info!("adc runner initiated");
     let _ = spawner.spawn(be_safe(p.PIN_9, p.PIN_1).unwrap());
-    let _ = spawner.spawn(are_we_safe(p.PIN_20).unwrap());
+    let _ = spawner.spawn(are_we_safe(p.PIN_20, flash_p).unwrap());
     let _ = spawner.spawn(mesa::read_mesa_dir(p.PIN_0).unwrap());
     info!("mesa read direction pin initiated");
     let _ = spawner.spawn(

@@ -10,9 +10,9 @@ use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, w
 use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
-    autotune::PidConfig, pwm::Direction, speed_sense::HallRpm, DIR_REQ_SIG, DIR_WATCH,
-    FLASH_MUT_SIZE, I_REF_RATE_US, I_WATCH, MAX_CURRENT_MA, MAX_SPINDLE_SPEED, MOT_LOOP_EN,
-    PWM_WATCH, RPM_BFR_DIR_SWTCH, RPM_FILT_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
+    pwm::Direction, saved_param::ControllerConfig, speed_sense::HallRpm, DIR_REQ_SIG, DIR_WATCH,
+    FLASH_MUT_SIZE, I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH,
+    RPM_FILT_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
 };
 
 #[embassy_executor::task]
@@ -34,6 +34,7 @@ pub async fn run_motor(
     let mut current_ticker = Ticker::every(Duration::from_micros(I_REF_RATE_US)); //PID Refresh Rate current loop
     let mut target_current_norm = 0.0;
     let mut current_pid_output = 0.0;
+    let max_i = ControllerConfig::load_max_i(flash_mut).await;
 
     //rpm/speed
     let mut rpm_stpt: u16 = 0; //Representing the rpm goal
@@ -41,31 +42,20 @@ pub async fn run_motor(
     let mut rpm = 0; //Tacking speed measurement pulling from RPM_FILT_WATCH
     let mut speed_ticker = Ticker::every(Duration::from_millis(RPM_REF_RATE_MS)); //PID Refresh Rate speed loop
     let mut rpm_stpnt_watch = RPM_REQ_WATCH.receiver().unwrap();
+    let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
 
     //pwm output
     let mut prev_pwm_out = 0; //PID Loop output each cycle
 
     //AUTOTUNE
     //load up the flash saved autotune parameters
-    let pid_conf = PidConfig::load(flash_mut).await.unwrap();
     let mut mot_en = true; //Watch the motor enabled signal as autotune may need to own the pwm
     let mut feed_forward = 0; //The lowest rpm we should output, based on the lookup table
 
     //Load the parameters into the current/speed pid helper struct
-    let mut current_pid = Pid {
-        kp: 1.5,
-        ki: 75.0,
-        kd: 0.0,
-        integral: 0.0,
-        prev_error: 0.0,
-    };
-    let mut speed_pid = Pid {
-        kp: 2.0,
-        ki: 1.0,
-        kd: 0.0,
-        integral: 0.0,
-        prev_error: 0.0,
-    };
+    let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
+    let mut speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
+    let (floor_rpm, floor_pwm) = ControllerConfig::load_floor_table(flash_mut).await;
 
     loop {
         //check to make sure the autotune doesn't need the pwm signal
@@ -89,11 +79,7 @@ pub async fn run_motor(
             rpm_stpt = new_rpm_set;
 
             //Feed Forward update based on autotune interpolation
-            feed_forward = interpolate::<u16, i32, 24>(
-                &pid_conf.floor_table_rpm,
-                &pid_conf.floor_table_pwm,
-                rpm_stpt,
-            );
+            feed_forward = interpolate::<u16, i32, 24>(&floor_rpm, &floor_pwm, rpm_stpt);
 
             // TODO -- FIX AUTOTUNE-----------------------------------------------
             //Update P and I components of motor_pid based on autotune interpolation
@@ -137,10 +123,8 @@ pub async fn run_motor(
                 if let Some(HallRpm::Good(new_rpm)) = rpm_watch.try_get() {
                     rpm = new_rpm;
                 }
-                let norm_rpm_stpnt = rpm_stpt as f32
-                    / MAX_SPINDLE_SPEED.load(core::sync::atomic::Ordering::Relaxed) as f32;
-                let norm_rpm = rpm as f32
-                    / MAX_SPINDLE_SPEED.load(core::sync::atomic::Ordering::Relaxed) as f32;
+                let norm_rpm_stpnt = rpm_stpt as f32 / max_speed as f32;
+                let norm_rpm = rpm as f32 / max_speed as f32;
 
                 //update pwm based on rpm and setpnt /normalize at the same time
                 target_current_norm = speed_pid
@@ -173,8 +157,7 @@ pub async fn run_motor(
                 if let Some(new_current) = i_watch.try_changed() {
                     current = new_current;
                 }
-                let current_measured_norm =
-                    current / (MAX_CURRENT_MA.load(core::sync::atomic::Ordering::Relaxed) as f32);
+                let current_measured_norm = current / (max_i as f32);
 
                 current_pid_output = current_pid.update(
                     target_current_norm,
@@ -212,7 +195,7 @@ async fn change_directions<'a>(
     new_direction: Direction,
     rpm_watch: &mut Receiver<'a, CriticalSectionRawMutex, HallRpm, 100>,
 ) {
-    let mut rpm = MAX_SPINDLE_SPEED.load(core::sync::atomic::Ordering::Relaxed);
+    let mut rpm = RPM_BFR_DIR_SWTCH + 100;
     //Turn motor off before switching
     PWM_WATCH.sender().send(0);
     while rpm > RPM_BFR_DIR_SWTCH {
@@ -229,12 +212,12 @@ async fn change_directions<'a>(
 }
 
 pub struct Pid {
-    kp: f32,
-    ki: f32,
-    kd: f32,
+    pub kp: f32,
+    pub ki: f32,
+    pub kd: f32,
 
-    integral: f32,
-    prev_error: f32,
+    pub integral: f32,
+    pub prev_error: f32,
 }
 
 impl Pid {

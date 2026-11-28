@@ -3,7 +3,7 @@
 use embassy_futures::select::{select, Either};
 use embassy_rp::{gpio::Input, peripherals::PIN_0, Peri};
 
-use crate::{AUTOTUNE_OVERRIDE, DIR_REQ_SIG};
+use crate::{DIR_REQ_SIG, PWM_OVERRIDE};
 
 #[embassy_executor::task]
 pub async fn read_mesa_dir(dir_set: Peri<'static, PIN_0>) {
@@ -11,7 +11,7 @@ pub async fn read_mesa_dir(dir_set: Peri<'static, PIN_0>) {
 
     //need to keep track of autotune to ignore the mesa inputs
     let mut autotune_enabled: bool = false;
-    let mut autotune_watch = AUTOTUNE_OVERRIDE.receiver().unwrap();
+    let mut autotune_watch = PWM_OVERRIDE.receiver().unwrap();
     loop {
         //If new autotune setting arrives or mesa input changes then act on it
         match select(dir_in.wait_for_any_edge(), autotune_watch.changed()).await {

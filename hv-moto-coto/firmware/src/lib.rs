@@ -1,6 +1,6 @@
 #![no_std]
 
-use core::sync::atomic::{AtomicBool, AtomicU16, AtomicU32};
+use core::sync::atomic::{AtomicU16, AtomicU32};
 
 use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
@@ -67,12 +67,6 @@ pub mod mesa;
 pub static CHANGE_THRESHOLD: i16 = 150; //Assuming the voltage output is imperfect out of the mesa, what's the threshold
 pub static MESA_MON_DEL_MS: u64 = 50; //how often should we even check the mesa board outputs
 
-//Autotune -- Want to use a lookup table to get close to the requested speed and obviously tune the PID perameters to prevent oscillations but promote fast response
-pub mod autotune;
-pub static AUTOTUNE_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
-pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
-pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
-
 //FLASH --------------------------------------------------------------------
 //We created the variable CONFIG_START in the memory.x file to call out the memory location of the PID config
 // its unsafe as we're telling rust to trust that CONFIG_START exists
@@ -81,6 +75,12 @@ unsafe extern "C" {
 }
 pub static FLASH_MUT_SIZE: usize = 2048 * 1024; //The allocated space for all saved variables
 pub mod saved_param; //module to save all the configuration information for the controller
+
+//Autotune -- Want to use a lookup table to get close to the requested speed and obviously tune the PID perameters to prevent oscillations but promote fast response
+// pub mod autotune;
+pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
+pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
+pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
 
 //DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
 pub mod display;

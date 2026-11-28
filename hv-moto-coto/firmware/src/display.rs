@@ -245,7 +245,7 @@ pub async fn enter_main_screen<'a, DI>(
 }
 
 pub async fn enter_menu<'a, DI>(
-    _rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
+    rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
     _i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
     _safety_watch: &mut Receiver<'a, CriticalSectionRawMutex, ControllerCond, 5>,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
@@ -305,54 +305,37 @@ pub async fn enter_menu<'a, DI>(
         if selected != selected_value {
             selected_value = selected;
             match selected_value {
-                MenuOptions::SetManualAuto => {
-                    todo!();
+                MenuOptions::Autotune => {
+                    ControllerConfig::gen_floor_tbl(rpm_raw_watch, flash_mut).await;
                 }
+                MenuOptions::SetManualAuto => adjust_manual_auto(display, flash_mut).await,
                 //if the set rpm range menu is selected the n pull up the adjstment screen and store
                 // its returned vale into the MAX_SPINDLE_SPEED mutex
-                MenuOptions::SetRpmRange => ControllerConfig::store_max_rpm(
-                    adjust_screen(
-                        "--Max RPM Set--",
-                        ControllerConfig::load_max_rpm(flash_mut).await as f32,
-                        display,
+                MenuOptions::SetRpmRange => {
+                    ControllerConfig::store_max_rpm(
+                        adjust_screen(
+                            "--Max RPM Set--",
+                            ControllerConfig::load_max_rpm(flash_mut).await as f32,
+                            display,
+                        )
+                        .await as u16,
+                        flash_mut,
                     )
-                    .await as u16,
-                    flash_mut,
-                ),
-                MenuOptions::SetIRange => MAX_CURRENT_MA.store(
-                    adjust_screen(
-                        "--Max mA Set--",
-                        MAX_CURRENT_MA.load(core::sync::atomic::Ordering::Relaxed) as f32,
-                        display,
+                    .await
+                }
+                MenuOptions::SetIRange => {
+                    ControllerConfig::store_max_i(
+                        adjust_screen(
+                            "--Max RPM Set--",
+                            ControllerConfig::load_max_i(flash_mut).await as f32,
+                            display,
+                        )
+                        .await as u16,
+                        flash_mut,
                     )
-                    .await as u16,
-                    core::sync::atomic::Ordering::Relaxed,
-                ),
+                    .await
+                }
                 MenuOptions::GoBack => {
-                    //our opportunity to save all the menu changes to the flash and restart everything
-
-                    //We want to modify the controller configuration in this menu so we can start with the
-                    // current one loaded up
-                    let mut current_config = ControllerConfig::load(flash_mut).await.unwrap();
-
-                    //Update PID parameters
-                    // TODO
-
-                    //Update operating ranges
-                    current_config.max_rpm =
-                        MAX_SPINDLE_SPEED.load(core::sync::atomic::Ordering::Relaxed);
-                    current_config.max_current_ma =
-                        MAX_CURRENT_MA.load(core::sync::atomic::Ordering::Relaxed);
-
-                    //Update manual vs auto mode
-                    if MOTOR_MODE.load(core::sync::atomic::Ordering::Relaxed) {
-                        current_config.man_mod = 1;
-                    } else {
-                        current_config.man_mod = 0;
-                    }
-
-                    //Save all new parameters
-                    current_config.save(flash_mut).await.unwrap();
                     return;
                 }
                 _ => (),
@@ -361,7 +344,6 @@ pub async fn enter_menu<'a, DI>(
     }
 }
 
-//TODO Refactor this to be any single number adjustment screen, make our lives easier
 // Adjust some value and return the new value screen
 pub async fn adjust_screen<DI>(
     adjusting_str: &'static str,
@@ -412,5 +394,63 @@ where
         }
         main_buf.clear();
         let _ = write(&mut main_buf, format_args!("{}", last_value));
+    }
+}
+
+pub async fn adjust_manual_auto<DI>(
+    display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
+    flash_mut: &'static Mutex<
+        CriticalSectionRawMutex,
+        Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+    >,
+) where
+    DI: display_interface::AsyncWriteOnlyDataCommand,
+{
+    //Big number showing the value we're adjusting
+    let main_style = MonoTextStyleBuilder::new()
+        .font(&FONT_10X20)
+        .text_color(BinaryColor::On)
+        .build();
+    let mut main_buf: String<24> = String::new();
+
+    //Sub text reminder user what's being adjusted
+    let mini_style = MonoTextStyleBuilder::new()
+        .font(&FONT_6X12)
+        .text_color(BinaryColor::On)
+        .build();
+
+    let mut last_value = ControllerConfig::load_mode(flash_mut).await;
+
+    loop {
+        //Refresh display ---------------------------
+        display.clear_buffer();
+        let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
+            .draw(display);
+        let _ = Text::with_baseline(
+            "Adjusting Mode",
+            Point::zero(),
+            mini_style,
+            Baseline::Bottom,
+        )
+        .draw(display);
+        display.flush().await.unwrap();
+        //Refresh display ---------------------------
+
+        match BUTTON_SIGNAL.wait().await {
+            //Long press sets the value and goes back to main menu
+            ButtonSignal::LongPress => {
+                return;
+            }
+            //IF the motor is in manual mode the setpoing is set within this loop
+            ButtonSignal::GoRight => {
+                last_value.swap();
+            }
+            ButtonSignal::GoLeft => {
+                last_value.swap();
+            }
+            _ => (),
+        }
+        main_buf.clear();
+        let _ = write(&mut main_buf, format_args!("{}", last_value.print()));
     }
 }
