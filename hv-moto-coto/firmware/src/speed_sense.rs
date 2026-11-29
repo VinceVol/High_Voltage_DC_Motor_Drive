@@ -102,7 +102,7 @@ impl HallSense {
                 if last_cur < CURR_DRAW_THRESH_FOR_ZERO {
                     return HallRpm::Good(0);
                 }
-                defmt::info!("RPM STALLED: {}", self.speed_list);
+                // defmt::info!("RPM STALLED: {}", self.speed_list);
                 return HallRpm::Stall;
             }
 
@@ -111,7 +111,7 @@ impl HallSense {
                 if last_cur < CURR_DRAW_THRESH_FOR_ZERO {
                     return HallRpm::Good(0);
                 }
-                defmt::info!("RPM STALLED: {}", self.speed_list);
+                // defmt::info!("RPM STALLED: {}", self.speed_list);
                 return HallRpm::Stall;
             }
 
@@ -128,7 +128,7 @@ impl HallSense {
                 match extract_rpm(self.speed_list) {
                     Ok(rpm) => return HallRpm::Good(rpm),
                     Err(e) => {
-                        defmt::info!("RPM RETURNED BAD {}", e);
+                        // defmt::info!("RPM RETURNED BAD {}", e);
                         return HallRpm::Bad(e);
                     }
                 }

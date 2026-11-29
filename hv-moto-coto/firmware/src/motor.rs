@@ -69,6 +69,7 @@ pub async fn run_motor(
 
         //Don't let motor_en block the rest of the firmware
         if !mot_en {
+            // defmt::info!("Motor loop disabled!");
             Timer::after_secs(1).await; //yield for a while
             continue;
         }
@@ -185,7 +186,6 @@ pub async fn run_motor(
 
         //Send that pwm to the pin
         PWM_WATCH.sender().send(prev_pwm_out as u16);
-        // PWM_WATCH.sender().send(300u16);
     }
 }
 

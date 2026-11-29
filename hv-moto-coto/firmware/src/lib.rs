@@ -49,7 +49,7 @@ pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Wat
 //ADC Pins -- need to be checked together -- Current/Voltage/mesa stpt sense
 pub mod adc_runner;
 // Current sense TMCS1126B4
-pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //Current Sense
+pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 10> = Watch::new(); //Current Sense
 pub static I_CORR_NUM: f32 = 100.0; //Correction factor for the current sense 100mv/A
 pub static I_CORR_OFF: Mutex<CriticalSectionRawMutex, f32> = Mutex::new(1650f32); //Current offset from zero in the current sense loop. Calibrate when motor off
 pub static I_DEL_MS: u64 = 50; //how often should we even check the current
@@ -81,7 +81,7 @@ pub mod saved_param; //module to save all the configuration information for the 
 pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
 pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
 pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
-mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
+pub mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
 
 //DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
 pub mod display;

@@ -85,9 +85,7 @@ pub async fn adc_runner(
                 // 3300mV/2 comes from TMCS chip reading 0Amps on center we use I_CORR_OFF as we
                 // zero things out on boot but it should be pretty close to 1.65v
                 // (mv-3300mV/2)*(A/mv)*(1000 mA/A) = mA
-                let raw_current = ((adc_to_mv * (good_v as f32) - *I_CORR_OFF.lock().await)
-                    / I_CORR_NUM)
-                    * 1000f32; //mA
+                let raw_current = ((adc_to_mv * (good_v as f32) - 1650f32) / I_CORR_NUM) * 1000f32; //mA
 
                 //TODO --remove later let raw_current = (I_CORR_NUM * good_v as f32) / 4095f32 + *I_CORR_OFF.lock().await;
 

@@ -8,11 +8,11 @@ use embassy_rp::{
     peripherals::{PIN_1, PIN_20, PIN_9},
     Peri,
 };
-use embassy_time::Instant;
+use embassy_time::{Instant, Timer};
 
 use crate::{
     roll_current::RollingCurrent, saved_param::ControllerConfig, FLASH_MUT_SIZE, I_CORR_OFF,
-    I_WATCH, PWM_WATCH, RPM_FILT_WATCH, SAFETY_WATCH, V_WATCH,
+    I_WATCH, PWM_WATCH, RPM_RAW_WATCH, SAFETY_WATCH, V_WATCH,
 };
 use embassy_rp::{
     flash::{Async, Flash},
@@ -100,15 +100,16 @@ pub async fn are_we_safe(
 ) {
     let mut i_watch = I_WATCH.receiver().unwrap();
     let mut v_watch = V_WATCH.receiver().unwrap();
-    let mut rpm_watch = RPM_FILT_WATCH.receiver().unwrap();
+    let mut rpm_watch = RPM_RAW_WATCH.receiver().unwrap();
     let mut pwm_watch = PWM_WATCH.receiver().unwrap();
 
     let mut error_state = false; //Keep track of whether we're in a emergency state
 
     //ZERO CURRENT SENSE
     let mut curr_roll: RollingCurrent<20> = RollingCurrent::fill(&mut i_watch).await;
-    curr_roll.wait_till_steady(0.01, &mut i_watch).await;
-    *I_CORR_OFF.lock().await -= curr_roll.mean();
+    curr_roll.wait_till_steady(10.0, &mut i_watch).await;
+    // *I_CORR_OFF.lock().await += curr_roll.mean();
+    *I_CORR_OFF.lock().await = 1650.0;
     //ZERO CURRENT SENSE
 
     //CAP PRE CHARGE -------------------------------------------------------------
@@ -122,6 +123,7 @@ pub async fn are_we_safe(
     SAFETY_WATCH.sender().send(ControllerCond::Wait);
     let mut v;
     loop {
+        defmt::info!("WATCHING CAP VOLTAGE");
         v = v_watch.changed().await;
         defmt::info!("The current precharge voltage = {}", v);
 
@@ -144,7 +146,7 @@ pub async fn are_we_safe(
     // anyway
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
 
-    let mut _cur_pwm = pwm_watch.get().await;
+    let mut cur_pwm = pwm_watch.get().await;
     let mut _cur_rpm = STALL_RPM + 1;
     let mut _hall_error_cnt = 0;
 
@@ -180,21 +182,17 @@ pub async fn are_we_safe(
                     error_state = true;
                 }
             }
-            embassy_futures::select::Either4::Third(new_rpm) => match new_rpm {
-                crate::speed_sense::HallRpm::Good(rpm) => {
-                    _cur_rpm = rpm;
-                    _hall_error_cnt = 0;
-                }
-                crate::speed_sense::HallRpm::Stall => {
+            embassy_futures::select::Either4::Third(new_rpm) => {
+                if new_rpm < STALL_RPM && cur_pwm > 100 {
                     SAFETY_WATCH
                         .sender()
                         .send(ControllerCond::NG(ControllerError::Stall));
                     error_state = true;
                 }
-                _ => _hall_error_cnt += 1,
-            },
+            }
             embassy_futures::select::Either4::Fourth(new_pwm) => {
-                _cur_pwm = new_pwm;
+                cur_pwm = new_pwm;
+                Timer::after_millis(100).await; //Let the controller react before interpreting results
             }
         }
     }

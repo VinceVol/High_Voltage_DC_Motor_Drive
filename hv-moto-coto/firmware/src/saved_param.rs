@@ -272,9 +272,11 @@ impl ControllerConfig {
             Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
         >,
     ) {
+        defmt::info!("A");
         //pull the current config
         let mut current_config = Self::load(flash_mut).await.unwrap();
 
+        defmt::info!("B");
         //disable pid controlled motor loop
         MOT_LOOP_EN.signal(false);
         Timer::after_secs(1).await; // give the motor loop time to fully shut down
@@ -283,6 +285,7 @@ impl ControllerConfig {
         let mut max_pwm = 0;
         for pwm in (0..100).map(|i| (1000 as f64 * i as f64 / (FLOOR_TBL_CNT as f64 - 1.0)) as u16)
         {
+            defmt::info!("Sending pwm {}", pwm);
             PWM_WATCH.sender().send(pwm);
             Timer::after(Duration::from_millis(50)).await; //short pause to allow controller to react
 

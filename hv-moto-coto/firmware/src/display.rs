@@ -10,6 +10,7 @@ use embassy_rp::{
     peripherals::FLASH,
 };
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
+use embassy_time::{Duration, Ticker};
 use embedded_graphics::{
     geometry::Point,
     mono_font::{
@@ -92,7 +93,7 @@ pub async fn display_runner(
 }
 pub async fn enter_main_screen<'a, DI>(
     rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
-    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
+    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
     safety_watch: &mut Receiver<'a, CriticalSectionRawMutex, ControllerCond, 5>,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<
@@ -114,10 +115,13 @@ pub async fn enter_main_screen<'a, DI>(
         .font(&FONT_6X12)
         .text_color(BinaryColor::On)
         .build();
+    let mini_y = main_style.font.character_size.height as i32 + 2;
+    let mini_pos = Point::new(0, mini_y);
     let mut mini_buf: String<24> = String::new();
 
     //Use selected screen to know what to upload to the buf
     let mut selected_screen = ScreenOptions::Rpm;
+    let mut refresh_ticker = Ticker::every(Duration::from_millis(400)); //Display min refresh rate 24HZ
 
     let mut last_rpm = 0;
     let mut last_rpm_stpt = 0;
@@ -135,26 +139,21 @@ pub async fn enter_main_screen<'a, DI>(
         display.clear_buffer();
         let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
             .draw(display);
-        let _ = Text::with_baseline(
-            mini_buf.as_str(),
-            Point::zero(),
-            mini_style,
-            Baseline::Bottom,
-        )
-        .draw(display);
+        let _ = Text::with_baseline(mini_buf.as_str(), mini_pos, mini_style, Baseline::Top)
+            .draw(display);
         display.flush().await.unwrap();
         //Refresh display ---------------------------
 
         //Check for inputs or new rpm data
         match select3(
-            rpm_raw_watch.changed(),
+            refresh_ticker.next(),
             BUTTON_SIGNAL.wait(),
             safety_watch.changed(),
         )
         .await
         {
-            Either3::First(new_rpm) => {
-                last_rpm = new_rpm;
+            Either3::First(_) => {
+                last_rpm = rpm_raw_watch.get().await;
                 last_current = i_watch.get().await;
             }
             Either3::Second(btn) => {
@@ -180,16 +179,20 @@ pub async fn enter_main_screen<'a, DI>(
                         reboot(0x00, 50, 0, 0);
                     }
                     ButtonSignal::SingleClick => {
+                        match selected_screen {
+                            ScreenOptions::Error => SAFETY_WATCH.sender().send(ControllerCond::Ok),
+                            _ => (),
+                        }
                         selected_screen = match selected_screen {
                             ScreenOptions::Rpm => ScreenOptions::Current,
                             ScreenOptions::Current => ScreenOptions::Rpm,
-                            ScreenOptions::Error => ScreenOptions::Error,
+                            ScreenOptions::Error => ScreenOptions::Rpm,
                         }
                     }
                     //IF the motor is in manual mode the setpoing is set within this loop
                     ButtonSignal::GoRight => match current_mode {
                         MotorMode::Manual => {
-                            last_rpm_stpt += 20;
+                            last_rpm_stpt += 50;
                             last_rpm_stpt = last_rpm_stpt.clamp(0, current_max_rpm);
                             RPM_REQ_WATCH.sender().send(last_rpm_stpt);
                         }
@@ -197,8 +200,9 @@ pub async fn enter_main_screen<'a, DI>(
                     },
                     ButtonSignal::GoLeft => match current_mode {
                         MotorMode::Manual => {
-                            last_rpm_stpt -= 20;
-                            last_rpm_stpt = last_rpm_stpt.clamp(0, current_max_rpm);
+                            if last_rpm_stpt >= 50 {
+                                last_rpm_stpt -= 50;
+                            }
                             RPM_REQ_WATCH.sender().send(last_rpm_stpt);
                         }
                         _ => (),
@@ -231,14 +235,14 @@ pub async fn enter_main_screen<'a, DI>(
                 );
                 let _ = write(
                     &mut mini_buf,
-                    format_args!("Max Current:{} Amps", current_max_i,),
+                    format_args!("Max I:{:.3} Amps", current_max_i as f32 / 1000f32,),
                 );
             }
             ScreenOptions::Error => {
                 main_buf.clear();
                 mini_buf.clear();
                 if let ControllerCond::NG(error) = last_cond {
-                    let _ = write(&mut main_buf, format_args!("ERROR: {}", error.as_msg()));
+                    let _ = write(&mut main_buf, format_args!("{}", error.as_msg()));
                 }
             }
         }
@@ -247,7 +251,7 @@ pub async fn enter_main_screen<'a, DI>(
 
 pub async fn enter_menu<'a, DI>(
     rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
-    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
+    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
     _safety_watch: &mut Receiver<'a, CriticalSectionRawMutex, ControllerCond, 5>,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<
@@ -364,21 +368,25 @@ where
         .build();
     let mut main_buf: String<24> = String::new();
 
-    //Sub text reminder user what's being adjusted
+    //Sub text marking the rpm setpoint and current max
     let mini_style = MonoTextStyleBuilder::new()
         .font(&FONT_6X12)
         .text_color(BinaryColor::On)
         .build();
+    let mini_y = main_style.font.character_size.height as i32 + 2;
+    let mini_pos = Point::new(0, mini_y);
 
     let mut last_value = starting_value;
 
     loop {
         //Refresh display ---------------------------
+        main_buf.clear();
+        let _ = write(&mut main_buf, format_args!("{}", last_value));
         display.clear_buffer();
         let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
             .draw(display);
-        let _ = Text::with_baseline(adjusting_str, Point::zero(), mini_style, Baseline::Bottom)
-            .draw(display);
+        let _ =
+            Text::with_baseline(adjusting_str, mini_pos, mini_style, Baseline::Top).draw(display);
         display.flush().await.unwrap();
         //Refresh display ---------------------------
 
@@ -389,15 +397,13 @@ where
             }
             //IF the motor is in manual mode the setpoing is set within this loop
             ButtonSignal::GoRight => {
-                last_value += 20f32;
+                last_value += 50f32;
             }
             ButtonSignal::GoLeft => {
-                last_value -= 20f32;
+                last_value -= 50f32;
             }
             _ => (),
         }
-        main_buf.clear();
-        let _ = write(&mut main_buf, format_args!("{}", last_value));
     }
 }
 
@@ -427,6 +433,8 @@ pub async fn adjust_manual_auto<DI>(
 
     loop {
         //Refresh display ---------------------------
+        main_buf.clear();
+        let _ = write(&mut main_buf, format_args!("{}", last_value.print()));
         display.clear_buffer();
         let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
             .draw(display);
@@ -443,6 +451,7 @@ pub async fn adjust_manual_auto<DI>(
         match BUTTON_SIGNAL.wait().await {
             //Long press sets the value and goes back to main menu
             ButtonSignal::LongPress => {
+                ControllerConfig::store_mode(last_value, flash_mut).await;
                 return;
             }
             //IF the motor is in manual mode the setpoing is set within this loop
@@ -454,7 +463,5 @@ pub async fn adjust_manual_auto<DI>(
             }
             _ => (),
         }
-        main_buf.clear();
-        let _ = write(&mut main_buf, format_args!("{}", last_value.print()));
     }
 }

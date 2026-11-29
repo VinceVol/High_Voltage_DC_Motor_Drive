@@ -19,7 +19,7 @@ impl<const N: usize> defmt::Format for RollingCurrent<N> {
 }
 
 impl<'a, const N: usize> RollingCurrent<N> {
-    pub async fn fill(i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>) -> Self {
+    pub async fn fill(i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>) -> Self {
         let mut buffer: [f32; N] = [0.0; N];
         let mut ii = 0;
         loop {
@@ -32,7 +32,7 @@ impl<'a, const N: usize> RollingCurrent<N> {
             ii += 1;
         }
     }
-    pub async fn update(&mut self, i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>) {
+    pub async fn update(&mut self, i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>) {
         self.buffer.rotate_left(1);
         self.buffer[self.buffer.len() - 1] = i_watch.changed().await;
     }
@@ -53,7 +53,7 @@ impl<'a, const N: usize> RollingCurrent<N> {
     pub async fn wait_till_steady(
         &mut self,
         threshold: f32,
-        i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
+        i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
     ) {
         loop {
             self.update(i_watch).await;
@@ -67,7 +67,7 @@ impl<'a, const N: usize> RollingCurrent<N> {
     pub async fn wait_ms(
         &mut self,
         milli: u64,
-        i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 5>,
+        i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
     ) {
         let timer = Instant::now();
         while timer.elapsed().as_millis() < milli {
