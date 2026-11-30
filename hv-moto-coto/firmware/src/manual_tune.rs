@@ -4,46 +4,28 @@ use core::sync::atomic::Ordering::Relaxed;
 
 use defmt::Format;
 use embassy_futures::select::{self, select, Either};
-use embassy_rp::rom_data::reboot;
 use embassy_rp::{
     flash::{Async, Flash},
     peripherals::FLASH,
 };
-use embassy_sync::signal::Signal;
 use embassy_sync::watch::Watch;
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
 use embassy_time::{Duration, Instant, Ticker, Timer};
 use embedded_graphics::mono_font::iso_8859_1::FONT_5X8;
-use embedded_graphics::mono_font::iso_8859_3::FONT_7X14;
-use embedded_graphics::mono_font::iso_8859_9::FONT_8X13;
 use embedded_graphics::{
     geometry::Point,
-    mono_font::{
-        ascii::{FONT_10X20, FONT_8X13_ITALIC},
-        iso_8859_1::{FONT_4X6, FONT_6X12},
-        MonoTextStyleBuilder,
-    },
+    mono_font::MonoTextStyleBuilder,
     pixelcolor::BinaryColor,
     text::{Baseline, Text},
     Drawable,
 };
-use embedded_menu::{
-    interaction::{Action, Interaction, Navigation},
-    Menu, MenuStyle, SelectValue,
-};
+use embedded_menu::SelectValue;
 use heapless::String;
-use ssd1306::{
-    mode::{BufferedGraphicsModeAsync, DisplayConfigAsync},
-    rotation::DisplayRotation,
-    size::DisplaySize128x32,
-    I2CDisplayInterface, Ssd1306Async,
-};
+use ssd1306::{mode::BufferedGraphicsModeAsync, size::DisplaySize128x32, Ssd1306Async};
 
-use crate::saved_param::MotorMode;
 use crate::{
-    bus_init::TwiDevice, button::ButtonSignal, safety::ControllerCond,
-    saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE, I_WATCH, RPM_RAW_WATCH,
-    RPM_REQ_WATCH, SAFETY_WATCH,
+    button::ButtonSignal, saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE, I_WATCH,
+    RPM_RAW_WATCH,
 };
 use crate::{DIR_WATCH, I_REF_RATE_US, MOT_LOOP_EN, PWM_WATCH, RPM_REF_RATE_MS};
 
@@ -94,7 +76,7 @@ pub async fn enter_man_tune_screen<'a, DI>(
     Timer::after_secs(1).await; // give the motor loop time to fully shut down
 
     //Load up the pid atomics to share between this fn and the separate tasks
-    let current_config = ControllerConfig::load(flash_mut).await.unwrap();
+    let mut current_config = ControllerConfig::load(flash_mut).await.unwrap();
     I_SP.store(100u16, core::sync::atomic::Ordering::Relaxed);
     I_KP.store(
         (current_config.i_kp * 1000f32) as u16,
@@ -156,6 +138,13 @@ pub async fn enter_man_tune_screen<'a, DI>(
                         ManTuneScreen::RPMPID => {
                             MAN_TUNE_WATCH.sender().send(ManTuneSig::StandBy);
                             MOT_LOOP_EN.signal(true); //Re enable the motor
+
+                            //Save the new tune to the flash
+                            current_config.i_kp = I_KP.load(Relaxed) as f32 / 1000f32;
+                            current_config.i_ki = I_KI.load(Relaxed) as f32 / 1000f32;
+                            current_config.rpm_kp = RPM_KP.load(Relaxed) as f32 / 1000f32;
+                            current_config.rpm_ki = RPM_KI.load(Relaxed) as f32 / 1000f32;
+                            current_config.save(flash_mut).await.unwrap();
                             return;
                         }
                     },
@@ -416,19 +405,19 @@ pub async fn run_rpm_pid(
                         .clamp(0.0, 1.0);
 
                     // INFO ------------------------------------------------------------------
-                    defmt::info!(
-                        "sending pwm {} for rpm req {}, current rpm: {}",
-                        prev_pwm_out,
-                        RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
-                        rpm,
-                    );
+                    // defmt::info!(
+                    //     "sending pwm {} for rpm req {}, current rpm: {}",
+                    //     prev_pwm_out,
+                    //     RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
+                    //     rpm,
+                    // );
                     // INFO ------------------------------------------------------------------
-                    defmt::info!(
-                        "SPEED PID:\nnorm stpnt: {}\nnorm rpm: {}\nTarget norm curr: {}",
-                        RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
-                        norm_rpm,
-                        target_current_norm
-                    );
+                    // defmt::info!(
+                    //     "SPEED PID:\nnorm stpnt: {}\nnorm rpm: {}\nTarget norm curr: {}",
+                    //     RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
+                    //     norm_rpm,
+                    //     target_current_norm
+                    // );
                 }
                 select::Either::Second(_) => {
                     //CURRENT LOOP
