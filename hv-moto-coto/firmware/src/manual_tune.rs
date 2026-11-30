@@ -10,6 +10,7 @@ use embassy_rp::{
     peripherals::FLASH,
 };
 use embassy_sync::signal::Signal;
+use embassy_sync::watch::Watch;
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
 use embassy_time::{Duration, Instant, Ticker, Timer};
 use embedded_graphics::mono_font::iso_8859_1::FONT_5X8;
@@ -122,7 +123,7 @@ pub async fn enter_man_tune_screen<'a, DI>(
 
     //Use selected screen to know what to upload to the buf
     let mut selected_screen = ManTuneScreen::CurrentPID;
-    MAN_TUNE_SIG.signal(ManTuneSig::CurrentLoop); //start the current loop
+    MAN_TUNE_WATCH.sender().send(ManTuneSig::CurrentLoop); //start the current loop
     let mut selected_item = PIDOption::SetPoint;
     let mut refresh_ticker = Ticker::every(Duration::from_millis(400)); //Display min refresh rate 24HZ
 
@@ -131,6 +132,7 @@ pub async fn enter_man_tune_screen<'a, DI>(
     let mut last_current = 0.0;
 
     loop {
+        defmt::info!("ManScreen");
         //Refresh display ---------------------------
         display.clear_buffer();
         let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
@@ -149,10 +151,10 @@ pub async fn enter_man_tune_screen<'a, DI>(
                     ButtonSignal::LongPress => match selected_screen {
                         ManTuneScreen::CurrentPID => {
                             selected_screen = ManTuneScreen::RPMPID;
-                            MAN_TUNE_SIG.signal(ManTuneSig::RpmLoop);
+                            MAN_TUNE_WATCH.sender().send(ManTuneSig::RpmLoop);
                         }
                         ManTuneScreen::RPMPID => {
-                            MAN_TUNE_SIG.signal(ManTuneSig::StandBy);
+                            MAN_TUNE_WATCH.sender().send(ManTuneSig::StandBy);
                             MOT_LOOP_EN.signal(true); //Re enable the motor
                             return;
                         }
@@ -246,13 +248,13 @@ pub async fn enter_man_tune_screen<'a, DI>(
         }
     }
 }
-#[derive(PartialEq, Eq)]
+#[derive(PartialEq, Eq, Copy, Clone)]
 pub enum ManTuneSig {
     CurrentLoop,
     RpmLoop,
     StandBy,
 }
-pub static MAN_TUNE_SIG: Signal<CriticalSectionRawMutex, ManTuneSig> = Signal::new(); //Voltage Readout of caps
+pub static MAN_TUNE_WATCH: Watch<CriticalSectionRawMutex, ManTuneSig, 5> = Watch::new(); //Voltage Readout of caps
 
 #[embassy_executor::task]
 pub async fn run_i_pid(
@@ -278,18 +280,24 @@ pub async fn run_i_pid(
     //Load the parameters into the current/speed pid helper struct
     let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
 
+    //watch for our turn
+    let mut man_tune_watch = MAN_TUNE_WATCH.receiver().unwrap();
+
     //TODO remove later
     let mut dbg_timer = Instant::now();
 
     loop {
-        if MAN_TUNE_SIG.wait().await != ManTuneSig::CurrentLoop {
+        Timer::after_millis(40).await;
+        defmt::info!("ManCurr");
+        if man_tune_watch.changed().await != ManTuneSig::CurrentLoop {
+            defmt::info!("Ignoring the current loop as saw the wrong signal");
             continue;
         }
 
         defmt::info!("Starting the Current tune loop!");
         loop {
-            if MAN_TUNE_SIG
-                .try_take()
+            if man_tune_watch
+                .try_get()
                 .is_some_and(|sig| sig != ManTuneSig::CurrentLoop)
             {
                 break;
@@ -312,15 +320,16 @@ pub async fn run_i_pid(
             );
 
             if dbg_timer.elapsed().as_millis() > 400 {
-                defmt::info!(
-                    "CURRENT PID:\nnorm stpnt: {}\nnorm current: {}\noutput: {}\nkp:{}\nki:{}\nI(mA):{}",
-                    I_SP.load(Relaxed) as f32 / (max_i as f32),
-                    current_measured_norm,
-                    current_pid_output,
-                    current_pid.kp,
-                    current_pid.ki,
-                    current,
-                );
+                // defmt::info!(
+                //     "CURRENT PID:\nnorm stpnt: {}\nnorm current: {}\noutput: {}\nkp:{}\nki:{}\nI(mA):{}",
+                //     I_SP.load(Relaxed) as f32 / (max_i as f32),
+                //     current_measured_norm,
+                //     current_pid_output,
+                //     current_pid.kp,
+                //     current_pid.ki,
+                //     current,
+                // );
+                defmt::info!("In the current PID Adj loop");
                 dbg_timer = Instant::now();
             }
 
@@ -362,19 +371,25 @@ pub async fn run_rpm_pid(
     //pwm output
     let mut prev_pwm_out = 0; //PID Loop output each cycle
 
+    //watch for our turn
+    let mut man_tune_watch = MAN_TUNE_WATCH.receiver().unwrap();
+
     //Load the parameters into the current/speed pid helper struct
     let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
     let mut speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
 
     loop {
-        if MAN_TUNE_SIG.wait().await != ManTuneSig::RpmLoop {
+        Timer::after_millis(40).await;
+        defmt::info!("ManRpm");
+        if man_tune_watch.changed().await != ManTuneSig::RpmLoop {
+            defmt::info!("We saw not the rpmloop signal in the tune loop");
             continue;
         }
 
         defmt::info!("Starting the RPM tune loop!");
         loop {
-            if MAN_TUNE_SIG
-                .try_take()
+            if man_tune_watch
+                .try_get()
                 .is_some_and(|sig| sig != ManTuneSig::RpmLoop)
             {
                 break;

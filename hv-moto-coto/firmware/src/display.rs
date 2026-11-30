@@ -69,7 +69,7 @@ pub async fn display_runner(
     >,
 ) {
     let interface = I2CDisplayInterface::new(i2c_p);
-    let mut display = Ssd1306Async::new(interface, DisplaySize128x32, DisplayRotation::Rotate0)
+    let mut display = Ssd1306Async::new(interface, DisplaySize128x32, DisplayRotation::Rotate180)
         .into_buffered_graphics_mode();
 
     display.init().await.expect("SSD1306 init failed");
@@ -81,6 +81,7 @@ pub async fn display_runner(
 
     //Loop and check based on new knob info/ new rpm info or a new safety trip
     loop {
+        defmt::info!("MainScreenLoop");
         enter_main_screen(
             &mut rpm_watch,
             &mut i_watch,
@@ -135,6 +136,7 @@ pub async fn enter_main_screen<'a, DI>(
     let current_mode = ControllerConfig::load_mode(flash_mut).await;
 
     loop {
+        defmt::info!("MainScreenLoop2");
         //Refresh display ---------------------------
         display.clear_buffer();
         let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
@@ -283,6 +285,7 @@ pub async fn enter_menu<'a, DI>(
     let mut selected = selected_value;
 
     loop {
+        defmt::info!("MenuLoop");
         //refresh display
         if menu.update(display) {
             display.clear_buffer();

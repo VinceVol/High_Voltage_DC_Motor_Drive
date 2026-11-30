@@ -7,7 +7,7 @@ use embassy_embedded_hal::shared_bus::asynch::i2c::I2cDevice;
 use embassy_rp::gpio::{Input, Output};
 use hv_moto_coto::button::button_runner;
 use hv_moto_coto::display::display_runner;
-use hv_moto_coto::manual_tune::{run_i_pid, run_rpm_pid, ManTuneSig, MAN_TUNE_SIG};
+use hv_moto_coto::manual_tune::{run_i_pid, run_rpm_pid, ManTuneSig, MAN_TUNE_WATCH};
 use hv_moto_coto::motor::run_motor;
 use hv_moto_coto::safety::{are_we_safe, be_safe};
 use hv_moto_coto::{adc_runner, mesa};
@@ -68,7 +68,7 @@ async fn main(spawner: Spawner) {
     let _ = spawner.spawn(display_runner(disp_i2c, flash_p).unwrap());
 
     //Start up the manual tune loops that wait for signals
-    MAN_TUNE_SIG.signal(ManTuneSig::StandBy);
+    MAN_TUNE_WATCH.sender().send(ManTuneSig::StandBy);
     let _ = spawner.spawn(run_i_pid(flash_p).unwrap());
     let _ = spawner.spawn(run_rpm_pid(flash_p).unwrap());
 
