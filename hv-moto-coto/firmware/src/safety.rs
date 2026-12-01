@@ -69,14 +69,12 @@ pub async fn be_safe(e_stop_out_p: Peri<'static, PIN_9>, dig_drive_en_p: Peri<'s
                 defmt::info!("Enabling the drives!");
             }
             ControllerCond::Wait => {
-                //FIX re-enable these later
-                // dr_en.set_low();
+                dr_en.set_low();
                 defmt::info!("Waiting to re-enable the drives!");
             }
             ControllerCond::NG(contr_err) => {
                 defmt::info!("Controller Error: {:?}", contr_err);
-                //FIX re-enable these later
-                // dr_en.set_low();
+                dr_en.set_low();
                 e_stop_out.set_high();
             }
         }
@@ -183,7 +181,7 @@ pub async fn are_we_safe(
                 }
             }
             embassy_futures::select::Either4::Third(new_rpm) => {
-                if new_rpm < STALL_RPM && cur_pwm > 100 {
+                if new_rpm < STALL_RPM && cur_pwm > 300 {
                     SAFETY_WATCH
                         .sender()
                         .send(ControllerCond::NG(ControllerError::Stall));
