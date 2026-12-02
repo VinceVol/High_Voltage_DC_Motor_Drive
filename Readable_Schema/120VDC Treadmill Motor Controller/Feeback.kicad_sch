@@ -2341,7 +2341,7 @@
 		(stroke
 			(width 0)
 			(type dot)
-			(color 0 0 255 1)
+			(color 194 0 194 1)
 		)
 		(fill
 			(type none)
@@ -2440,11 +2440,21 @@
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 0 0 255 1)
+				(color 194 0 194 1)
 			)
 			(justify left)
 		)
 		(uuid "74825629-742e-4e75-b845-a625f4ed54c9")
+	)
+	(text "MCP6V96T-E"
+		(exclude_from_sim no)
+		(at 67.056 82.804 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "765bee49-11c3-438f-84d0-b15abda2a292")
 	)
 	(text "RC lowpass Filter Smooth \n150KHz / 1MHz Cutoff"
 		(exclude_from_sim no)
@@ -2513,7 +2523,7 @@
 		)
 		(uuid "f461af17-83f0-47cb-af64-ed899cf12ab0")
 	)
-	(text "OC @ ~ 1 Amp\n0.48V Vdiv"
+	(text "OC @ ~ 1 Amp\n0.06V Vdiv"
 		(exclude_from_sim no)
 		(at 54.102 30.48 0)
 		(effects
@@ -4735,7 +4745,7 @@
 				)
 			)
 		)
-		(property "Value" "1.5K"
+		(property "Value" "100"
 			(at 70.104 39.878 90)
 			(effects
 				(font
@@ -5782,7 +5792,7 @@
 			(uuid "4596b225-7580-4353-83b4-da54c96a07f5")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0"
 					(reference "U7")
 					(unit 1)
@@ -6274,7 +6284,7 @@
 				)
 			)
 		)
-		(property "Value" "9.1K"
+		(property "Value" "8.2K"
 			(at 59.944 39.878 90)
 			(effects
 				(font
