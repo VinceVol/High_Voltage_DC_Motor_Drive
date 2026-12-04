@@ -366,6 +366,290 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Converter_ACDC:TMF05105"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "PS5"
+				(at 0 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PSK-5E-5"
+				(at 0 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.254 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.belfuse.com/media/datasheets/products/power-supplies/PSK-5E.pdf"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Enclosed AC DC Converters 1 Output 5V 1A 85 ~ 305 VAC, 100 ~ 430 VDC Input"
+				(at 0 -8.636 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "Traco isolated ac-dc acdc power-supply 60601-1"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Converter*ACDC*TRACO*TMF*051xx*THT*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TMF05105_1_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.334 -0.635) (xy -2.794 -0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -4.064 0.635)
+					(mid -4.699 0.2495)
+					(end -5.334 0.635)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -4.064 0.635)
+					(mid -3.429 1.0072)
+					(end -2.794 0.635)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 5.08) (xy 0 3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.635) (xy 3.302 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.635) (xy 5.334 -0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0.635) (xy 4.318 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.826 0.635) (xy 5.334 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "AC(L)"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "AC(N)"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "+Vout"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "-Vout"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1862,246 +2146,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Treadmill_Comp:IRM-15-5"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "PS7"
-				(at 0 10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "IRM-15-5"
-				(at 0 7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Treadmill_Feet:CONV_IRM-15-5"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "DigiKey_Part_Number" "1866-3037-ND"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "SnapEDA_Link" "https://www.snapeda.com/parts/IRM-15-5/Mean+Well/view-part/?ref=snap"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MAXIMUM_PACKAGE_HEIGHT" "24mm"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Package" "None"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Check_prices" "https://www.snapeda.com/parts/IRM-15-5/Mean+Well/view-part/?ref=eda"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "STANDARD" "IPC-7351B"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MF" "MEAN WELL"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MP" "IRM-15-5"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Description_1" "Power Supply,AC-DC,5V,3A,115-264V In,Encapsulated,Thru-Hole,15W,IRM Series | MEAN WELL IRM-15-5"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MANUFACTURER" "MEAN WELL"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(symbol "IRM-15-5_0_0"
-				(rectangle
-					(start -7.62 -5.08)
-					(end 7.62 5.08)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "IRM-15-5_1_0"
-				(pin power_in line
-					(at -12.7 2.54 0)
-					(length 5.08)
-					(name "AC/L"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "AC/L"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -12.7 -2.54 0)
-					(length 5.08)
-					(name "AC/N"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "AC/N"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 12.7 2.54 180)
-					(length 5.08)
-					(name "+V"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "+V"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 12.7 -2.54 180)
-					(length 5.08)
-					(name "-V"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "-V"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Treadmill_Comp:RCWCTE"
 			(pin_names
 				(offset 1.016)
@@ -3297,6 +3341,12 @@
 		(uuid "f8173af1-daf8-4e9c-a4e1-b8bb7ef1d803")
 	)
 	(junction
+		(at 45.72 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0062a18f-f988-4d33-8ae0-9c0f1f2dc7e7")
+	)
+	(junction
 		(at 201.93 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3411,12 +3461,6 @@
 		(uuid "b32f01ad-1a36-49d8-9814-4289236cc646")
 	)
 	(junction
-		(at 52.07 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bb8dcf3c-eb7a-4181-a727-402b60cd767e")
-	)
-	(junction
 		(at 135.89 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3437,6 +3481,16 @@
 	(no_connect
 		(at 77.47 130.81)
 		(uuid "ab1625ad-3da0-43f2-85f3-c2db228cbd2b")
+	)
+	(wire
+		(pts
+			(xy 45.72 80.01) (xy 45.72 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "034ee80d-e68c-4a57-b7cc-55636a4b1082")
 	)
 	(wire
 		(pts
@@ -3557,6 +3611,16 @@
 			(type default)
 		)
 		(uuid "1963518b-65c7-4471-aed4-74378be52322")
+	)
+	(wire
+		(pts
+			(xy 16.51 80.01) (xy 22.86 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20c3b559-981b-42e1-bd3e-f006c88228e5")
 	)
 	(wire
 		(pts
@@ -3780,6 +3844,16 @@
 	)
 	(wire
 		(pts
+			(xy 43.18 80.01) (xy 45.72 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d7f2237-ad13-494f-8418-8b9d67457b3c")
+	)
+	(wire
+		(pts
 			(xy 67.31 120.65) (xy 80.01 120.65)
 		)
 		(stroke
@@ -3820,13 +3894,13 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 87.63) (xy 57.15 80.01)
+			(xy 45.72 80.01) (xy 50.8 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6b742a9c-76a2-4805-a7ce-b291bdd33dc5")
+		(uuid "6b8a4166-97ff-463c-b1a2-10c91cfc7343")
 	)
 	(wire
 		(pts
@@ -3877,16 +3951,6 @@
 			(type default)
 		)
 		(uuid "78977df4-2bdc-4317-8d2d-64cba2de8ce6")
-	)
-	(wire
-		(pts
-			(xy 52.07 80.01) (xy 57.15 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7acc90f3-f2dc-4730-84b0-18faf8b7641e")
 	)
 	(wire
 		(pts
@@ -3950,26 +4014,6 @@
 	)
 	(wire
 		(pts
-			(xy 17.78 80.01) (xy 24.13 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "882f9a70-6752-4745-a668-69f9a7be7785")
-	)
-	(wire
-		(pts
-			(xy 52.07 80.01) (xy 52.07 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8906f54a-676c-4f8c-a05f-4aa0c5cd3339")
-	)
-	(wire
-		(pts
 			(xy 100.33 120.65) (xy 100.33 119.38)
 		)
 		(stroke
@@ -4007,16 +4051,6 @@
 			(type default)
 		)
 		(uuid "8f30cd41-9116-44e7-ad28-5d3a6742d713")
-	)
-	(wire
-		(pts
-			(xy 17.78 74.93) (xy 24.13 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "931b4304-9743-45b6-b0ec-0e0baa024a70")
 	)
 	(wire
 		(pts
@@ -4090,16 +4124,6 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 80.01) (xy 52.07 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ace162a0-5746-4c10-8c96-b7c834e341f5")
-	)
-	(wire
-		(pts
 			(xy 30.48 20.32) (xy 36.83 20.32)
 		)
 		(stroke
@@ -4160,16 +4184,6 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 74.93) (xy 53.34 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2358213-1d27-4c83-84d3-23cb16c910b7")
-	)
-	(wire
-		(pts
 			(xy 78.74 104.14) (xy 100.33 104.14)
 		)
 		(stroke
@@ -4187,6 +4201,26 @@
 			(type default)
 		)
 		(uuid "cb92d791-2f3a-43b5-aaca-5918d9eb30a5")
+	)
+	(wire
+		(pts
+			(xy 50.8 87.63) (xy 50.8 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdd1f583-7bd2-4cb5-86ad-5d57626f7f1b")
+	)
+	(wire
+		(pts
+			(xy 43.18 74.93) (xy 50.8 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce5372ff-b681-4b19-a1a4-64a7416a4da4")
 	)
 	(wire
 		(pts
@@ -4277,6 +4311,16 @@
 			(type default)
 		)
 		(uuid "ea1e3673-7ccb-44e7-af63-ca830dc05f9c")
+	)
+	(wire
+		(pts
+			(xy 16.51 74.93) (xy 22.86 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea35fae9-ba58-426b-955c-fecf89807ce0")
 	)
 	(wire
 		(pts
@@ -4449,14 +4493,24 @@
 		(uuid "0a4aa237-4588-495c-944a-7c448c000d37")
 	)
 	(label "N"
-		(at 17.78 74.93 0)
+		(at 16.51 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "227e06a9-f306-476b-84e8-0a5cf9886398")
+		(uuid "3a71b5ee-ce76-4e27-9f54-90bedb03c55c")
+	)
+	(label "L"
+		(at 16.51 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8e5b3851-a1f5-4ac8-bfae-c340593ac3d0")
 	)
 	(label "N"
 		(at 50.8 40.64 0)
@@ -4467,16 +4521,6 @@
 			(justify left bottom)
 		)
 		(uuid "94f9be61-04d8-4ddf-9e7a-092fc7e79f83")
-	)
-	(label "L"
-		(at 17.78 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c6a6abf6-553c-4264-9bc0-18012091d38d")
 	)
 	(global_label "170V Rect"
 		(shape output)
@@ -4500,9 +4544,9 @@
 			)
 		)
 	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
 		(shape output)
-		(at 53.34 74.93 0)
+		(at 50.8 74.93 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4510,9 +4554,9 @@
 			)
 			(justify left)
 		)
-		(uuid "4a5c9dff-43f3-44b3-8017-1244694d46d3")
+		(uuid "5aaa6ccd-f80b-47f5-a336-a0793e84ee79")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.2194 74.93 0)
+			(at 59.4699 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4810,183 +4854,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Treadmill_Comp:IRM-15-5")
-		(at 36.83 77.47 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1b7fe1eb-4a44-4a78-9be2-5f25eb36c7d6")
-		(property "Reference" "PS7"
-			(at 36.83 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "IRM-15-5"
-			(at 36.83 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:CONV_IRM-15-5"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "1866-3037-ND"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/IRM-15-5/Mean+Well/view-part/?ref=snap"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "24mm"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/IRM-15-5/Mean+Well/view-part/?ref=eda"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "STANDARD" "IPC-7351B"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "MEAN WELL"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "IRM-15-5"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Power Supply,AC-DC,5V,3A,115-264V In,Encapsulated,Thru-Hole,15W,IRM Series | MEAN WELL IRM-15-5"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MANUFACTURER" "MEAN WELL"
-			(at 36.83 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "-V"
-			(uuid "13519ca4-2e4d-4e88-9b21-0c356132b5ce")
-		)
-		(pin "AC/L"
-			(uuid "038dfeef-1f80-428b-af88-93cb91d2e10d")
-		)
-		(pin "+V"
-			(uuid "586be044-024f-499e-a7ae-b77c0bb58f4d")
-		)
-		(pin "AC/N"
-			(uuid "01f89f0e-65c2-410b-a5c4-e466e887fd78")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
-					(reference "PS7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 57.15 87.63 0)
+		(at 50.8 87.63 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4995,7 +4864,7 @@
 		(fields_autoplaced yes)
 		(uuid "209585b7-266f-4bc9-929b-37cd89f82327")
 		(property "Reference" "#PWR041"
-			(at 57.15 93.98 0)
+			(at 50.8 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5004,7 +4873,7 @@
 			)
 		)
 		(property "Value" "LV_GND"
-			(at 59.69 88.8999 0)
+			(at 53.34 88.8999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5013,7 +4882,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 57.15 87.63 0)
+			(at 50.8 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5022,7 +4891,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 57.15 87.63 0)
+			(at 50.8 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5031,7 +4900,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 57.15 87.63 0)
+			(at 50.8 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5541,7 +5410,7 @@
 	)
 	(symbol
 		(lib_id "Treadmill_Comp:RCWCTE")
-		(at 52.07 87.63 270)
+		(at 45.72 87.63 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5549,7 +5418,7 @@
 		(dnp no)
 		(uuid "43ec9874-a7d1-4973-ae88-132cda446520")
 		(property "Reference" "LV_GND1"
-			(at 53.594 90.17 90)
+			(at 47.244 90.17 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5558,7 +5427,7 @@
 			)
 		)
 		(property "Value" "RCWCTE"
-			(at 49.53 86.3601 90)
+			(at 43.18 86.3601 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5568,7 +5437,7 @@
 			)
 		)
 		(property "Footprint" "Treadmill_Feet:RCWCTE"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5578,7 +5447,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.koaspeer.com/pdfs/RC.pdf"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5587,7 +5456,7 @@
 			)
 		)
 		(property "Description" "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RCWCTE/11476558"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5596,7 +5465,7 @@
 			)
 		)
 		(property "PARTREV" "1/06/14"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5606,7 +5475,7 @@
 			)
 		)
 		(property "SNAPEDA_PN" "RCWCTE"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5616,7 +5485,7 @@
 			)
 		)
 		(property "MANUFACTURER" "KOA Speer"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5626,7 +5495,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "2 mm"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5636,7 +5505,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 52.07 87.63 0)
+			(at 45.72 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7128,6 +6997,80 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
 					(reference "R50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Converter_ACDC:TMF05105")
+		(at 33.02 77.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d375afe1-4fbd-4eb9-b008-4c6b911b1054")
+		(property "Reference" "PS5"
+			(at 33.02 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PSK-5E-5"
+			(at 33.02 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:PSK-5E-5"
+			(at 33.274 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.belfuse.com/media/datasheets/products/power-supplies/PSK-5E.pdf"
+			(at 33.02 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Enclosed AC DC Converters 1 Output 5V 1A 85 ~ 305 VAC, 100 ~ 430 VDC Input"
+			(at 33.02 86.106 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1ffc73e3-c5c6-487d-b7f3-d72a7a752ee6")
+		)
+		(pin "5"
+			(uuid "a3c7f815-f220-427e-b0de-a1ea8774987b")
+		)
+		(pin "1"
+			(uuid "bc241ebb-7a96-4c1d-97de-abed2d0e6632")
+		)
+		(pin "4"
+			(uuid "1db82c79-785f-4071-8b38-12ec4d362740")
+		)
+		(instances
+			(project ""
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
+					(reference "PS5")
 					(unit 1)
 				)
 			)

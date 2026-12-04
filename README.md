@@ -32,12 +32,14 @@ I've wrapped up v1 of this board and kept it as it was under the Board_V1 branch
 - [x] Get a bench setup for a lower voltage motor driven by power supply (mostly to check rpm readout)
 - [x] Solder high voltage side components to start bench testing the low voltage motor 
 - [x] Update schematics to use 15v isolated power supply on the low side (since 9v isn't enough for the dig gate drivers I bought)
-- [ ] Update schematics to use a different current sense module and to supply 3.3v instead of 5
+- [x] Update schematics to use a different current sense module and to supply 3.3v instead of 5
+- [ ] Add 5v to 3.3v DC DC converter
 - [ ] Update board to use qwic connects scattered around rather than a bunch of screw terminals
 - [ ] Find a smaller or vertically mounted relay
 - [ ] Consider mounting the caps on their side to condense everything
 - [ ] Widen the spacing on the isolated power supplies
-- [ ] Choose a smaller 5v power supply based on actual current draw (~5w rather than 15w)
+- [x] Choose a smaller 5v power supply based on actual current draw (~5w rather than 15w)
 - [ ] Consider ADC multiplexer to add thermistors
 - [ ] Resize discharge and precharge resistors based on actual need
+  - [ ] Change the resistors to be board mounted to avoid the screw terminals
 - [ ] Add a changeable fuse
