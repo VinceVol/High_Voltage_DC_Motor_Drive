@@ -43,3 +43,4 @@ I've wrapped up v1 of this board and kept it as it was under the Board_V1 branch
 - [ ] Resize discharge and precharge resistors based on actual need
   - [ ] Change the resistors to be board mounted to avoid the screw terminals
 - [ ] Add a changeable fuse
+- [ ] Increase spacing on 15v isolated power supplies so they actually fit side by side
