@@ -5,196 +5,6 @@
 	(uuid "9499d48e-6dde-462d-9739-8dcf76c0bc89")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector:Screw_Terminal_01x02"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Screw_Terminal_01x02"
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "screw terminal"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "TerminalBlock*:*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Screw_Terminal_01x02_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.5334 0.3302) (xy 0.3302 -0.508)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 0.508) (xy 0.508 -0.3302)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 -2.032) (xy 0.508 -2.8702)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 0)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -2.54)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -2099,12 +1909,6 @@
 		(uuid "2856221f-c4aa-4aeb-81ab-01e37acef092")
 	)
 	(junction
-		(at 125.73 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6bbcbb33-1d19-4e0d-bf84-ca9ca1d7352e")
-	)
-	(junction
 		(at 100.33 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2121,6 +1925,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a1ba6051-7086-4e62-b809-1f9bfd464fee")
+	)
+	(junction
+		(at 125.73 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c5a7461d-638e-44d9-9f2c-9fe0c77f67a7")
 	)
 	(junction
 		(at 45.72 109.22)
@@ -2153,6 +1963,16 @@
 			(type default)
 		)
 		(uuid "0df938db-0616-484d-afe3-b1c215560d91")
+	)
+	(wire
+		(pts
+			(xy 125.73 81.28) (xy 125.73 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f475427-01ad-403d-b43b-b5e68ed90865")
 	)
 	(wire
 		(pts
@@ -2203,16 +2023,6 @@
 			(type default)
 		)
 		(uuid "275b0d55-f9c0-4438-b136-aa9272ea58c1")
-	)
-	(wire
-		(pts
-			(xy 125.73 81.28) (xy 125.73 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "297cc154-a2e1-46d5-9f36-b86f9900ab8a")
 	)
 	(wire
 		(pts
@@ -2424,7 +2234,7 @@
 		)
 		(uuid "fde27091-f24c-4ba3-abdc-4ec7afbfbc5a")
 	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
 		(shape input)
 		(at 35.56 102.87 90)
 		(fields_autoplaced yes)
@@ -2434,9 +2244,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e9d5f766-51ea-4309-b335-499abcf27db9")
+		(uuid "814d1b46-f484-4435-932b-dd3418bb6fc1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 92.9906 90)
+			(at 35.56 94.2001 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2748,7 +2558,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 114.3 93.98 0)
+		(at 125.73 91.44 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2757,7 +2567,7 @@
 		(dnp no)
 		(uuid "242e78a8-1c79-48f1-be74-57a0009222ef")
 		(property "Reference" "R44"
-			(at 112.014 93.726 90)
+			(at 123.444 91.186 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2765,7 +2575,7 @@
 			)
 		)
 		(property "Value" "HVCB2512FKC100K"
-			(at 114.3 93.98 90)
+			(at 125.73 91.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2773,8 +2583,8 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
-			(at 116.078 93.98 90)
+		(property "Footprint" "Treadmill_Feet:R_Axial_Power_L40.0mm_W8.5mm_P47.88mm"
+			(at 127.508 91.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2783,7 +2593,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/detail/yageo/SQP20AJB-3K3/9167228"
-			(at 114.3 93.98 0)
+			(at 125.73 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2792,7 +2602,7 @@
 			)
 		)
 		(property "Description" "3.3K"
-			(at 114.3 93.98 90)
+			(at 125.73 91.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3499,76 +3309,6 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd"
 					(reference "Discharge1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 120.65 92.71 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f6e8940a-694c-48db-ba07-5f9a1b7640ed")
-		(property "Reference" "J9"
-			(at 119.38 89.662 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "OSTT7020150"
-			(at 111.252 87.122 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:CONN2_OSTT7020150_OST"
-			(at 120.65 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/388/OSTT7xx0150.pdf"
-			(at 120.65 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 120.65 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "89b2be14-81fc-4623-b15b-1165c0960dc2")
-		)
-		(pin "2"
-			(uuid "049b00b8-0047-4ea6-8137-eb87acb42ad4")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd"
-					(reference "J9")
 					(unit 1)
 				)
 			)

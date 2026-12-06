@@ -703,7 +703,7 @@
         "clearance": 0.2,
         "name": "15W5V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.9
       },
@@ -711,15 +711,23 @@
         "clearance": 0.2,
         "name": "1W 15V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5
       },
       {
         "clearance": 0.2,
+        "name": "5W LowV",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3
+      },
+      {
+        "clearance": 0.2,
         "name": "Gate Vcc",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3
       },
@@ -727,7 +735,7 @@
         "clearance": 0.2,
         "name": "Gate drive",
         "pcb_color": "rgb(0, 255, 0)",
-        "priority": 4,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3
       },
@@ -735,7 +743,7 @@
         "clearance": 0.3,
         "name": "HIGH CURRENT",
         "pcb_color": "rgb(255, 0, 0)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
         "via_diameter": 1.2,
@@ -770,7 +778,13 @@
       "170V Rect": [
         "HIGH CURRENT"
       ],
+      "3v3 5w": [
+        "5W LowV"
+      ],
       "5v 15w": [
+        "15W5V"
+      ],
+      "5v 5w": [
         "15W5V"
       ],
       "LV_GND": [
@@ -793,6 +807,9 @@
       ],
       "Net-(J2-Pin_2)": [
         "HIGH CURRENT"
+      ],
+      "Net-(PS5-+Vout)": [
+        "5W LowV"
       ],
       "Net-(Q1-G)": [
         "Gate drive"

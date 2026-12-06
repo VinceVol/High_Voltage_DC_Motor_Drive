@@ -6636,29 +6636,7 @@
 		)
 		(uuid "fc55db34-231a-4ee5-8d08-d66b62f4cee1")
 	)
-	(global_label "5v 15w"
-		(shape input)
-		(at 21.59 24.13 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "14d8ae58-2d9d-48b9-91df-57eef97b11df")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 11.7106 24.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
 		(shape input)
 		(at 181.61 24.13 180)
 		(fields_autoplaced yes)
@@ -6668,9 +6646,9 @@
 			)
 			(justify right)
 		)
-		(uuid "2cd54f5d-ed72-420c-8c77-16d1ef3e9667")
+		(uuid "36fbbd7c-d829-4ef8-aec4-682f2647584e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 171.7306 24.13 0)
+			(at 172.9401 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6680,29 +6658,7 @@
 			)
 		)
 	)
-	(global_label "5v 15w"
-		(shape input)
-		(at 55.88 91.44 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3f7898a6-5e48-4163-b849-3556330dcb84")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.88 81.5606 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
 		(shape input)
 		(at 240.03 91.44 90)
 		(fields_autoplaced yes)
@@ -6712,9 +6668,9 @@
 			)
 			(justify left)
 		)
-		(uuid "67fd084e-fbf5-42bf-8a75-a1a92a079c21")
+		(uuid "39e1bd3f-2ca9-4e34-810d-ca254ba689da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 240.03 81.5606 90)
+			(at 240.03 82.7701 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6724,7 +6680,51 @@
 			)
 		)
 	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
+		(shape input)
+		(at 21.59 24.13 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3a701436-5c55-4b57-903c-8fabcb77af24")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 12.9201 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "5v 5w"
+		(shape input)
+		(at 55.88 91.44 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c0c44052-6fb4-42da-9153-3fecfe71f485")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 82.7701 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "5v 5w"
 		(shape input)
 		(at 83.82 24.13 180)
 		(fields_autoplaced yes)
@@ -6734,9 +6734,9 @@
 			)
 			(justify right)
 		)
-		(uuid "7348cf27-0948-45ff-9162-b22441d36172")
+		(uuid "d8fe2dfa-eee1-443d-817d-66478c78fe99")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.9406 24.13 0)
+			(at 75.1501 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)

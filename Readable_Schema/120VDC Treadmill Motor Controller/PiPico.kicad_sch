@@ -5,6 +5,177 @@
 	(uuid "89d57df0-0fc1-4c0f-91ff-d7b2ad62daf8")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -2497,20 +2668,8 @@
 		)
 	)
 	(rectangle
-		(start 30.48 90.17)
-		(end 57.15 101.6)
-		(stroke
-			(width 0)
-			(type dot)
-		)
-		(fill
-			(type none)
-		)
-		(uuid 0ff6dc55-29f8-4c33-99e2-16017ab2f250)
-	)
-	(rectangle
-		(start 210.82 85.09)
-		(end 238.76 96.52)
+		(start 210.82 82.55)
+		(end 242.57 96.52)
 		(stroke
 			(width 0)
 			(type dot)
@@ -2548,7 +2707,7 @@
 	)
 	(rectangle
 		(start 30.48 101.6)
-		(end 57.15 109.22)
+		(end 62.23 147.32)
 		(stroke
 			(width 0)
 			(type dot)
@@ -2587,7 +2746,7 @@
 	)
 	(rectangle
 		(start 210.82 96.52)
-		(end 238.76 109.22)
+		(end 241.3 110.49)
 		(stroke
 			(width 0)
 			(type dot)
@@ -2608,16 +2767,6 @@
 			)
 		)
 		(uuid "0137f798-a770-452f-b07a-bab80eb988c2")
-	)
-	(text "UART1_tx"
-		(exclude_from_sim no)
-		(at 48.768 94.234 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "051c0b60-fada-4138-b654-903d0050ede7")
 	)
 	(text "GPIO22 mistake -- pwm_a_mcu\n**Config as input to avoid issues**"
 		(exclude_from_sim no)
@@ -2676,26 +2825,6 @@
 			)
 		)
 		(uuid "423df527-5a43-484b-a048-6f569017f167")
-	)
-	(text "UART1_rx"
-		(exclude_from_sim no)
-		(at 48.768 97.028 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "58464518-3ee2-44fe-8eb0-633084057a22")
-	)
-	(text "Display"
-		(exclude_from_sim no)
-		(at 26.416 96.012 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "6032e6f6-b0f7-4247-9d19-0cf5c4a0170a")
 	)
 	(text "CNC_s_out"
 		(exclude_from_sim no)
@@ -2847,22 +2976,9 @@
 		)
 		(uuid "d827377e-fa2b-41fd-bcc9-6b465e074715")
 	)
-	(text "Autotune Btn"
-		(exclude_from_sim no)
-		(at 43.942 110.744 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-				(color 255 0 0 1)
-			)
-		)
-		(uuid "db4e5e14-880f-48b2-a87c-a09cd7b2314b")
-	)
 	(text "LinuxCNC Spindle Output"
 		(exclude_from_sim no)
-		(at 225.806 110.998 0)
+		(at 225.806 112.268 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2896,7 +3012,7 @@
 	)
 	(text "I2C1"
 		(exclude_from_sim no)
-		(at 241.3 83.82 0)
+		(at 250.444 76.708 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2920,12 +3036,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1526cf2b-22b3-4a0f-8d0f-1ddf3378157b")
-	)
-	(junction
-		(at 41.91 92.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "272190d1-1fa5-43b6-8b67-1604ae407af5")
 	)
 	(junction
 		(at 195.58 92.71)
@@ -2975,12 +3085,6 @@
 		(color 0 0 0 0)
 		(uuid "ee883c9a-435d-4a31-925d-0dd0a675bf43")
 	)
-	(junction
-		(at 40.64 107.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f20f935c-2394-42ad-b030-bfa75d83e858")
-	)
 	(no_connect
 		(at 163.83 87.63)
 		(uuid "0bd37674-7276-4dd4-b481-dedfdc5ec518")
@@ -2994,12 +3098,24 @@
 		(uuid "244edea1-4681-4b3e-b96d-61d22a375a61")
 	)
 	(no_connect
+		(at 118.11 97.79)
+		(uuid "2467b487-f8b7-443f-bb88-fd852f3d77ac")
+	)
+	(no_connect
 		(at 255.27 95.25)
 		(uuid "280a2432-0691-4d6d-a8f6-4f5a34cdb9e9")
 	)
 	(no_connect
 		(at 163.83 102.87)
 		(uuid "2aeddac9-de9a-4351-a709-c75007a4c508")
+	)
+	(no_connect
+		(at 118.11 102.87)
+		(uuid "35642e7d-1bdc-434b-8afe-dee789336ea8")
+	)
+	(no_connect
+		(at 146.05 62.23)
+		(uuid "394b1edb-1fa1-44d2-adc4-126d316aeb80")
 	)
 	(no_connect
 		(at 255.27 92.71)
@@ -3020,6 +3136,10 @@
 	(no_connect
 		(at 163.83 107.95)
 		(uuid "99f6ebbb-8113-4946-abe6-4b7dafb50576")
+	)
+	(no_connect
+		(at 118.11 95.25)
+		(uuid "ab8c8379-552b-4342-b8c3-70e7dc4ddd0b")
 	)
 	(no_connect
 		(at 140.97 62.23)
@@ -3046,16 +3166,6 @@
 			(type default)
 		)
 		(uuid "0508a9b0-ac8f-4282-9845-cc2383022d32")
-	)
-	(wire
-		(pts
-			(xy 39.37 100.33) (xy 40.64 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0917d72c-37a8-4604-a2a3-9a68111c586f")
 	)
 	(wire
 		(pts
@@ -3099,7 +3209,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 95.25) (xy 232.41 95.25)
+			(xy 231.14 85.09) (xy 232.41 85.09)
 		)
 		(stroke
 			(width 0)
@@ -3126,16 +3236,6 @@
 			(type default)
 		)
 		(uuid "16733280-59d1-411a-b029-6087e1b5e56b")
-	)
-	(wire
-		(pts
-			(xy 39.37 97.79) (xy 118.11 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18ce8f0b-2cb4-4ca2-8f98-2ddeddd449a9")
 	)
 	(wire
 		(pts
@@ -3179,23 +3279,13 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 92.71) (xy 41.91 102.87)
+			(xy 43.18 99.06) (xy 43.18 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "285419cb-4860-49e1-817c-1c16f4bd04bf")
-	)
-	(wire
-		(pts
-			(xy 40.64 100.33) (xy 40.64 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2954ad91-0460-4a5a-afdc-00e8e355f2f7")
 	)
 	(wire
 		(pts
@@ -3249,16 +3339,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 110.49) (xy 58.42 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31fa567c-dce0-483f-b0b4-ba68a76a904f")
-	)
-	(wire
-		(pts
 			(xy 115.57 87.63) (xy 118.11 87.63)
 		)
 		(stroke
@@ -3286,16 +3366,6 @@
 			(type default)
 		)
 		(uuid "4023f02a-11c0-4785-98b5-20d70591e65a")
-	)
-	(wire
-		(pts
-			(xy 41.91 107.95) (xy 40.64 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "403d00fe-126f-4371-ba5d-2753c0c45f57")
 	)
 	(wire
 		(pts
@@ -3426,16 +3496,6 @@
 			(type default)
 		)
 		(uuid "5de5227e-aff9-4562-a084-b27db81a2252")
-	)
-	(wire
-		(pts
-			(xy 41.91 90.17) (xy 41.91 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f1951d0-abba-4e63-87f7-cdb25dfe0871")
 	)
 	(wire
 		(pts
@@ -3619,16 +3679,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 110.49) (xy 58.42 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96912f21-87d1-4070-a7e8-a09360d7d10b")
-	)
-	(wire
-		(pts
 			(xy 95.25 119.38) (xy 76.2 119.38)
 		)
 		(stroke
@@ -3669,16 +3719,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 107.95) (xy 114.3 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a151bb94-11cc-4c39-a7c1-ea9e2e604447")
-	)
-	(wire
-		(pts
 			(xy 200.66 95.25) (xy 210.82 95.25)
 		)
 		(stroke
@@ -3696,16 +3736,6 @@
 			(type default)
 		)
 		(uuid "a5253523-f548-4758-939e-338cb32e93f0")
-	)
-	(wire
-		(pts
-			(xy 222.25 97.79) (xy 232.41 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a76992ad-993d-4315-9010-154dada73c28")
 	)
 	(wire
 		(pts
@@ -3779,7 +3809,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 107.95) (xy 40.64 107.95)
+			(xy 39.37 107.95) (xy 41.91 107.95)
 		)
 		(stroke
 			(width 0)
@@ -3799,17 +3829,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 50.8) (xy 146.05 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccb55449-393c-470f-be29-731088627258")
-	)
-	(wire
-		(pts
-			(xy 39.37 102.87) (xy 41.91 102.87)
+			(xy 39.37 102.87) (xy 43.18 102.87)
 		)
 		(stroke
 			(width 0)
@@ -3826,26 +3846,6 @@
 			(type default)
 		)
 		(uuid "ce661751-6f4c-462d-bd70-f23477640f1c")
-	)
-	(wire
-		(pts
-			(xy 114.3 102.87) (xy 118.11 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfd3f7c9-5a43-49ea-b0e6-658c5664165a")
-	)
-	(wire
-		(pts
-			(xy 39.37 92.71) (xy 41.91 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d16cfdfb-0495-4e43-b2d6-5c8f02037fed")
 	)
 	(wire
 		(pts
@@ -3909,16 +3909,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 107.95) (xy 114.3 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db471bce-ba80-4301-bd7d-c7b36469c27a")
-	)
-	(wire
-		(pts
 			(xy 96.52 110.49) (xy 96.52 121.92)
 		)
 		(stroke
@@ -3946,16 +3936,6 @@
 			(type default)
 		)
 		(uuid "e169b5f0-e8a9-4c72-8a25-be9bba875080")
-	)
-	(wire
-		(pts
-			(xy 39.37 95.25) (xy 118.11 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1f32369-c5ac-4718-bfb8-212bd3bca44e")
 	)
 	(wire
 		(pts
@@ -4077,95 +4057,7 @@
 		)
 		(uuid "d88bedf8-9df9-4bae-acff-048c0927bde4")
 	)
-	(global_label "5v 15w"
-		(shape input)
-		(at 41.91 118.11 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0791cb42-b7c9-4d2b-a0ca-9c996943829b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 32.0306 118.11 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3v3 MCU"
-		(shape input)
-		(at 83.82 124.46 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0a50df80-c7bc-418b-8f0b-c4be2530e606")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.2113 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "5v 15w"
-		(shape input)
-		(at 135.89 46.99 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1a8af526-a685-4372-887e-a3d17433eaa2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 135.89 37.1106 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3v3 MCU"
-		(shape output)
-		(at 146.05 50.8 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "405c9925-2e38-4b93-bb69-92817fce513c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 146.05 39.4087 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "3v3 MCU"
+	(global_label "3v3 5w"
 		(shape input)
 		(at 191.77 80.01 180)
 		(fields_autoplaced yes)
@@ -4175,9 +4067,9 @@
 			)
 			(justify right)
 		)
-		(uuid "5c92242f-532b-410a-a24c-a5d865227730")
+		(uuid "2d0f9240-3858-48da-a5c5-cca7c56d1629")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.3787 80.01 0)
+			(at 181.8906 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4187,29 +4079,51 @@
 			)
 		)
 	)
-	(global_label "3v3 MCU"
+	(global_label "5v 5w"
 		(shape input)
-		(at 222.25 97.79 180)
+		(at 43.18 99.06 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "69ff8f7f-993b-4860-a48e-700bb7c5a839")
+		(uuid "a4f73218-71b7-4bb1-81df-8a3f2bb089d4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 210.8587 97.79 0)
+			(at 43.18 90.3901 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
 	)
-	(global_label "3v3 MCU"
+	(global_label "5v 5w"
+		(shape input)
+		(at 135.89 46.99 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aeade4d9-cae0-4734-a234-364fc33ae510")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 135.89 38.3201 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3v3 5w"
 		(shape input)
 		(at 222.25 87.63 180)
 		(fields_autoplaced yes)
@@ -4219,9 +4133,9 @@
 			)
 			(justify right)
 		)
-		(uuid "82a65830-0c47-4bfa-8672-5cdc465bf312")
+		(uuid "d65b2d43-5ad5-4938-ba5b-63e61e954f10")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 210.8587 87.63 0)
+			(at 212.3706 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4231,9 +4145,31 @@
 			)
 		)
 	)
-	(global_label "5v 15w"
+	(global_label "5v 5w"
 		(shape input)
-		(at 41.91 90.17 90)
+		(at 41.91 118.11 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ea18ebc4-965c-473c-a104-0792ac5abca7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 33.2401 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "3v3 5w"
+		(shape input)
+		(at 83.82 124.46 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4241,9 +4177,9 @@
 			)
 			(justify left)
 		)
-		(uuid "96413722-645b-4422-a5f0-95a88c8da0ba")
+		(uuid "fd6433bf-9b3d-4187-a43b-feec11aef5a0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 41.91 80.2906 90)
+			(at 93.6994 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4362,6 +4298,79 @@
 			(justify right)
 		)
 		(uuid "f8f80dff-6694-4ad9-a8f3-73d7a70e6fb9")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 237.49 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(dnp no)
+		(uuid "014b6fb0-759f-433c-8c59-7a1e5b621914")
+		(property "Reference" "J7"
+			(at 237.744 82.296 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BM04B-SRSS-TB"
+			(at 237.744 80.264 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical"
+			(at 237.49 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf"
+			(at 237.49 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf"
+			(at 237.49 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "aeab8d03-9e1a-4745-b76c-3bdae88a10e7")
+		)
+		(pin "2"
+			(uuid "8f06f40f-d95e-4941-829c-81e9906a8c93")
+		)
+		(pin "1"
+			(uuid "a89d5952-e6e0-4e4f-a35a-1f3f7890c854")
+		)
+		(pin "3"
+			(uuid "0e684df8-5aa2-42e3-9b3a-41410a2ec95b")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4894,91 +4903,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
-		(at 237.49 95.25 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "412d0083-b9f9-4f99-b759-e3bd89219c6a")
-		(property "Reference" "J5"
-			(at 217.932 81.026 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TB0011-350-08BE"
-			(at 226.06 83.312 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-08BE"
-			(at 237.49 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.sameskydevices.com/product/resource/tb0011-350.pdf"
-			(at 237.49 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 237.49 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "4"
-			(uuid "749b2b24-ace2-492b-bf33-f619d2e6b719")
-		)
-		(pin "3"
-			(uuid "eaf39d42-4e3c-4c98-9295-9aea2f3ecbd1")
-		)
-		(pin "7"
-			(uuid "66d949c6-4ff5-421d-84ce-cc943f30587e")
-		)
-		(pin "8"
-			(uuid "95ee64e5-327e-4a3b-ab92-96655a3ea84c")
-		)
-		(pin "6"
-			(uuid "920e5cd7-2732-4ce3-8289-2eb6f9e73abe")
-		)
-		(pin "5"
-			(uuid "9c5a0c32-e577-4803-bcd6-132a7917945e")
-		)
-		(pin "2"
-			(uuid "2e4c58d7-d686-44f3-8217-31f32a8f4b9c")
-		)
-		(pin "1"
-			(uuid "f9c8e613-c436-4e0c-a68b-d07b31381c83")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 140.97 138.43 0)
 		(unit 1)
@@ -5260,6 +5184,77 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
 					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 34.29 105.41 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5fd20f7a-40fc-4ae4-a0ef-d9c5bfeaae2e")
+		(property "Reference" "J3"
+			(at 34.29 111.252 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TB0011-350-03BE"
+			(at 34.29 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-03BE"
+			(at 34.29 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 34.29 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 34.29 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "87f584ff-69ad-4279-9ce8-f0a90598a3b8")
+		)
+		(pin "1"
+			(uuid "5eb1c2ec-a6d3-4dcf-a9b3-3add6b9939b4")
+		)
+		(pin "2"
+			(uuid "1dd1b98f-3fb8-48e2-83f6-7bb990332314")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -5616,8 +5611,80 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 237.49 102.87 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6e2555e-884e-4a38-936d-1f11f1948e76")
+		(property "Reference" "J5"
+			(at 237.49 108.712 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TB0011-350-03BE"
+			(at 237.49 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-03BE"
+			(at 237.49 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 237.49 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 237.49 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "0fa70abd-54fb-4f31-a7ab-c37021bac7b0")
+		)
+		(pin "1"
+			(uuid "f8904dbc-8332-49d9-9728-ee178478a24e")
+		)
+		(pin "2"
+			(uuid "a174971b-fe0b-4382-b300-a04b5eaf3448")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 229.87 95.25 270)
+		(at 231.14 85.09 270)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5626,7 +5693,7 @@
 		(dnp no)
 		(uuid "aa6f882b-8a42-47cb-9ad3-ca7e6c884f3d")
 		(property "Reference" "#PWR05"
-			(at 223.52 95.25 0)
+			(at 224.79 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5635,7 +5702,7 @@
 			)
 		)
 		(property "Value" "LV_GND"
-			(at 226.06 95.2499 90)
+			(at 227.33 85.0899 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5644,7 +5711,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 229.87 95.25 0)
+			(at 231.14 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5653,7 +5720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 229.87 95.25 0)
+			(at 231.14 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5662,7 +5729,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 229.87 95.25 0)
+			(at 231.14 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5809,92 +5876,6 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
 					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
-		(at 34.29 100.33 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e27028e2-1b97-43b0-a637-1bab74d51350")
-		(property "Reference" "J3"
-			(at 28.448 89.408 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TB0011-350-08BE"
-			(at 20.32 91.694 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-08BE"
-			(at 34.29 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.sameskydevices.com/product/resource/tb0011-350.pdf"
-			(at 34.29 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 34.29 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "4"
-			(uuid "ac8d0f64-9e53-47fa-91a4-495ba6279931")
-		)
-		(pin "3"
-			(uuid "e581c9c9-fc6a-404e-bd2b-f89b06e57343")
-		)
-		(pin "7"
-			(uuid "207840c7-09fb-4fab-a4c9-6331516afe7d")
-		)
-		(pin "8"
-			(uuid "63d0f9ae-c1d0-4a7c-88b7-4ac9739a33e1")
-		)
-		(pin "6"
-			(uuid "442b63fb-2243-45be-a8d6-77fa54d17ffd")
-		)
-		(pin "5"
-			(uuid "87d7ad16-0804-42f7-8fea-fbb89e7a6a71")
-		)
-		(pin "2"
-			(uuid "925f3491-542c-45a5-b8e6-feb891649661")
-		)
-		(pin "1"
-			(uuid "9955d220-2777-455c-ad00-9f9e7fa1c56a")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
-					(reference "J3")
 					(unit 1)
 				)
 			)
