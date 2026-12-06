@@ -7,6 +7,16 @@
 	(lib_symbols)
 	(wire
 		(pts
+			(xy 104.14 127) (xy 90.17 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03a4c427-1ff4-4668-b8e3-9b5775f2fe89")
+	)
+	(wire
+		(pts
 			(xy 123.19 114.3) (xy 156.21 114.3)
 		)
 		(stroke
@@ -17,33 +27,63 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 97.79) (xy 129.54 97.79)
+			(xy 137.16 83.82) (xy 137.16 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "145dd403-1c8a-49ec-859b-fe7a103cf249")
+		(uuid "078ae0a7-657b-4207-b780-99f50ca14869")
 	)
 	(wire
 		(pts
-			(xy 123.19 100.33) (xy 133.35 100.33)
+			(xy 139.7 83.82) (xy 139.7 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1c0d0767-68c7-4172-969c-d8de680926c4")
+		(uuid "0c8ebba9-a3ec-4d3a-ac1f-9668b586d8ac")
 	)
 	(wire
 		(pts
-			(xy 106.68 82.55) (xy 90.17 82.55)
+			(xy 110.49 59.69) (xy 121.92 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1e57b8c3-d542-4fa1-b33f-3213c667f81d")
+		(uuid "0d7c914f-be6f-4457-89b2-4e4a9cb0037e")
+	)
+	(wire
+		(pts
+			(xy 132.08 127) (xy 123.19 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e09fcfb-7b43-4933-9f19-2914de9f81b7")
+	)
+	(wire
+		(pts
+			(xy 123.19 101.6) (xy 129.54 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e8cf8ac-c6e9-41fb-9e83-e6c7b84d8a6f")
+	)
+	(wire
+		(pts
+			(xy 139.7 134.62) (xy 123.19 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22d6de36-30ea-4444-9591-c2c9346fdb77")
 	)
 	(wire
 		(pts
@@ -54,36 +94,6 @@
 			(type default)
 		)
 		(uuid "29f58a88-393a-43f6-9715-bacc48479050")
-	)
-	(wire
-		(pts
-			(xy 106.68 96.52) (xy 106.68 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2dccff64-0d04-47f4-aef4-9790555ea8c7")
-	)
-	(wire
-		(pts
-			(xy 137.16 83.82) (xy 137.16 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32ecb1f2-5090-47c0-8b75-6c23030cd7ec")
-	)
-	(wire
-		(pts
-			(xy 133.35 100.33) (xy 133.35 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3861e459-0600-436e-b173-555a34dcc77f")
 	)
 	(wire
 		(pts
@@ -127,7 +137,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 82.55) (xy 90.17 72.39)
+			(xy 90.17 72.39) (xy 90.17 127)
 		)
 		(stroke
 			(width 0)
@@ -157,6 +167,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 99.06) (xy 123.19 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7903e56c-88cd-48c0-ba44-5187f88c8883")
+	)
+	(wire
+		(pts
 			(xy 149.86 99.06) (xy 156.21 99.06)
 		)
 		(stroke
@@ -177,6 +197,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 83.82) (xy 127 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a39cd8bf-a9f4-4d95-a28e-1a7bc5b8475d")
+	)
+	(wire
+		(pts
 			(xy 110.49 62.23) (xy 121.92 62.23)
 		)
 		(stroke
@@ -187,13 +217,23 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 83.82) (xy 129.54 97.79)
+			(xy 137.16 132.08) (xy 123.19 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c3784f71-b5ee-4293-aa04-6ca01f9fb06d")
+		(uuid "afae4a76-14de-41d7-a689-75df7e1f5b0c")
+	)
+	(wire
+		(pts
+			(xy 129.54 101.6) (xy 129.54 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b92e98a6-8360-4f77-8757-79a05d066c5d")
 	)
 	(wire
 		(pts
@@ -217,13 +257,13 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 104.14) (xy 123.19 104.14)
+			(xy 132.08 83.82) (xy 132.08 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ddecdd86-12b2-4bab-8126-ea356857ab12")
+		(uuid "ec6c93ea-1f62-4bb4-bc4e-a0c8ee10ff57")
 	)
 	(wire
 		(pts
@@ -234,6 +274,26 @@
 			(type default)
 		)
 		(uuid "ed6ea736-2e3a-4134-95a5-16de9593c0c2")
+	)
+	(wire
+		(pts
+			(xy 134.62 83.82) (xy 134.62 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f44c7385-6b82-4ef1-8d47-7b0046902655")
+	)
+	(wire
+		(pts
+			(xy 134.62 129.54) (xy 123.19 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7a4a443-f9f9-42da-8469-c452b595a96a")
 	)
 	(wire
 		(pts
@@ -309,6 +369,16 @@
 				(justify left)
 			)
 		)
+		(pin "EN_HV" input
+			(at 110.49 59.69 0)
+			(uuid "607c3dcd-5601-408f-bd0a-f9b3e41c8da1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd"
@@ -370,16 +440,6 @@
 				(justify right)
 			)
 		)
-		(pin "v_out" output
-			(at 123.19 97.79 0)
-			(uuid "772b7e6b-3283-4447-98fc-4cee1f36b699")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "EN_Drives" output
 			(at 123.19 107.95 0)
 			(uuid "5abe190b-83f1-40ac-8ab6-592032d2121a")
@@ -390,39 +450,29 @@
 				(justify right)
 			)
 		)
-		(pin "adc_gnd" output
-			(at 123.19 100.33 0)
-			(uuid "ff8bd689-7848-4662-9b01-c0ab1f13c785")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "cap_vsense" output
-			(at 123.19 104.14 0)
-			(uuid "f9f38508-a356-4334-b616-1c6278d38642")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HV_CAPS" input
-			(at 106.68 96.52 90)
-			(uuid "67706258-d9fb-4bd2-99ae-baffe552ea3f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "mcu_en" input
 			(at 109.22 96.52 90)
 			(uuid "796decfe-c84d-4d56-aaeb-7ba82063c739")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "above_1" output
+			(at 123.19 99.06 0)
+			(uuid "a7effa4c-6085-476c-87e2-cbebf927a234")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "cur_sense" output
+			(at 123.19 101.6 0)
+			(uuid "f07f7f56-3eb6-4b4f-b968-64ede5b70ce4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -551,13 +601,105 @@
 		)
 	)
 	(sheet
+		(at 104.14 124.46)
+		(size 19.05 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "90bd79f8-5f7e-4ec8-978d-c0d61593fb92")
+		(property "Sheetname" "Feedback_2"
+			(at 104.14 123.7484 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "feedback_2.kicad_sch"
+			(at 104.14 140.2846 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(pin "A0_mux" input
+			(at 123.19 127 0)
+			(uuid "cbd4a818-df2f-47d3-9ee6-149317c6e7ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "A1_mux" input
+			(at 123.19 129.54 0)
+			(uuid "fe7da3c9-8359-4b4d-85fc-362ebe8c4feb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "A2_mux" input
+			(at 123.19 132.08 0)
+			(uuid "b41fbd86-8b28-4628-97a5-ec81759f4fd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "D_mux" output
+			(at 123.19 134.62 0)
+			(uuid "8a05dea4-243b-48e2-bcef-cfef9953eaa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "HV_CAPS" input
+			(at 104.14 127 180)
+			(uuid "862fc732-460c-4599-af14-b3781037834d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 121.92 58.42)
 		(size 33.02 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -576,12 +718,13 @@
 			)
 		)
 		(property "Sheetfile" "PiPico.kicad_sch"
-			(at 121.92 84.4046 0)
+			(at 121.92 84.328 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
+				(hide yes)
 			)
 		)
 		(pin "current_sense" input
@@ -644,29 +787,69 @@
 				(justify left)
 			)
 		)
-		(pin "ADC_GND" output
-			(at 133.35 83.82 270)
-			(uuid "6450202c-3765-4ce9-b794-3a40a837593f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "v_sense_HV" output
-			(at 137.16 83.82 270)
-			(uuid "43d2cc9f-139c-4209-9d67-ef9d8ca00fc2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "drive_en" output
 			(at 121.92 66.04 180)
 			(uuid "05b77526-35e6-4935-96a9-d9c0359f2be6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "A0_mux" output
+			(at 132.08 83.82 270)
+			(uuid "59d21791-368d-4a58-b715-d5d14d499a28")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "A1_mux" output
+			(at 134.62 83.82 270)
+			(uuid "e107f9ea-29e3-4bcb-b246-04d9481cb1b6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "A2_mux" output
+			(at 137.16 83.82 270)
+			(uuid "06138a87-6c75-4460-a17e-2acef3cf6e87")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "D_mux" input
+			(at 139.7 83.82 270)
+			(uuid "e6b9c3d1-be75-4c48-96af-818eed150142")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "hv_enable" output
+			(at 121.92 59.69 180)
+			(uuid "d164eed5-a4fd-4ccf-8926-ed0717251acf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "above_1" input
+			(at 127 83.82 270)
+			(uuid "7108c26e-5973-422c-9b74-7f16b13f07cf")
 			(effects
 				(font
 					(size 1.27 1.27)
