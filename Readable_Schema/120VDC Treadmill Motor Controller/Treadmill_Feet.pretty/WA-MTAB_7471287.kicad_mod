@@ -1,0 +1,226 @@
+(footprint "WA-MTAB_7471287"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -2.31 0)
+		(layer "F.SilkS")
+		(uuid "20cf7047-dd36-4615-ba28-b33c0264993c")
+		(effects
+			(font
+				(size 0.787402 0.787402)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WA-MTAB_7471287"
+		(at 4.96 2.04 0)
+		(layer "F.Fab")
+		(uuid "a5691ee4-55a8-4af1-8ef6-203ee804c372")
+		(effects
+			(font
+				(size 0.787402 0.787402)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ff32246-1690-416c-b082-a0ecbc1edbd4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "779581ad-5f1a-4127-98f9-5acbc1f8217f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.06 -0.5)
+		(end -3.8 -0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b61d0dcf-ad9e-411d-bb9c-10a3ad049e2f")
+	)
+	(fp_line
+		(start -4.06 0.5)
+		(end -4.06 -0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "497cc3b7-750f-4f00-b2c7-b2b8961fac62")
+	)
+	(fp_line
+		(start -3.8 0.5)
+		(end -4.06 0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a1d8fb3c-768b-4610-9b6e-24eaad13ecb7")
+	)
+	(fp_line
+		(start -1.3 -0.505)
+		(end 1.3 -0.505)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4932bbd8-3e8a-423c-9f20-ac4f87c41e86")
+	)
+	(fp_line
+		(start 1.3 0.505)
+		(end -1.3 0.505)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c7c0cebe-cb8d-410e-9689-5a6732ffcc66")
+	)
+	(fp_line
+		(start 3.8 -0.5)
+		(end 4.06 -0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "86fd66cd-2b7e-41b8-8bd7-00240022585a")
+	)
+	(fp_line
+		(start 4.06 -0.5)
+		(end 4.06 0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "26f5717f-34ba-4f32-9fec-bfc216b8d669")
+	)
+	(fp_line
+		(start 4.06 0.5)
+		(end 3.8 0.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6ec02d77-5301-4b3a-99b0-08a98b1da090")
+	)
+	(fp_poly
+		(pts
+			(xy -4.3 -1.2) (xy 4.3 -1.2) (xy 4.3 1.2) (xy -4.3 1.2)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.CrtYd")
+		(uuid "bacc9429-dd80-4bea-882d-bb1335f48825")
+	)
+	(fp_line
+		(start -3.96 -0.405)
+		(end -3.96 0.405)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d23a2f27-0ab1-4ea6-a55b-1ff25767dc27")
+	)
+	(fp_line
+		(start -3.96 0.405)
+		(end 3.96 0.405)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fe6472c8-5589-412c-9957-34fc50955a70")
+	)
+	(fp_line
+		(start 3.96 -0.405)
+		(end -3.96 -0.405)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ea9d3f9c-a3d0-4116-a370-f1618626b734")
+	)
+	(fp_line
+		(start 3.96 -0.405)
+		(end 3.96 0.405)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e01e07a3-0bf8-4e0a-9faa-6f78cf42747b")
+	)
+	(fp_rect
+		(start -4.85 -2.05)
+		(end 4.85 2.05)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "515bbd5b-01fa-454d-a14e-b84da8045743")
+	)
+	(pad "1" thru_hole circle
+		(at -2.54 0)
+		(size 1.95 1.95)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "536a6e45-e553-41ca-9efc-5bb24bfe28a9")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.95 1.95)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.102)
+		(uuid "84b774bd-0363-4b38-9c16-f4f846e31d11")
+	)
+	(embedded_fonts no)
+	(model "C:/Users/Vincent.Volpone/OneDrive - Gentex Corporation/Documents/HOME/High_Voltage_DC_Motor_Drive/Readable_Schema/Local_Components/7471287/WA-MTAB.step"
+		(offset
+			(xyz 0 0 2.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

@@ -1639,25 +1639,23 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "F"
-				(at -2.54 5.08 0)
+			(property "Reference" "F1"
+				(at -2.54 -1.016 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
-			(property "Value" "3557-20"
-				(at -2.54 -5.08 0)
+			(property "Value" "3588TR"
+				(at -2.54 -3.556 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left bottom)
 				)
 			)
-			(property "Footprint" "Treadmill_Feet:FUSE_3557-20"
+			(property "Footprint" "Treadmill_Feet:3588TR_6P73X16_KEY"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1667,7 +1665,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/3557-20_Keystone_Electronics.pdf"
+			(property "Datasheet" "https://www.keyelco.com/userAssets/file/K75p49.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1677,7 +1675,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Auto Fuse Holder; THM; Insulated Clip; 30 Amp; Yellow | Keystone Electronics 3557-20"
+			(property "Description" "Fuse Holder 20 A 500V 1 Circuit Blade Surface Mount"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1707,7 +1705,7 @@
 					(hide yes)
 				)
 			)
-			(property "MAXIMUM_PACKAGE_HEIGHT" "7.37mm"
+			(property "MAXIMUM_PACKAGE_HEIGHT" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -1717,7 +1715,7 @@
 					(hide yes)
 				)
 			)
-			(property "MPN" "3557-20"
+			(property "MPN" "3588TR"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1737,7 +1735,7 @@
 					(hide yes)
 				)
 			)
-			(property "SOURCE_URL" "https://www.snapeda.com/parts/3557-20/Keystone/view-part/"
+			(property "SOURCE_URL" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -1816,24 +1814,6 @@
 							)
 						)
 					)
-					(number "1_1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
 					(number "1_2"
 						(effects
 							(font
@@ -1852,7 +1832,27 @@
 							)
 						)
 					)
-					(number "2_1"
+					(number "2_2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(symbol "3557-20_1_0"
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1870,7 +1870,7 @@
 							)
 						)
 					)
-					(number "2_2"
+					(number "2"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -4098,6 +4098,152 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "WA-MTAB_1"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "MP"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Value" "WA-MTAB"
+				(at -3.048 -4.572 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "Treadmill_Feet:WA-MTAB_7471287"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "Description" "0.250\" (6.35mm) Quick Connect Male Solder Connector Non-Insulated"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "MANUFACTURER" "Würth Elektronik"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "MPN" "7471287"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(property "SOURCE_URL" "https://www.snapeda.com/parts/7471287/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+					(hide yes)
+				)
+			)
+			(symbol "WA-MTAB_1_0_0"
+				(circle
+					(center 0 0)
+					(radius 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power)
 			(pin_numbers
@@ -4647,12 +4793,6 @@
 		(uuid "734c7a70-e1d7-45fd-9477-b2477cffdcd5")
 	)
 	(junction
-		(at 36.83 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7c329c5e-8af0-43ee-a21d-5bd4909d2d4e")
-	)
-	(junction
 		(at 143.51 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4791,12 +4931,6 @@
 		(uuid "eb4962a9-2917-4abe-9987-0cd02808f78e")
 	)
 	(junction
-		(at 36.83 20.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ecdf09f1-0f6d-4d25-837e-1dab14a0471f")
-	)
-	(junction
 		(at 184.15 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4823,6 +4957,10 @@
 	(no_connect
 		(at 130.81 34.29)
 		(uuid "40f844b0-476f-427c-90b7-9afd965990d1")
+	)
+	(no_connect
+		(at 46.99 55.88)
+		(uuid "6b96f114-2a28-4a12-acb0-fd6da4bfb6ef")
 	)
 	(no_connect
 		(at 81.28 129.54)
@@ -4887,16 +5025,6 @@
 			(type default)
 		)
 		(uuid "05d45334-ae07-4ef2-8b61-ee48f07a2b9e")
-	)
-	(wire
-		(pts
-			(xy 46.99 55.88) (xy 46.99 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05dacbce-7777-400a-be5e-b71326ae0f29")
 	)
 	(wire
 		(pts
@@ -5007,6 +5135,16 @@
 			(type default)
 		)
 		(uuid "16795cbe-da38-4eb7-8d56-bbdbd2374742")
+	)
+	(wire
+		(pts
+			(xy 30.48 55.88) (xy 30.48 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1727e4a6-359a-4c31-a549-97a4706fec2b")
 	)
 	(wire
 		(pts
@@ -5140,16 +5278,6 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 55.88) (xy 30.48 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25ecfe4f-6289-4566-9efc-4d734eff1c5d")
-	)
-	(wire
-		(pts
 			(xy 161.29 111.76) (xy 193.04 111.76)
 		)
 		(stroke
@@ -5250,16 +5378,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 40.64) (xy 46.99 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30ab4e79-e509-47ca-afb8-0d896ac1c32a")
-	)
-	(wire
-		(pts
 			(xy 27.94 175.26) (xy 24.13 175.26)
 		)
 		(stroke
@@ -5350,16 +5468,6 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 20.32) (xy 30.48 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a7895b6-3e0c-4f18-a959-02a00f2f779c")
-	)
-	(wire
-		(pts
 			(xy 44.45 171.45) (xy 45.72 171.45)
 		)
 		(stroke
@@ -5410,16 +5518,6 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 20.32) (xy 36.83 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cbc6014-92d9-4474-a882-52736efe2922")
-	)
-	(wire
-		(pts
 			(xy 83.82 120.65) (xy 83.82 129.54)
 		)
 		(stroke
@@ -5427,6 +5525,16 @@
 			(type default)
 		)
 		(uuid "3f05c430-abc2-4bc1-8ba5-a20267e49d8e")
+	)
+	(wire
+		(pts
+			(xy 25.4 40.64) (xy 46.99 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40451841-04c3-461e-ac78-f4d5ff648b49")
 	)
 	(wire
 		(pts
@@ -5760,16 +5868,6 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 55.88) (xy 36.83 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b600ca2-233b-4e8d-aee5-a9ace6df714e")
-	)
-	(wire
-		(pts
 			(xy 45.72 80.01) (xy 50.8 80.01)
 		)
 		(stroke
@@ -5797,16 +5895,6 @@
 			(type default)
 		)
 		(uuid "6d4f1698-2d29-4d99-8452-d67e958928ad")
-	)
-	(wire
-		(pts
-			(xy 30.48 38.1) (xy 27.94 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fc34758-bcc1-4756-9e6f-7474b342b557")
 	)
 	(wire
 		(pts
@@ -5920,13 +6008,13 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 40.64) (xy 46.99 41.91)
+			(xy 30.48 20.32) (xy 30.48 30.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "85ce9ecf-7ee1-4839-b5cf-74d09d5f0f5b")
+		(uuid "8a7f2a09-5ace-49a9-8ee8-ac69ebb7b6a6")
 	)
 	(wire
 		(pts
@@ -5957,16 +6045,6 @@
 			(type default)
 		)
 		(uuid "8c4dcb71-326a-44be-98b9-4d5e87df1372")
-	)
-	(wire
-		(pts
-			(xy 30.48 43.18) (xy 27.94 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e0ca57e-c4b0-49e9-9ee9-82a293020e40")
 	)
 	(wire
 		(pts
@@ -6170,6 +6248,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 30.48) (xy 25.4 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a07c35dc-2d37-4b80-bbe2-99d4fcc5ba73")
+	)
+	(wire
+		(pts
 			(xy 158.75 71.12) (xy 154.94 71.12)
 		)
 		(stroke
@@ -6240,7 +6328,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 20.32) (xy 36.83 20.32)
+			(xy 30.48 20.32) (xy 46.99 20.32)
 		)
 		(stroke
 			(width 0)
@@ -6290,6 +6378,16 @@
 	)
 	(wire
 		(pts
+			(xy 30.48 50.8) (xy 25.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b41da775-845e-45f8-a3dc-bd818e3e0697")
+	)
+	(wire
+		(pts
 			(xy 193.04 111.76) (xy 193.04 129.54)
 		)
 		(stroke
@@ -6310,7 +6408,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 55.88) (xy 30.48 55.88)
+			(xy 30.48 55.88) (xy 46.99 55.88)
 		)
 		(stroke
 			(width 0)
@@ -6497,16 +6595,6 @@
 			(type default)
 		)
 		(uuid "d0b97c2a-aa9e-464c-b345-e54d2fb2375d")
-	)
-	(wire
-		(pts
-			(xy 36.83 20.32) (xy 46.99 20.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d168be9d-2f29-4ad5-8ecf-a9e95e7b6635")
 	)
 	(wire
 		(pts
@@ -6727,16 +6815,6 @@
 			(type default)
 		)
 		(uuid "f77c14fc-4aab-4b49-a57d-19bad3d23ea4")
-	)
-	(wire
-		(pts
-			(xy 36.83 46.99) (xy 36.83 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7c3b083-f820-4507-a691-bf940481763d")
 	)
 	(wire
 		(pts
@@ -7938,6 +8016,117 @@
 		)
 	)
 	(symbol
+		(lib_name "WA-MTAB_1")
+		(lib_id "Treadmill_Comp:WA-MTAB")
+		(at 20.32 40.64 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "28cfeab4-1118-4bc9-a2d7-58a3ead48010")
+		(property "Reference" "MP1"
+			(at 20.32 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WA-MTAB"
+			(at 20.32 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:WA-MTAB_7471287"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Description" "0.250\" (6.35mm) Quick Connect Male Solder Connector Non-Insulated"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "Würth Elektronik"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MPN" "7471287"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/7471287/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+			(at 20.32 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "691b20b5-3538-45de-bee4-f146279f3a9c")
+		)
+		(pin "1"
+			(uuid "41ac0806-93a8-465c-88c3-ca3017a9f17d")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
+					(reference "MP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 135.89 120.65 90)
 		(unit 1)
@@ -8932,78 +9121,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Treadmill_Comp:ERZ-V14D241")
-		(at 46.99 41.91 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5d810be6-4569-4e12-bc8d-2b232583734e")
-		(property "Reference" "R49"
-			(at 49.53 46.9899 90)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "ERZ-V14D241"
-			(at 49.53 49.5299 90)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:RES_ERZ-V14D241_PAN"
-			(at 46.99 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "ERZ-V14D241"
-			(at 46.99 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 46.99 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1f771184-4f51-4917-9ea6-ca92c3d6c7d1")
-		)
-		(pin "2"
-			(uuid "b00c9c38-ffa5-4e00-84c1-e21c2f747cbe")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
-					(reference "R49")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 232.41 118.11 0)
 		(unit 1)
@@ -9068,6 +9185,117 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
 					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "WA-MTAB_1")
+		(lib_id "Treadmill_Comp:WA-MTAB")
+		(at 20.32 30.48 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "63911aba-2f57-4c2b-a33f-d2aaec7328ed")
+		(property "Reference" "MP3"
+			(at 20.32 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WA-MTAB"
+			(at 20.32 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:WA-MTAB_7471287"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Description" "0.250\" (6.35mm) Quick Connect Male Solder Connector Non-Insulated"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "Würth Elektronik"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MPN" "7471287"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/7471287/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+			(at 20.32 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8e535cfa-0da9-478b-8617-fd391e88f5a1")
+		)
+		(pin "1"
+			(uuid "f1bbb9ee-5953-4e4a-a06e-aa158eead1fc")
+		)
+		(instances
+			(project ""
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
+					(reference "MP3")
 					(unit 1)
 				)
 			)
@@ -9557,6 +9785,117 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
 					(reference "R67")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "WA-MTAB_1")
+		(lib_id "Treadmill_Comp:WA-MTAB")
+		(at 20.32 50.8 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "810ca4a7-653a-4d21-999d-2a186620af40")
+		(property "Reference" "MP2"
+			(at 20.32 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WA-MTAB"
+			(at 20.32 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:WA-MTAB_7471287"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Description" "0.250\" (6.35mm) Quick Connect Male Solder Connector Non-Insulated"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/7471287_Würth_Elektronik.pdf"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "Würth Elektronik"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MPN" "7471287"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/7471287/W%25C3%25BCrth+Elektronik+Midcom/view-part/"
+			(at 20.32 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7a0c0670-4202-4e2f-aebb-c21bfa9660b4")
+		)
+		(pin "1"
+			(uuid "5d5ebacc-997a-42e8-b534-4a5f1248b5bf")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
+					(reference "MP2")
 					(unit 1)
 				)
 			)
@@ -10255,78 +10594,6 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
 					(reference "JP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 22.86 40.64 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "99be9f91-f5aa-4334-aa18-0a8d76d3dbaa")
-		(property "Reference" "J1"
-			(at 22.86 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TB005-762-03BE"
-			(at 22.86 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:CUI_TB005_-762-03BE"
-			(at 22.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.sameskydevices.com/product/resource/tb005-762.pdf"
-			(at 22.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 22.86 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "6d36e220-c8e1-4f1f-a79a-6c85459fad6a")
-		)
-		(pin "2"
-			(uuid "5393c26c-b7cf-45d5-b87a-889c718d5572")
-		)
-		(pin "1"
-			(uuid "dc678c82-333e-40fa-bafa-f8f0de0246f3")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
-					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -11315,79 +11582,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Treadmill_Comp:ERZ-V14D241")
-		(at 36.83 34.29 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c44ab73e-91d9-4b97-a948-d1387471d838")
-		(property "Reference" "R50"
-			(at 39.37 39.3699 90)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "ERZ-V14D241"
-			(at 39.37 41.9099 90)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:RES_ERZ-V14D241_PAN"
-			(at 36.83 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "ERZ-V14D241"
-			(at 36.83 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "aea1e9e9-07ed-469c-8c39-1ab60056762b")
-		)
-		(pin "2"
-			(uuid "cb2e7ede-8031-48f6-95f3-9385f6857015")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0"
-					(reference "R50")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Treadmill_Comp:RCWCTE")
 		(at 172.72 19.05 90)
 		(unit 1)
@@ -11869,7 +12063,7 @@
 				)
 			)
 		)
-		(property "Value" "3557-20"
+		(property "Value" "3588TR"
 			(at 35.56 114.046 0)
 			(effects
 				(font
@@ -11877,7 +12071,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Treadmill_Feet:FUSE_3557-20"
+		(property "Footprint" "Treadmill_Feet:3588TR_6P73X16_KEY"
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11887,7 +12081,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/3557-20_Keystone_Electronics.pdf"
+		(property "Datasheet" "https://www.keyelco.com/userAssets/file/K75p49.pdf"
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11897,7 +12091,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Auto Fuse Holder; THM; Insulated Clip; 30 Amp; Yellow | Keystone Electronics 3557-20"
+		(property "Description" "Fuse Holder 20 A 500V 1 Circuit Blade Surface Mount"
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11927,7 +12121,7 @@
 				(hide yes)
 			)
 		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "7.37mm"
+		(property "MAXIMUM_PACKAGE_HEIGHT" ""
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11937,7 +12131,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "3557-20"
+		(property "MPN" "3588TR"
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11957,7 +12151,7 @@
 				(hide yes)
 			)
 		)
-		(property "SOURCE_URL" "https://www.snapeda.com/parts/3557-20/Keystone/view-part/"
+		(property "SOURCE_URL" ""
 			(at 38.1 110.49 0)
 			(effects
 				(font
@@ -11977,13 +12171,13 @@
 				(hide yes)
 			)
 		)
-		(pin "1_1"
+		(pin "1"
 			(uuid "95104cf8-4b16-49d4-aafa-a014fabb3056")
 		)
 		(pin "2_2"
 			(uuid "0c84fe05-186f-4baf-a5fc-424a3dec2a86")
 		)
-		(pin "2_1"
+		(pin "2"
 			(uuid "c962d2aa-1fc8-41c5-b486-1a2bd007080f")
 		)
 		(pin "1_2"

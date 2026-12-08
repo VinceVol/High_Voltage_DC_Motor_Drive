@@ -58,20 +58,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "starved_thermal|105750000|169750000|f62c38e3-1afc-4e67-925f-6c8d395670cb|fd98de06-01bb-44fa-be4b-6c62cd6746d1|F.Cu",
-          ""
-        ],
-        [
-          "starved_thermal|24040000|152500000|a2ed5cd7-a865-4d77-af32-a722c5a35bcd|fdc63e12-2e72-4dce-8abc-fbcdac9fdf38|B.Cu",
-          ""
-        ],
-        [
-          "starved_thermal|37747500|152500000|b22b5adc-78bc-46f0-883f-a35d5d4b030c|78ebcba2-dee5-4f36-bc03-72271b18151e|B.Cu",
-          ""
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -915,6 +902,9 @@
       "Net-(PS5-+Vout)": [
         "5W LowV"
       ],
+      "Net-(Q1-D)": [
+        "HIGH CURRENT"
+      ],
       "Net-(Q1-G)": [
         "Gate drive"
       ],
@@ -923,6 +913,9 @@
       ],
       "Net-(Q3-G)": [
         "Gate drive"
+      ],
+      "Net-(Q3-S)": [
+        "HIGH CURRENT"
       ],
       "Net-(Q4-G)": [
         "Gate drive"
