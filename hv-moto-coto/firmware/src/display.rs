@@ -55,6 +55,7 @@ enum MenuOptions {
     Autotune,
     SetRpmRange,
     SetIRange,
+    SetMag,
     SetManualAuto,
     GoBack,
     None,
@@ -276,6 +277,7 @@ pub async fn enter_menu<'a, DI>(
         .add_item("Autotune", "", |_| MenuOptions::Autotune)
         .add_item("Set Max Rpm", "", |_| MenuOptions::SetRpmRange)
         .add_item("Set Max Current", "", |_| MenuOptions::SetIRange)
+        .add_item("Set #Magnets", "", |_| MenuOptions::SetMag)
         .add_item("Set Mode", "", |_| MenuOptions::SetManualAuto)
         .add_item("Exit", "", |_| MenuOptions::GoBack)
         .build();
@@ -342,6 +344,18 @@ pub async fn enter_menu<'a, DI>(
                             display,
                         )
                         .await as u16,
+                        flash_mut,
+                    )
+                    .await
+                }
+                MenuOptions::SetMag => {
+                    ControllerConfig::store_mag(
+                        adjust_screen(
+                            "--Max RPM Set--",
+                            ControllerConfig::load_mag(flash_mut).await as f32,
+                            display,
+                        )
+                        .await as u8,
                         flash_mut,
                     )
                     .await

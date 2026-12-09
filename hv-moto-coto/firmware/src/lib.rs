@@ -50,7 +50,7 @@ pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Wat
 pub mod adc_runner;
 // Current sense TMCS1126B4
 pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 10> = Watch::new(); //Current Sense
-pub static I_CORR_NUM: f32 = 100.0; //Correction factor for the current sense 100mv/A
+pub static I_CORR_NUM: f32 = 100.0 * 3.3 / 5.0; //Correction factor for the current sense 100mv/A
 pub static I_CORR_OFF: Mutex<CriticalSectionRawMutex, f32> = Mutex::new(1650f32); //Current offset from zero in the current sense loop. Calibrate when motor off
 pub static I_DEL_MS: u64 = 50; //how often should we even check the current
 pub static I_INTR: Signal<CriticalSectionRawMutex, u16> = Signal::new();

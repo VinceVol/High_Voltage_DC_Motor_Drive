@@ -41,7 +41,7 @@ async fn main(spawner: Spawner) {
     let debug_pin = Output::new(p.PIN_8, embassy_rp::gpio::Level::Low);
     core::mem::forget(debug_pin); // Keeps pin configured, avoids ownership headaches
 
-    let _ = spawner.spawn(run_hall(p.PIN_6.into()).unwrap());
+    let _ = spawner.spawn(run_hall(p.PIN_6.into(), flash_p).unwrap());
     info!("Hall sense initiated");
     let _ = spawner.spawn(adc_runner::adc_runner(p.PIN_28, p.PIN_27, p.ADC, flash_p).unwrap());
     info!("adc runner initiated");

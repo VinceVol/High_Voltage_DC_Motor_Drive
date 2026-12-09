@@ -5,13 +5,20 @@ use core::future::Future;
 use core_logic::hall_math::{extract_rpm, HallError};
 use embassy_futures::select::Either;
 use embassy_rp::{
+    flash::{Async, Flash},
+    peripherals::FLASH,
+};
+use embassy_rp::{
     gpio::{AnyPin, Input},
     Peri,
 };
-use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, watch::Receiver};
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
 use embassy_time::{Duration, Instant, Ticker, Timer};
 
-use crate::{CURR_DRAW_THRESH_FOR_ZERO, HALL_CNT, I_WATCH, RPM_FILT_WATCH, RPM_RAW_WATCH};
+use crate::{
+    saved_param::ControllerConfig, CURR_DRAW_THRESH_FOR_ZERO, FLASH_MUT_SIZE, HALL_CNT, I_WATCH,
+    RPM_FILT_WATCH, RPM_RAW_WATCH,
+};
 
 struct HallSense {
     pin: Input<'static>,
@@ -29,14 +36,21 @@ const SLOW_RESP: u64 = 6000000; // equates to 10 rpm with 1 magnet
 const STOPPED_THRESHOLD_US: u64 = 600000;
 
 #[embassy_executor::task]
-pub async fn run_hall(hall_pin: Peri<'static, AnyPin>) {
+pub async fn run_hall(
+    hall_pin: Peri<'static, AnyPin>,
+    flash_mut: &'static Mutex<
+        CriticalSectionRawMutex,
+        Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+    >,
+) {
     let mut fn_timer = Instant::now();
     let mut hall_sensor = HallSense::init(hall_pin);
+    let mag_cnt = ControllerConfig::load_mag(flash_mut).await as u64;
     loop {
         //send raw result to the raw watch -- mostly autotune functionality
         RPM_RAW_WATCH
             .sender()
-            .send((60000000 / hall_sensor.speed_list[HALL_CNT - 1]) as u16);
+            .send((60000000 / (mag_cnt * hall_sensor.speed_list[HALL_CNT - 1])) as u16);
 
         //For regular operation filter the data to make sure its clean
         // defmt::info!("rpm: {}", (60000000 / hall_sensor.speed_list[HALL_CNT - 1]));

@@ -29,8 +29,9 @@ pub struct ControllerConfig {
     pub max_rpm: u16,
     pub max_current_ma: u16,
     pub man_mod: u8,
+    pub mag_cnt: u8, //number of magnets
     flash_check: [u8; 8],
-    _pad: [u8; 3],
+    _pad: [u8; 2],
 }
 
 const FLASH_CHECK: [u8; 8] = *b"PidConfi";
@@ -49,8 +50,9 @@ impl Default for ControllerConfig {
             man_mod: 0,
             max_rpm: 2000,
             max_current_ma: 1000,
+            mag_cnt: 1,
             flash_check: FLASH_CHECK,
-            _pad: [0, 0, 0],
+            _pad: [0, 0],
         }
     }
 }
@@ -170,6 +172,28 @@ impl ControllerConfig {
     ) -> u16 {
         let current_config = Self::load(flash_mut).await.unwrap();
         current_config.max_current_ma
+    }
+
+    //Magnet count store/ load
+    pub async fn store_mag(
+        new_mag_cnt: u8,
+        flash_mut: &Mutex<
+            CriticalSectionRawMutex,
+            Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+        >,
+    ) {
+        let mut current_config = Self::load(flash_mut).await.unwrap();
+        current_config.mag_cnt = new_mag_cnt;
+        current_config.save(flash_mut).await.unwrap();
+    }
+    pub async fn load_mag(
+        flash_mut: &Mutex<
+            CriticalSectionRawMutex,
+            Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
+        >,
+    ) -> u8 {
+        let current_config = Self::load(flash_mut).await.unwrap();
+        current_config.mag_cnt
     }
 
     //Motor Mode Auto/Man store/ load
