@@ -17,7 +17,7 @@ use embassy_time::{Duration, Instant, Ticker, Timer};
 
 use crate::{
     saved_param::ControllerConfig, CURR_DRAW_THRESH_FOR_ZERO, FLASH_MUT_SIZE, HALL_CNT, I_WATCH,
-    RPM_FILT_WATCH, RPM_RAW_WATCH,
+    RPM_RAW_WATCH,
 };
 
 struct HallSense {
@@ -47,16 +47,14 @@ pub async fn run_hall(
     let mut hall_sensor = HallSense::init(hall_pin);
     let mag_cnt = ControllerConfig::load_mag(flash_mut).await as u64;
     loop {
-        //send raw result to the raw watch -- mostly autotune functionality
+        //For regular operation filter the data to make sure its clean
+        // For now using the .populate to fill the speed_list and assuming data is
+        // somewhat clean -- filtering this result makes getting
+        let _filt_res = hall_sensor.populate(&mut fn_timer).await;
+
         RPM_RAW_WATCH
             .sender()
             .send((60000000 / (mag_cnt * hall_sensor.speed_list[HALL_CNT - 1])) as u16);
-
-        //For regular operation filter the data to make sure its clean
-        // defmt::info!("rpm: {}", (60000000 / hall_sensor.speed_list[HALL_CNT - 1]));
-        let filt_res = hall_sensor.populate(&mut fn_timer).await;
-        // defmt::info!("Filtered speed sense: {}", filt_res);
-        RPM_FILT_WATCH.sender().send(filt_res);
     }
 }
 

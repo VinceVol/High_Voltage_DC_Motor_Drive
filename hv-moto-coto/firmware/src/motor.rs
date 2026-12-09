@@ -10,9 +10,9 @@ use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, w
 use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
-    pwm::Direction, saved_param::ControllerConfig, speed_sense::HallRpm, DIR_REQ_SIG, DIR_WATCH,
-    FLASH_MUT_SIZE, I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH,
-    RPM_FILT_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
+    pwm::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH, FLASH_MUT_SIZE,
+    I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH, RPM_RAW_WATCH,
+    RPM_REF_RATE_MS, RPM_REQ_WATCH,
 };
 
 #[embassy_executor::task]
@@ -38,7 +38,7 @@ pub async fn run_motor(
 
     //rpm/speed
     let mut rpm_stpt: u16 = 0; //Representing the rpm goal
-    let mut rpm_watch = RPM_FILT_WATCH.receiver().unwrap(); //Direct feed from the hall sensor
+    let mut rpm_watch = RPM_RAW_WATCH.receiver().unwrap(); //Direct feed from the hall sensor
     let mut rpm = 0; //Tacking speed measurement pulling from RPM_FILT_WATCH
     let mut speed_ticker = Ticker::every(Duration::from_millis(RPM_REF_RATE_MS)); //PID Refresh Rate speed loop
     let mut rpm_stpnt_watch = RPM_REQ_WATCH.receiver().unwrap();
@@ -119,7 +119,7 @@ pub async fn run_motor(
         match select::select(speed_ticker.next(), current_ticker.next()).await {
             select::Either::First(_) => {
                 //RPM LOOP
-                if let Some(HallRpm::Good(new_rpm)) = rpm_watch.try_get() {
+                if let Some(new_rpm) = rpm_watch.try_get() {
                     rpm = new_rpm;
                 }
                 let norm_rpm_stpnt = rpm_stpt as f32 / max_speed as f32;
@@ -173,8 +173,8 @@ pub async fn run_motor(
             }
         }
 
-        // Back-EMF Feed-Forward
-        let total_command = current_pid_output + (feed_forward as f32) / 1000f32;
+        // Back-EMF Feed-Forward ** FIX ignoring feed forward for now**
+        let total_command = current_pid_output; // + (feed_forward as f32) / 1000f32;
 
         // Hardware PWM output scaling (0-1000)
         let pwm_float = total_command * 1000.0;
@@ -191,7 +191,7 @@ pub async fn run_motor(
 
 async fn change_directions<'a>(
     new_direction: Direction,
-    rpm_watch: &mut Receiver<'a, CriticalSectionRawMutex, HallRpm, 100>,
+    rpm_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
 ) {
     let mut rpm = RPM_BFR_DIR_SWTCH + 100;
     //Turn motor off before switching
@@ -200,7 +200,7 @@ async fn change_directions<'a>(
         Timer::after(Duration::from_millis(20)).await;
 
         // Update rpm from the watch channel without blocking
-        if let Some(HallRpm::Good(new_rpm)) = rpm_watch.try_changed() {
+        if let Some(new_rpm) = rpm_watch.try_changed() {
             rpm = new_rpm;
         } else {
             Timer::after(Duration::from_millis(1)).await;

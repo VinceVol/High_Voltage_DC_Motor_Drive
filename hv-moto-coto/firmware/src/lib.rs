@@ -6,7 +6,7 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::{button::ButtonSignal, pwm::Direction, safety::ControllerCond, speed_sense::HallRpm};
+use crate::{button::ButtonSignal, pwm::Direction, safety::ControllerCond};
 
 pub mod bus_init;
 
@@ -26,7 +26,6 @@ pub static RPM_REF_RATE_MS: u64 = 20;
 //Rpms coms
 pub mod speed_sense;
 pub static RPM_BFR_DIR_SWTCH: u16 = 100;
-pub static RPM_FILT_WATCH: Watch<CriticalSectionRawMutex, HallRpm, 100> = Watch::new(); //The real rpm uploads here
 pub static HALL_CNT: usize = 4; //how many samples needed for rpm feedback
 pub static CURR_DRAW_THRESH_FOR_ZERO: f32 = 0.02; //The current draw at which we say with some confidence motor is off
 pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(); //The real rpm uploads here

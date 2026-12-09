@@ -36,6 +36,7 @@ use ssd1306::{
 
 use crate::manual_tune::enter_man_tune_screen;
 use crate::saved_param::MotorMode;
+use crate::DIR_REQ_SIG;
 use crate::{
     bus_init::TwiDevice, button::ButtonSignal, safety::ControllerCond,
     saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE, I_WATCH, RPM_RAW_WATCH,
@@ -126,7 +127,7 @@ pub async fn enter_main_screen<'a, DI>(
     let mut refresh_ticker = Ticker::every(Duration::from_millis(400)); //Display min refresh rate 24HZ
 
     let mut last_rpm = 0;
-    let mut last_rpm_stpt = 0;
+    let mut last_rpm_stpt: i16 = 0;
     let mut last_current = 0f32;
     let mut last_cond = ControllerCond::Ok;
 
@@ -195,18 +196,25 @@ pub async fn enter_main_screen<'a, DI>(
                     //IF the motor is in manual mode the setpoing is set within this loop
                     ButtonSignal::GoRight => match current_mode {
                         MotorMode::Manual => {
+                            if last_rpm_stpt < 0 && last_rpm_stpt + 50 > 0 {
+                                DIR_REQ_SIG.signal(crate::pwm::Direction::Forward);
+                            }
                             last_rpm_stpt += 50;
-                            last_rpm_stpt = last_rpm_stpt.clamp(0, current_max_rpm);
-                            RPM_REQ_WATCH.sender().send(last_rpm_stpt);
+                            last_rpm_stpt = last_rpm_stpt
+                                .clamp(-(current_max_rpm as i16), current_max_rpm as i16);
+                            RPM_REQ_WATCH.sender().send(last_rpm_stpt.abs() as u16);
                         }
                         _ => (),
                     },
                     ButtonSignal::GoLeft => match current_mode {
                         MotorMode::Manual => {
-                            if last_rpm_stpt >= 50 {
-                                last_rpm_stpt -= 50;
+                            if last_rpm_stpt > 0 && last_rpm_stpt - 50 < 0 {
+                                DIR_REQ_SIG.signal(crate::pwm::Direction::Reverse);
                             }
-                            RPM_REQ_WATCH.sender().send(last_rpm_stpt);
+                            last_rpm_stpt -= 50;
+                            last_rpm_stpt = last_rpm_stpt
+                                .clamp(-(current_max_rpm as i16), current_max_rpm as i16);
+                            RPM_REQ_WATCH.sender().send(last_rpm_stpt.abs() as u16);
                         }
                         _ => (),
                     },
