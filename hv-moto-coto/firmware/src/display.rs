@@ -337,6 +337,7 @@ pub async fn enter_menu<'a, DI>(
                         adjust_screen(
                             "--Max RPM Set--",
                             ControllerConfig::load_max_rpm(flash_mut).await as f32,
+                            50.0,
                             display,
                         )
                         .await as u16,
@@ -349,6 +350,7 @@ pub async fn enter_menu<'a, DI>(
                         adjust_screen(
                             "--Max RPM Set--",
                             ControllerConfig::load_max_i(flash_mut).await as f32,
+                            50.0,
                             display,
                         )
                         .await as u16,
@@ -361,6 +363,7 @@ pub async fn enter_menu<'a, DI>(
                         adjust_screen(
                             "--Max RPM Set--",
                             ControllerConfig::load_mag(flash_mut).await as f32,
+                            1.0,
                             display,
                         )
                         .await as u8,
@@ -381,6 +384,7 @@ pub async fn enter_menu<'a, DI>(
 pub async fn adjust_screen<DI>(
     adjusting_str: &'static str,
     starting_value: f32,
+    increments: f32,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
 ) -> f32
 where
@@ -422,10 +426,10 @@ where
             }
             //IF the motor is in manual mode the setpoing is set within this loop
             ButtonSignal::GoRight => {
-                last_value += 50f32;
+                last_value += increments;
             }
             ButtonSignal::GoLeft => {
-                last_value -= 50f32;
+                last_value -= increments;
             }
             _ => (),
         }

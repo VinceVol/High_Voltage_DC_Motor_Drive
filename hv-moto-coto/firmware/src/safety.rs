@@ -81,10 +81,10 @@ pub async fn be_safe(e_stop_out_p: Peri<'static, PIN_9>, dig_drive_en_p: Peri<'s
     }
 }
 
-const TIME_PRE_CHG_PANIC_MS: u64 = 100; //if caps take longer than 300 ms to start up throw flag
-const V_PRECH_THRESH: i64 = 5; //FIX Testing things at a low voltage for now so 5 will need to be changed TODO
-const UNDER_VOLT: i64 = 3; //FIX LATER and update to ~105
-const OVER_VOLT: i64 = 125;
+const TIME_PRE_CHG_PANIC_MS: u64 = 10000; //if caps take longer than 300 ms to start up throw flag
+const V_PRECH_THRESH: i64 = 120; //FIX Testing things at a low voltage for now so 5 will need to be changed TODO
+const UNDER_VOLT: i64 = 5; //FIX LATER and update to ~105
+const OVER_VOLT: i64 = 170;
 const STALL_RPM: u16 = 20;
 // const STALL_PWM: u16 = 100;
 // const HALL_ERR_CNT_THRESH: u8 = 4; //how many filtered rpm reads can return an error before we throw flag
