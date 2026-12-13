@@ -5938,7 +5938,7 @@
 			(uuid "c02bd05e-2b97-49a9-85fe-4ff16b170b60")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0"
 					(reference "U8")
 					(unit 1)
@@ -6680,7 +6680,7 @@
 			(uuid "96713825-1f48-4a22-ac79-f0cea19b2a23")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0"
 					(reference "U9")
 					(unit 1)

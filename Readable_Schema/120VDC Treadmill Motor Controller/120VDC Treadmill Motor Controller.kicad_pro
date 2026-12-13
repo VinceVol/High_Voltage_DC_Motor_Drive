@@ -866,6 +866,9 @@
       "/H_Bridge/ls_ps_+": [
         "1W 15V"
       ],
+      "/H_Bridge/ls_ps_-": [
+        "Gate drive"
+      ],
       "170V Rect": [
         "HIGH CURRENT"
       ],
@@ -876,10 +879,12 @@
         "15W5V"
       ],
       "5v 5w": [
-        "15W5V"
+        "15W5V",
+        "Gate drive"
       ],
       "LV_GND": [
-        "15W5V"
+        "15W5V",
+        "Gate drive"
       ],
       "Net-(C15-Pad2)": [
         "Gate Sink"
@@ -887,10 +892,16 @@
       "Net-(C18-Pad1)": [
         "Gate Sink"
       ],
+      "Net-(D1-Pad1)": [
+        "Gate drive"
+      ],
       "Net-(D2-Pad1)": [
         "Gate drive"
       ],
       "Net-(D3-Pad1)": [
+        "Gate drive"
+      ],
+      "Net-(D7-Pad1)": [
         "Gate drive"
       ],
       "Net-(J2-Pin_1)": [
@@ -921,6 +932,12 @@
         "Gate drive"
       ],
       "Net-(Q5-G)": [
+        "Gate drive"
+      ],
+      "Net-(Q6-D)": [
+        "Gate drive"
+      ],
+      "Net-(Q9-S)": [
         "Gate drive"
       ],
       "Net-(U1-OUTA)": [

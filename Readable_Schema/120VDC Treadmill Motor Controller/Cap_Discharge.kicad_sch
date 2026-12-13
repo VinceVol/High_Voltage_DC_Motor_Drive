@@ -2563,7 +2563,7 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(dnp no)
 		(uuid "242e78a8-1c79-48f1-be74-57a0009222ef")
 		(property "Reference" "R44"

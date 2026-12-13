@@ -3481,7 +3481,7 @@
 			(uuid "b6da64c5-bf77-4b84-b2e4-82e56809a933")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92"
 					(reference "TH2")
 					(unit 1)

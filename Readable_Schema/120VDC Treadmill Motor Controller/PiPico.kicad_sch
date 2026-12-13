@@ -5706,7 +5706,7 @@
 			(uuid "3ec4cd40-bce4-4d2f-8ae1-2297d5f3a7f5")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
 					(reference "J9")
 					(unit 1)

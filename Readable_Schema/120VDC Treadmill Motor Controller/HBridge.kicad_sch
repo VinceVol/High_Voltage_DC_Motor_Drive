@@ -2544,12 +2544,6 @@
 		(uuid "fe132827-12a0-46f8-aeab-44c0bda91c76")
 	)
 	(junction
-		(at 107.95 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "00f31a66-f65d-4cde-a2fb-300a105e117d")
-	)
-	(junction
 		(at 199.39 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2592,12 +2586,6 @@
 		(uuid "13825c10-02e5-4e48-b74f-6828dc003c0a")
 	)
 	(junction
-		(at 180.34 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "140ae5e4-b8c0-4b06-a230-6fd3d07b254d")
-	)
-	(junction
 		(at 251.46 24.13)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2610,18 +2598,6 @@
 		(uuid "181502f2-ce9e-4054-b113-ef98318cfe6c")
 	)
 	(junction
-		(at 134.62 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1b65764f-2da3-403e-8aa8-09bea7378b9f")
-	)
-	(junction
-		(at 102.87 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1bb7887e-aa29-4870-b580-63422b013509")
-	)
-	(junction
 		(at 199.39 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2632,6 +2608,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1d03d89d-f8fa-4d40-9ef5-132d877fbc4f")
+	)
+	(junction
+		(at 134.62 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1ece7eec-6c4f-4ca3-98b3-02c1929f75d9")
+	)
+	(junction
+		(at 194.31 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1fbab4bc-81fc-4475-b269-a93c8a7eea6f")
 	)
 	(junction
 		(at 247.65 111.76)
@@ -2706,22 +2694,28 @@
 		(uuid "3289d67e-faf8-440a-aeab-a9fced693815")
 	)
 	(junction
+		(at 121.92 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "36d73a10-1710-48ab-88da-08d692a874a0")
+	)
+	(junction
 		(at 194.31 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "376d8d9f-e6d9-4268-8c1c-5c7765e44788")
 	)
 	(junction
+		(at 121.92 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "379428bd-ce1c-4a28-9e42-943a5be91437")
+	)
+	(junction
 		(at 83.82 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3b4ea61e-d09e-4273-bd5d-83508fe65162")
-	)
-	(junction
-		(at 107.95 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3ce01475-f63f-4608-93ca-4a7e5803ac49")
 	)
 	(junction
 		(at 54.61 139.7)
@@ -2734,12 +2728,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4301c473-d466-48a5-b718-585c44f6256e")
-	)
-	(junction
-		(at 168.91 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "46a10063-a331-4e55-9d38-a2d5d70f9348")
 	)
 	(junction
 		(at 127 88.9)
@@ -2758,12 +2746,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "49f42f0e-3ecc-4dec-a56a-109096b180d5")
-	)
-	(junction
-		(at 193.04 121.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4dbb5cff-7b71-4b77-8740-11dd9531d8f1")
 	)
 	(junction
 		(at 91.44 25.4)
@@ -2826,6 +2808,12 @@
 		(uuid "645bcdde-5e80-4df3-88b2-1cf2f88b7d1d")
 	)
 	(junction
+		(at 168.91 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "66b8f5ef-0ee2-4ad2-93bf-beb8f1d4e458")
+	)
+	(junction
 		(at 161.29 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2856,12 +2844,6 @@
 		(uuid "748b3525-e725-415c-bcfa-4ef83efd46fa")
 	)
 	(junction
-		(at 187.96 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7588bc92-ea5b-4165-9fd0-b4f3007749ab")
-	)
-	(junction
 		(at 41.91 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2874,16 +2856,28 @@
 		(uuid "79dca34c-3981-49b7-8314-da5961d151f2")
 	)
 	(junction
+		(at 180.34 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7a082767-2ee0-45be-814f-35e3887b386c")
+	)
+	(junction
 		(at 162.56 24.13)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7b6b1ed3-0065-48c1-93ee-367634dca590")
 	)
 	(junction
-		(at 168.91 133.35)
+		(at 180.34 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7dc19fcb-1494-4560-9d4a-d85dfa8ecab4")
+		(uuid "7d387d3d-75a8-4cea-a2da-216dfef448a1")
+	)
+	(junction
+		(at 127 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7fd13b4b-5d18-40ba-b8f0-1bf54327afae")
 	)
 	(junction
 		(at 236.22 129.54)
@@ -2910,12 +2904,6 @@
 		(uuid "8300d9b9-31b7-4b20-bfc0-44573029b4ee")
 	)
 	(junction
-		(at 115.57 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "83b12665-8573-4d4d-9175-a423ffea77bb")
-	)
-	(junction
 		(at 191.77 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2940,6 +2928,12 @@
 		(uuid "8e5dadf3-e72a-493c-9753-5193e89d8b71")
 	)
 	(junction
+		(at 187.96 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8eb83fc0-5e67-4d4d-8e38-be59d2b2ea3c")
+	)
+	(junction
 		(at 24.13 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2952,16 +2946,16 @@
 		(uuid "910a0b39-19ec-49f3-9ffd-c38ab2d0d305")
 	)
 	(junction
-		(at 115.57 133.35)
+		(at 115.57 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "966d6cc8-feca-4334-afa6-b958ab3f598e")
+		(uuid "9390902e-be5f-4fa4-b83b-1fccc0e29fb7")
 	)
 	(junction
-		(at 161.29 133.35)
+		(at 161.29 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9d2633d6-c211-425b-a952-dd1f53aefc43")
+		(uuid "9c2e8a34-ea18-4c25-8171-28c29ab6fc95")
 	)
 	(junction
 		(at 121.92 110.49)
@@ -2974,6 +2968,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a3158968-d480-4af4-adf7-00cbd3ce3e62")
+	)
+	(junction
+		(at 107.95 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a37c48cf-ef30-431d-82f1-ef36b607d3c2")
+	)
+	(junction
+		(at 187.96 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aad4c1d0-5701-4ef0-8b9d-2536180a9baf")
 	)
 	(junction
 		(at 55.88 99.06)
@@ -3018,28 +3024,28 @@
 		(uuid "d1229abb-1c81-4f06-9221-b975fb0ee8ae")
 	)
 	(junction
+		(at 187.96 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d1ef22b6-9592-43e5-9758-3068a42eeeb9")
+	)
+	(junction
 		(at 48.26 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d9b6581c-742f-4f11-aae8-2c4f69c159af")
 	)
 	(junction
-		(at 187.96 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "db975928-c057-4932-95c3-4b4979a2dacd")
-	)
-	(junction
-		(at 127 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dbf08103-57ac-4957-9120-75a03fc8e86c")
-	)
-	(junction
 		(at 241.3 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e4bbe0c1-7158-4913-a9d7-85abe1957698")
+	)
+	(junction
+		(at 107.95 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e515191e-bd8c-484e-b534-318d844cef4b")
 	)
 	(junction
 		(at 36.83 72.39)
@@ -3054,6 +3060,12 @@
 		(uuid "e98536f5-becd-49d4-8d32-504251ff2dba")
 	)
 	(junction
+		(at 115.57 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ec472058-3af1-4341-aa4b-036932fef097")
+	)
+	(junction
 		(at 247.65 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3066,16 +3078,16 @@
 		(uuid "f49a4829-61e4-4a92-816a-542496bd3d73")
 	)
 	(junction
-		(at 127 121.92)
+		(at 101.6 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f69a2cc6-23fa-4539-ba54-44d761fa6d53")
+		(uuid "f57bbe11-22e7-4517-8481-dc3f04b1f0dc")
 	)
 	(junction
-		(at 180.34 116.84)
+		(at 107.95 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f8f46e9f-8339-4e3a-a1ad-40599b48bc10")
+		(uuid "fa90c4a8-cd21-429e-855a-a0e00b46409b")
 	)
 	(junction
 		(at 134.62 110.49)
@@ -3171,6 +3183,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 123.19) (xy 194.31 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "025e373e-8529-438c-9197-9852843f9a2a")
+	)
+	(wire
+		(pts
 			(xy 251.46 33.02) (xy 251.46 34.29)
 		)
 		(stroke
@@ -3251,6 +3273,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 134.62) (xy 130.81 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b1d42a9-7d9f-457e-98ab-1cc64b922f27")
+	)
+	(wire
+		(pts
 			(xy 66.04 111.76) (xy 55.88 111.76)
 		)
 		(stroke
@@ -3278,6 +3310,16 @@
 			(type default)
 		)
 		(uuid "0d053051-f6a5-4e3d-89a4-5101736a423a")
+	)
+	(wire
+		(pts
+			(xy 102.87 116.84) (xy 96.52 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d1382c1-de4e-4f70-bc7d-5b842a1bc36b")
 	)
 	(wire
 		(pts
@@ -3311,23 +3353,23 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 116.84) (xy 180.34 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1105e13b-597e-4774-a55a-c9bb6669c037")
-	)
-	(wire
-		(pts
-			(xy 161.29 127) (xy 161.29 133.35)
+			(xy 161.29 134.62) (xy 161.29 140.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "11ef041b-c79f-4451-a1ea-ea4fd6083a95")
+	)
+	(wire
+		(pts
+			(xy 101.6 123.19) (xy 101.6 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1201a166-5f3f-4275-a39e-c47725d0ff5b")
 	)
 	(wire
 		(pts
@@ -3338,16 +3380,6 @@
 			(type default)
 		)
 		(uuid "127f48cc-ef1c-47b3-8700-38432ffeed72")
-	)
-	(wire
-		(pts
-			(xy 187.96 116.84) (xy 187.96 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13488187-ced4-4afd-9805-7cbc9765fbf0")
 	)
 	(wire
 		(pts
@@ -3381,16 +3413,6 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 130.81) (xy 194.31 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1551ec99-92e7-4b24-8409-55ee0bef36ca")
-	)
-	(wire
-		(pts
 			(xy 170.18 88.9) (xy 168.91 88.9)
 		)
 		(stroke
@@ -3398,6 +3420,16 @@
 			(type default)
 		)
 		(uuid "1564ce95-30d4-4188-adc1-2ee4503c54ee")
+	)
+	(wire
+		(pts
+			(xy 123.19 123.19) (xy 127 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17aea161-9339-4f0a-9d4d-0447009c6f05")
 	)
 	(wire
 		(pts
@@ -3411,16 +3443,6 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 132.08) (xy 187.96 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "186a535e-de0c-4b51-abd9-de35a3f4179b")
-	)
-	(wire
-		(pts
 			(xy 199.39 106.68) (xy 194.31 106.68)
 		)
 		(stroke
@@ -3428,16 +3450,6 @@
 			(type default)
 		)
 		(uuid "191aa338-8af8-48a5-8325-5088b87d9917")
-	)
-	(wire
-		(pts
-			(xy 199.39 121.92) (xy 196.85 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19f1b712-0d8e-4550-b879-e8f8ab71cbc8")
 	)
 	(wire
 		(pts
@@ -3461,7 +3473,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 127) (xy 134.62 133.35)
+			(xy 134.62 134.62) (xy 134.62 140.97)
 		)
 		(stroke
 			(width 0)
@@ -3488,16 +3500,6 @@
 			(type default)
 		)
 		(uuid "1cc759b9-7d9e-492e-b702-cc0ed95fd56b")
-	)
-	(wire
-		(pts
-			(xy 127 132.08) (xy 127 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1da18fe2-fd27-46da-a51a-dd78910a782c")
 	)
 	(wire
 		(pts
@@ -3541,6 +3543,16 @@
 	)
 	(wire
 		(pts
+			(xy 194.31 129.54) (xy 177.8 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2229b324-7469-443d-bc37-e6ade2d8bdbc")
+	)
+	(wire
+		(pts
 			(xy 130.81 93.98) (xy 130.81 96.52)
 		)
 		(stroke
@@ -3551,16 +3563,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 121.92) (xy 127 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "249e3cb9-5f6a-41c6-9d7a-f30ab5e88358")
-	)
-	(wire
-		(pts
 			(xy 107.95 74.93) (xy 107.95 91.44)
 		)
 		(stroke
@@ -3568,6 +3570,26 @@
 			(type default)
 		)
 		(uuid "25397a57-e72e-4e1e-8830-c6ca5ad31519")
+	)
+	(wire
+		(pts
+			(xy 181.61 123.19) (xy 177.8 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2581c3a1-7f61-4b5c-bd6e-47c337209d80")
+	)
+	(wire
+		(pts
+			(xy 96.52 119.38) (xy 99.06 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26728546-0430-467c-b7fd-e2f63192ac41")
 	)
 	(wire
 		(pts
@@ -3611,6 +3633,16 @@
 	)
 	(wire
 		(pts
+			(xy 194.31 123.19) (xy 194.31 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27051cdb-0c1d-4b79-95b6-2f0a1c71024e")
+	)
+	(wire
+		(pts
 			(xy 168.91 67.31) (xy 168.91 66.04)
 		)
 		(stroke
@@ -3651,6 +3683,16 @@
 	)
 	(wire
 		(pts
+			(xy 99.06 129.54) (xy 101.6 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ad542b1-1721-4110-84b6-bbd9b4d2d090")
+	)
+	(wire
+		(pts
 			(xy 146.05 140.97) (xy 161.29 140.97)
 		)
 		(stroke
@@ -3658,16 +3700,6 @@
 			(type default)
 		)
 		(uuid "2ca875ee-8bf9-4a4d-9bef-bfd897a2e168")
-	)
-	(wire
-		(pts
-			(xy 180.34 116.84) (xy 180.34 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cf9c95f-82a5-4ab5-bd4f-de25b5f09ba9")
 	)
 	(wire
 		(pts
@@ -3721,16 +3753,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 121.92) (xy 99.06 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "344f59f7-99d1-4416-9700-fc98b12c6afe")
-	)
-	(wire
-		(pts
 			(xy 236.22 99.06) (xy 240.03 99.06)
 		)
 		(stroke
@@ -3758,16 +3780,6 @@
 			(type default)
 		)
 		(uuid "36c720b8-3a25-46e3-a87f-5142a9196188")
-	)
-	(wire
-		(pts
-			(xy 180.34 133.35) (xy 168.91 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "375266cf-fcda-47cb-b6ff-45f4dd2dfa79")
 	)
 	(wire
 		(pts
@@ -3811,7 +3823,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 110.49) (xy 161.29 116.84)
+			(xy 161.29 110.49) (xy 161.29 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3828,16 +3840,6 @@
 			(type default)
 		)
 		(uuid "3c20be3e-0d49-4cd1-b0ad-11515785796a")
-	)
-	(wire
-		(pts
-			(xy 99.06 133.35) (xy 107.95 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cb909c5-9135-4da5-95c5-7c293115a2d6")
 	)
 	(wire
 		(pts
@@ -3891,13 +3893,23 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 133.35) (xy 161.29 140.97)
+			(xy 107.95 151.13) (xy 115.57 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40030653-0f20-476b-bcf3-4f18ba833f94")
+		(uuid "401a894b-a686-414b-b9be-fe0c72933602")
+	)
+	(wire
+		(pts
+			(xy 121.92 137.16) (xy 121.92 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40f6dea3-cb36-4749-8cc1-96372ab21fff")
 	)
 	(wire
 		(pts
@@ -3961,7 +3973,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 149.86) (xy 146.05 153.67)
+			(xy 146.05 163.83) (xy 146.05 167.64)
 		)
 		(stroke
 			(width 0)
@@ -3991,16 +4003,6 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 116.84) (xy 107.95 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46cddac1-fa3c-4a60-b7c6-845a574c8842")
-	)
-	(wire
-		(pts
 			(xy 191.77 57.15) (xy 191.77 58.42)
 		)
 		(stroke
@@ -4018,16 +4020,6 @@
 			(type default)
 		)
 		(uuid "47bc32e3-e4fd-4ff8-a15d-19e70dbf8b1a")
-	)
-	(wire
-		(pts
-			(xy 199.39 116.84) (xy 187.96 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "486f991e-e1a4-4e07-9395-2e6370fccb45")
 	)
 	(wire
 		(pts
@@ -4141,16 +4133,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 132.08) (xy 180.34 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d971026-d201-4019-8432-22e30aaa501b")
-	)
-	(wire
-		(pts
 			(xy 180.34 100.33) (xy 173.99 100.33)
 		)
 		(stroke
@@ -4161,23 +4143,23 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 121.92) (xy 99.06 121.92)
+			(xy 106.68 123.19) (xy 101.6 123.19)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4f27cb21-5c78-4562-b1ab-3951f9489694")
+		(uuid "4f6a9d4b-ff81-4045-8606-2be5472df36b")
 	)
 	(wire
 		(pts
-			(xy 102.87 119.38) (xy 102.87 121.92)
+			(xy 107.95 142.24) (xy 107.95 140.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4f295403-0058-4754-b0cc-75aeb0779d28")
+		(uuid "516e5ed7-58ac-424d-8646-0e318a7968aa")
 	)
 	(wire
 		(pts
@@ -4231,13 +4213,13 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 121.92) (xy 118.11 121.92)
+			(xy 172.72 123.19) (xy 168.91 123.19)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5703be6f-96cd-4dac-af5f-9b6bbffbc479")
+		(uuid "56b59fd0-3ddb-4546-bcc7-21f83bec9b42")
 	)
 	(wire
 		(pts
@@ -4268,6 +4250,16 @@
 			(type default)
 		)
 		(uuid "57daa117-6e18-42af-87bd-8dc6b9047e38")
+	)
+	(wire
+		(pts
+			(xy 196.85 119.38) (xy 196.85 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59528c79-2382-4012-9bc3-85a676027610")
 	)
 	(wire
 		(pts
@@ -4311,6 +4303,16 @@
 	)
 	(wire
 		(pts
+			(xy 199.39 121.92) (xy 199.39 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b854d0d-0a9f-47df-8809-65e8095de6dd")
+	)
+	(wire
+		(pts
 			(xy 247.65 101.6) (xy 233.68 101.6)
 		)
 		(stroke
@@ -4318,6 +4320,16 @@
 			(type default)
 		)
 		(uuid "5e3eef6e-203a-4dd2-b2a1-93595931b966")
+	)
+	(wire
+		(pts
+			(xy 115.57 151.13) (xy 121.92 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5eea4266-de17-414b-83e9-cc6c191d98b9")
 	)
 	(wire
 		(pts
@@ -4361,16 +4373,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 133.35) (xy 127 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6096ab58-dd8f-42e5-a434-e5f37994d2a8")
-	)
-	(wire
-		(pts
 			(xy 83.82 26.67) (xy 83.82 25.4)
 		)
 		(stroke
@@ -4378,6 +4380,16 @@
 			(type default)
 		)
 		(uuid "60eed6a5-27e1-4428-b141-a367a2f4c77c")
+	)
+	(wire
+		(pts
+			(xy 196.85 129.54) (xy 194.31 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "612a699f-6034-40c0-89cc-126208486514")
 	)
 	(wire
 		(pts
@@ -4391,7 +4403,27 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 110.49) (xy 134.62 116.84)
+			(xy 107.95 115.57) (xy 107.95 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62bdd786-a61f-4543-8c7b-300147107370")
+	)
+	(wire
+		(pts
+			(xy 187.96 140.97) (xy 180.34 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6331b4e2-5f9d-433c-95c1-331b64fc97fd")
+	)
+	(wire
+		(pts
+			(xy 134.62 110.49) (xy 134.62 124.46)
 		)
 		(stroke
 			(width 0)
@@ -4431,7 +4463,7 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 149.86) (xy 146.05 149.86)
+			(xy 148.59 163.83) (xy 146.05 163.83)
 		)
 		(stroke
 			(width 0)
@@ -4448,6 +4480,16 @@
 			(type default)
 		)
 		(uuid "65579a1a-bb14-41af-809b-3fb1ab36c4ac")
+	)
+	(wire
+		(pts
+			(xy 127 123.19) (xy 127 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "655ac4dc-92b7-41e7-8273-5ad631dca3b8")
 	)
 	(wire
 		(pts
@@ -4468,16 +4510,6 @@
 			(type default)
 		)
 		(uuid "67e2ec95-6b8c-4475-84c6-1882e3a6de22")
-	)
-	(wire
-		(pts
-			(xy 168.91 121.92) (xy 168.91 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6837a42c-ab83-4b38-9439-af5e72cd7d41")
 	)
 	(wire
 		(pts
@@ -4511,6 +4543,26 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 115.57) (xy 102.87 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c2a13ff-ef30-47ed-9847-31a7a68253b6")
+	)
+	(wire
+		(pts
+			(xy 168.91 123.19) (xy 168.91 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d242c6d-60fe-404c-9403-22554b5eed5b")
+	)
+	(wire
+		(pts
 			(xy 139.7 110.49) (xy 143.51 110.49)
 		)
 		(stroke
@@ -4538,6 +4590,16 @@
 			(type default)
 		)
 		(uuid "6e546450-36d5-43a4-90b4-aff093363f76")
+	)
+	(wire
+		(pts
+			(xy 96.52 151.13) (xy 107.95 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f08e7b0-f00f-4176-b08c-28690af08c8f")
 	)
 	(wire
 		(pts
@@ -4578,6 +4640,26 @@
 			(type default)
 		)
 		(uuid "7084f7e1-7aa3-4c65-b917-5781ada29b12")
+	)
+	(wire
+		(pts
+			(xy 193.04 115.57) (xy 193.04 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75e8947d-3e83-44ab-bc94-1ceb8a0fab18")
+	)
+	(wire
+		(pts
+			(xy 180.34 140.97) (xy 180.34 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75eef4e0-0c83-4a1e-8dd7-d7a09f81907f")
 	)
 	(wire
 		(pts
@@ -4631,16 +4713,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 130.81) (xy 194.31 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79efa879-5679-45a1-ab4a-5c0ccabadaa6")
-	)
-	(wire
-		(pts
 			(xy 55.88 99.06) (xy 55.88 102.87)
 		)
 		(stroke
@@ -4661,23 +4733,23 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 121.92) (xy 102.87 121.92)
+			(xy 130.81 137.16) (xy 129.54 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7c04e327-3c5b-4866-b85b-6f40ea67f21f")
+		(uuid "7b3477c1-dd10-4fed-b24f-e75c862c685e")
 	)
 	(wire
 		(pts
-			(xy 107.95 132.08) (xy 107.95 133.35)
+			(xy 107.95 149.86) (xy 107.95 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7c23765e-077f-4f05-8ee8-ade23b4adf60")
+		(uuid "7be63869-f96a-400b-9326-7f46c2201f49")
 	)
 	(wire
 		(pts
@@ -4691,6 +4763,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 123.19) (xy 118.11 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e1655b8-38b6-4177-8e16-8560094e71c1")
+	)
+	(wire
+		(pts
 			(xy 162.56 25.4) (xy 162.56 24.13)
 		)
 		(stroke
@@ -4701,13 +4783,13 @@
 	)
 	(wire
 		(pts
-			(xy 127 133.35) (xy 134.62 133.35)
+			(xy 199.39 151.13) (xy 187.96 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8052ea02-504e-4b89-b4a1-381f2b84162b")
+		(uuid "7f6e3a22-6705-482f-9510-1f507526840b")
 	)
 	(wire
 		(pts
@@ -4721,16 +4803,6 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 119.38) (xy 96.52 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8180ef27-46dd-480b-8440-634e27f44195")
-	)
-	(wire
-		(pts
 			(xy 243.84 33.02) (xy 243.84 34.29)
 		)
 		(stroke
@@ -4738,16 +4810,6 @@
 			(type default)
 		)
 		(uuid "81c37ed7-6991-4770-806f-ecd877992921")
-	)
-	(wire
-		(pts
-			(xy 95.25 130.81) (xy 101.6 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81d98505-20a7-4c52-8222-1fd12c0f2f5b")
 	)
 	(wire
 		(pts
@@ -4761,33 +4823,13 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 121.92) (xy 193.04 121.92)
+			(xy 107.95 139.7) (xy 107.95 140.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "83822bd2-ddc7-4b74-8103-d8bdfa76424d")
-	)
-	(wire
-		(pts
-			(xy 115.57 132.08) (xy 115.57 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8447b66d-2aa4-429c-a9d1-31b6dc6c86ef")
-	)
-	(wire
-		(pts
-			(xy 196.85 121.92) (xy 196.85 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84fe6328-540f-4525-bfe8-911988d91a1a")
+		(uuid "847343cf-aa5a-44e1-b199-32b026b78024")
 	)
 	(wire
 		(pts
@@ -4821,17 +4863,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 133.35) (xy 115.57 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "87fa4d41-4031-4ff8-a195-571058f7509a")
-	)
-	(wire
-		(pts
-			(xy 148.59 146.05) (xy 146.05 146.05)
+			(xy 148.59 160.02) (xy 146.05 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4858,6 +4890,16 @@
 			(type default)
 		)
 		(uuid "8b27397f-2264-4c06-9a07-07f699a8e6ac")
+	)
+	(wire
+		(pts
+			(xy 121.92 140.97) (xy 134.62 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b73c8a4-e6f3-4e5c-96e8-27b0254d9c67")
 	)
 	(wire
 		(pts
@@ -4888,6 +4930,16 @@
 			(type default)
 		)
 		(uuid "8e091681-40e4-4f96-bfb6-b786eccce485")
+	)
+	(wire
+		(pts
+			(xy 172.72 151.13) (xy 180.34 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e2dc7fd-3a15-4da5-82e5-81923ad9f937")
 	)
 	(wire
 		(pts
@@ -5001,13 +5053,43 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 146.05) (xy 146.05 140.97)
+			(xy 199.39 119.38) (xy 196.85 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9af9d0fe-f4b3-467a-8c7b-e65bbc252c5d")
+		(uuid "99b1bb46-edb8-452d-8bb6-70323be3250d")
+	)
+	(wire
+		(pts
+			(xy 96.52 121.92) (xy 96.52 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a0f54ed-2f1b-4e02-82ec-b3934a89e4a6")
+	)
+	(wire
+		(pts
+			(xy 161.29 140.97) (xy 180.34 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a5c4fd7-88c2-44d1-af0c-f652c932bbb2")
+	)
+	(wire
+		(pts
+			(xy 187.96 142.24) (xy 187.96 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a5cad79-60bc-4b35-a803-83b99ab17b7a")
 	)
 	(wire
 		(pts
@@ -5021,16 +5103,6 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 119.38) (xy 193.04 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c7fc1b0-ac18-4ea0-819e-e0d179fef429")
-	)
-	(wire
-		(pts
 			(xy 241.3 138.43) (xy 241.3 139.7)
 		)
 		(stroke
@@ -5038,16 +5110,6 @@
 			(type default)
 		)
 		(uuid "9ddf2b75-509f-49f3-b291-6b64746af073")
-	)
-	(wire
-		(pts
-			(xy 193.04 119.38) (xy 199.39 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e391e99-db55-46d4-b03b-d37390646696")
 	)
 	(wire
 		(pts
@@ -5071,17 +5133,17 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 133.35) (xy 187.96 133.35)
+			(xy 170.18 129.54) (xy 168.91 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a019f374-3663-43c3-8058-d5102f21bf1b")
+		(uuid "a0859232-49cc-4e39-b723-02aab9640194")
 	)
 	(wire
 		(pts
-			(xy 152.4 46.99) (xy 147.32 46.99)
+			(xy 152.4 48.26) (xy 147.32 48.26)
 		)
 		(stroke
 			(width 0)
@@ -5191,6 +5253,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 149.86) (xy 115.57 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa4d187e-de5a-427c-837b-207950a243ea")
+	)
+	(wire
+		(pts
 			(xy 134.62 140.97) (xy 146.05 140.97)
 		)
 		(stroke
@@ -5211,6 +5283,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 129.54) (xy 118.11 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab0e63be-37a3-467c-a87e-fac12355932e")
+	)
+	(wire
+		(pts
 			(xy 24.13 115.57) (xy 27.94 115.57)
 		)
 		(stroke
@@ -5228,16 +5310,6 @@
 			(type default)
 		)
 		(uuid "ac07141d-6a1a-4a65-9bbe-f5b78a29137f")
-	)
-	(wire
-		(pts
-			(xy 168.91 132.08) (xy 168.91 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac245aaf-63c7-46a9-adcf-cf36ae35061f")
 	)
 	(wire
 		(pts
@@ -5291,16 +5363,6 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 121.92) (xy 168.91 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afffd580-5011-4e37-9f10-99b463e0ee31")
-	)
-	(wire
-		(pts
 			(xy 59.69 99.06) (xy 55.88 99.06)
 		)
 		(stroke
@@ -5331,6 +5393,26 @@
 	)
 	(wire
 		(pts
+			(xy 187.96 115.57) (xy 193.04 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b266e87b-60fe-4c0d-a0ec-e8b95a842b6c")
+	)
+	(wire
+		(pts
+			(xy 107.95 140.97) (xy 115.57 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b42ecd50-7eae-4c6b-974b-9940a1700de3")
+	)
+	(wire
+		(pts
 			(xy 187.96 74.93) (xy 177.8 74.93)
 		)
 		(stroke
@@ -5351,6 +5433,16 @@
 	)
 	(wire
 		(pts
+			(xy 99.06 119.38) (xy 99.06 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6b9b050-920b-4731-b509-0b7542d3a545")
+	)
+	(wire
+		(pts
 			(xy 241.3 129.54) (xy 236.22 129.54)
 		)
 		(stroke
@@ -5368,16 +5460,6 @@
 			(type default)
 		)
 		(uuid "ba7dbb65-9a43-4b1d-af47-4ace92643ea3")
-	)
-	(wire
-		(pts
-			(xy 107.95 116.84) (xy 115.57 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc152c38-a7af-4dd4-9880-6cb9bbb6119d")
 	)
 	(wire
 		(pts
@@ -5411,16 +5493,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 116.84) (xy 115.57 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "beac443c-6255-41dc-8b84-f112879e7b87")
-	)
-	(wire
-		(pts
 			(xy 240.03 91.44) (xy 240.03 99.06)
 		)
 		(stroke
@@ -5428,6 +5500,16 @@
 			(type default)
 		)
 		(uuid "bf13a6b4-e83b-431d-bd77-ff182fc935ea")
+	)
+	(wire
+		(pts
+			(xy 187.96 115.57) (xy 177.8 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c44c05c1-b579-493d-8ad8-91ae50f7e7a4")
 	)
 	(wire
 		(pts
@@ -5441,13 +5523,13 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 133.35) (xy 168.91 133.35)
+			(xy 187.96 151.13) (xy 180.34 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5482087-9604-4ba9-a42a-712afe3c4e5d")
+		(uuid "c4c58bc7-b55e-463d-956e-aec04a8e500c")
 	)
 	(wire
 		(pts
@@ -5521,6 +5603,26 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 140.97) (xy 146.05 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "caf7b532-b9a4-46d0-92a9-244b64d3c12c")
+	)
+	(wire
+		(pts
+			(xy 115.57 140.97) (xy 115.57 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb97faa4-5cac-45c3-8d91-738b6a426532")
+	)
+	(wire
+		(pts
 			(xy 106.68 82.55) (xy 101.6 82.55)
 		)
 		(stroke
@@ -5541,16 +5643,6 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 133.35) (xy 180.34 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d08a60b5-f54b-4303-962f-95af7055ad09")
-	)
-	(wire
-		(pts
 			(xy 134.62 83.82) (xy 134.62 72.39)
 		)
 		(stroke
@@ -5568,16 +5660,6 @@
 			(type default)
 		)
 		(uuid "d19ce005-a836-4bb5-8f41-de6bff0f76ee")
-	)
-	(wire
-		(pts
-			(xy 101.6 130.81) (xy 101.6 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d1f9373d-62e4-4879-be1a-955fb85bfb72")
 	)
 	(wire
 		(pts
@@ -5618,6 +5700,16 @@
 			(type default)
 		)
 		(uuid "d7ddd31c-11b9-41e5-87bd-4f7d711ffcd3")
+	)
+	(wire
+		(pts
+			(xy 125.73 129.54) (xy 127 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d83a7f68-40c2-4f3a-b8bf-1319abbe2019")
 	)
 	(wire
 		(pts
@@ -5668,6 +5760,16 @@
 			(type default)
 		)
 		(uuid "db823e28-19f4-43b5-b958-c0acdce9b760")
+	)
+	(wire
+		(pts
+			(xy 180.34 149.86) (xy 180.34 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbb842f6-70ba-449e-8d2c-8fbdf3f17fca")
 	)
 	(wire
 		(pts
@@ -5761,16 +5863,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 116.84) (xy 177.8 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2f070bc-4e84-43e3-85a1-2ca01b0adb57")
-	)
-	(wire
-		(pts
 			(xy 41.91 113.03) (xy 41.91 111.76)
 		)
 		(stroke
@@ -5781,16 +5873,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 116.84) (xy 118.11 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e393013b-50ee-4f29-88ad-b11ed9068e2c")
-	)
-	(wire
-		(pts
 			(xy 121.92 110.49) (xy 123.19 110.49)
 		)
 		(stroke
@@ -5798,6 +5880,16 @@
 			(type default)
 		)
 		(uuid "e3c0430d-030d-4d37-bc87-ddcf4780bdda")
+	)
+	(wire
+		(pts
+			(xy 193.04 116.84) (xy 199.39 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e489e66c-a765-4d40-9665-2641edf6aa11")
 	)
 	(wire
 		(pts
@@ -5821,6 +5913,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 151.13) (xy 123.19 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8956fa8-3362-4bc4-b24a-5e6ba9b3a7e1")
+	)
+	(wire
+		(pts
 			(xy 102.87 110.49) (xy 107.95 110.49)
 		)
 		(stroke
@@ -5831,6 +5933,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 140.97) (xy 121.92 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e945133e-e64f-4f3e-b23f-4a46ed127f56")
+	)
+	(wire
+		(pts
 			(xy 59.69 120.65) (xy 59.69 114.3)
 		)
 		(stroke
@@ -5838,6 +5950,16 @@
 			(type default)
 		)
 		(uuid "e982d8d3-e631-43e9-9ac7-f58e12408b75")
+	)
+	(wire
+		(pts
+			(xy 107.95 115.57) (xy 118.11 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9b31520-0694-4d28-b726-ff51968ddd49")
 	)
 	(wire
 		(pts
@@ -5871,6 +5993,16 @@
 	)
 	(wire
 		(pts
+			(xy 187.96 115.57) (xy 187.96 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed79a161-4e4a-4c96-a763-b54ea9d9eb48")
+	)
+	(wire
+		(pts
 			(xy 115.57 100.33) (xy 121.92 100.33)
 		)
 		(stroke
@@ -5878,16 +6010,6 @@
 			(type default)
 		)
 		(uuid "ed90515f-fcfc-4c91-a18f-5b4eeb92bab4")
-	)
-	(wire
-		(pts
-			(xy 193.04 121.92) (xy 177.8 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee31ecd6-1949-4087-ab7a-bcab584652f5")
 	)
 	(wire
 		(pts
@@ -5918,16 +6040,6 @@
 			(type default)
 		)
 		(uuid "efc5e8d4-2c0f-41b8-a582-de5ab4eb2a9c")
-	)
-	(wire
-		(pts
-			(xy 134.62 133.35) (xy 134.62 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f00993ef-a8d2-42c3-a371-c28d34f7afdd")
 	)
 	(wire
 		(pts
@@ -5981,16 +6093,6 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 116.84) (xy 107.95 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f46c24a2-19cd-468d-87b3-a8a026a4b633")
-	)
-	(wire
-		(pts
 			(xy 59.69 114.3) (xy 66.04 114.3)
 		)
 		(stroke
@@ -6021,13 +6123,13 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 121.92) (xy 127 121.92)
+			(xy 187.96 149.86) (xy 187.96 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f65152ed-6ad5-4ce9-b7b2-f635a2ad2337")
+		(uuid "f6b8fea3-3d55-4d34-852c-896b97520efb")
 	)
 	(wire
 		(pts
@@ -6038,6 +6140,16 @@
 			(type default)
 		)
 		(uuid "f7868914-4926-4837-8ab1-e64b6b1f69be")
+	)
+	(wire
+		(pts
+			(xy 187.96 139.7) (xy 187.96 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7d36a36-b0f3-45a9-ab42-5a5c189e529a")
 	)
 	(wire
 		(pts
@@ -6081,7 +6193,17 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 46.99) (xy 147.32 57.15)
+			(xy 107.95 115.57) (xy 102.87 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb47f682-82db-4e23-8575-fcccc6ee1c2f")
+	)
+	(wire
+		(pts
+			(xy 147.32 48.26) (xy 147.32 57.15)
 		)
 		(stroke
 			(width 0)
@@ -6109,6 +6231,16 @@
 		)
 		(uuid "1d9eedb7-3df4-4a3e-a935-f928a7a5fa43")
 	)
+	(label "ls_ps_-"
+		(at 172.72 151.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2b8f3ebd-ef03-4493-8a22-4a30807a20cc")
+	)
 	(label "hs_ps_2_-"
 		(at 255.27 34.29 0)
 		(effects
@@ -6118,16 +6250,6 @@
 			(justify left bottom)
 		)
 		(uuid "3613058c-37af-41a2-b109-1fd0a58acf5a")
-	)
-	(label "ls_ps_+"
-		(at 177.8 116.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "37385f50-5cd7-41fb-bd8f-079b7e742d71")
 	)
 	(label "hs_ps_1_+"
 		(at 173.99 24.13 0)
@@ -6169,6 +6291,16 @@
 		)
 		(uuid "56e5ec79-4878-4351-a763-afdea40d0db1")
 	)
+	(label "ls_ps_-"
+		(at 123.19 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e05ead4-2c0c-4492-8460-76f79a77da27")
+	)
 	(label "hs_ps_2_+"
 		(at 177.8 74.93 180)
 		(effects
@@ -6189,6 +6321,26 @@
 		)
 		(uuid "6301100e-6351-44c8-8683-52c1488721da")
 	)
+	(label "ls_ps_+"
+		(at 118.11 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6be9be42-5a97-467b-b128-9f9e7736b2a4")
+	)
+	(label "ls_ps_+"
+		(at 177.8 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "81452136-54b1-48a2-a2fc-e3cb489dfa36")
+	)
 	(label "hs_ps_2_+"
 		(at 165.1 93.98 0)
 		(effects
@@ -6200,14 +6352,24 @@
 		(uuid "88a79f56-c474-4347-98e3-22b44f82a05b")
 	)
 	(label "ls_ps_+"
-		(at 118.11 116.84 0)
+		(at 130.81 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a5c07c0-e53f-47e6-84e1-bb17ad604767")
+	)
+	(label "ls_ps_-"
+		(at 95.25 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a2ca74de-a577-4487-82f4-e4c9da4cfaa9")
+		(uuid "a5a4be0f-40a0-4159-a239-d646130cc20c")
 	)
 	(label "EN_drive"
 		(at 238.76 120.65 0)
@@ -6361,7 +6523,7 @@
 	)
 	(global_label "170V Rect"
 		(shape input)
-		(at 152.4 46.99 0)
+		(at 152.4 48.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6371,7 +6533,7 @@
 		)
 		(uuid "facf0e0e-540a-4046-9f6d-9c3689580d79")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.2428 46.99 0)
+			(at 165.2428 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6383,7 +6545,7 @@
 	)
 	(hierarchical_label "i_sense_-"
 		(shape input)
-		(at 148.59 149.86 0)
+		(at 148.59 163.83 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6438,7 +6600,7 @@
 	)
 	(hierarchical_label "i_sense_+"
 		(shape output)
-		(at 148.59 146.05 0)
+		(at 148.59 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6457,39 +6619,6 @@
 			(justify right)
 		)
 		(uuid "d7720dc1-21b5-4233-9530-fb2156858c20")
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape round)
-		(at 161.29 130.81 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "086f6a5f-70a3-479a-a2d9-3a2fe9ccf1cd")
-		(property "Netclass" "HIGH CURRENT"
-			(at 158.75 130.1115 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Component Class" ""
-			(at 341.63 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
 	)
 	(netclass_flag ""
 		(length 2.54)
@@ -6619,39 +6748,6 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 127 121.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2bbd31bb-d38e-4f22-b7d6-1d9c1d8f8e47")
-		(property "Netclass" "Gate drive"
-			(at 127.6985 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Component Class" ""
-			(at -78.74 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify right)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape round)
 		(at 140.97 140.97 0)
 		(fields_autoplaced yes)
 		(effects
@@ -6715,6 +6811,39 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
+		(at 127 123.19 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "35e61e32-62f2-4649-a3e4-c55a37e27108")
+		(property "Netclass" "Gate drive"
+			(at 127.6985 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Component Class" ""
+			(at -78.74 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify right)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
 		(at 101.6 82.55 0)
 		(fields_autoplaced yes)
 		(effects
@@ -6747,39 +6876,6 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 168.91 121.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "47d8e58a-652f-4990-93e9-4094b1fc1c72")
-		(property "Netclass" "Gate drive"
-			(at 169.6085 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Component Class" ""
-			(at -36.83 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify right)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape round)
 		(at 166.37 24.13 0)
 		(effects
 			(font
@@ -6804,38 +6900,6 @@
 					(size 1.27 1.27)
 					(italic yes)
 				)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape round)
-		(at 191.77 121.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4be49b99-3c93-49df-b267-8c0cce956bfe")
-		(property "Netclass" "Gate drive"
-			(at 191.0715 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Component Class" ""
-			(at 397.51 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -6941,6 +7005,39 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
+		(at 184.15 151.13 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "55983ab0-93ca-41e0-ac62-2fa91184558c")
+		(property "Netclass" "Gate drive"
+			(at 183.4515 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Component Class" ""
+			(at 389.89 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
 		(at 180.34 82.55 0)
 		(fields_autoplaced yes)
 		(effects
@@ -6968,6 +7065,39 @@
 					(italic yes)
 				)
 				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 111.76 151.13 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c9c433f-ae17-4cf9-ae29-e3d4f1b3deea")
+		(property "Netclass" "Gate drive"
+			(at 112.4585 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Component Class" ""
+			(at -93.98 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -7006,7 +7136,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 114.3 121.92 0)
+		(at 179.07 123.19 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7014,24 +7144,58 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "85cbaf1d-226f-4d10-a7ba-b83103959f66")
+		(uuid "970f9e24-827c-4781-a7ea-1330a8697ff5")
 		(property "Netclass" "Gate drive"
-			(at 113.6015 119.38 0)
+			(at 178.3715 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
 			)
 		)
 		(property "Component Class" ""
-			(at 320.04 35.56 0)
+			(at 384.81 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(italic yes)
 				)
 				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 116.84 123.19 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9970e027-5fcb-4a7c-955a-a02f32386f03")
+		(property "Netclass" "Gate drive"
+			(at 117.5385 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Component Class" ""
+			(at -88.9 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -7064,38 +7228,6 @@
 					(italic yes)
 				)
 				(justify right)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape round)
-		(at 134.62 130.81 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a9f46b12-5aae-4cb5-8f1b-0a8c1ff39975")
-		(property "Netclass" "HIGH CURRENT"
-			(at 137.16 130.1115 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Component Class" ""
-			(at -45.72 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
 			)
 		)
 	)
@@ -7252,6 +7384,75 @@
 				(font
 					(size 1.27 1.27)
 					(italic yes)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 115.57 146.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "000887aa-9b1e-4894-a2ae-85b3832b55fe")
+		(property "Reference" "C66"
+			(at 110.744 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 110.744 143.764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 116.5352 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
+			(at 115.57 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "CL05B104KA5NNNC"
+			(at 115.57 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "331205a4-2f5c-4eae-9695-f6d9e14cc39b")
+		)
+		(pin "2"
+			(uuid "4837c413-c804-45bd-a17a-a9fa43be46f6")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C66")
+					(unit 1)
 				)
 			)
 		)
@@ -7725,75 +7926,6 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 115.57 128.27 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0d2a9927-1e44-4b64-b0c9-3491868d6197")
-		(property "Reference" "C35"
-			(at 110.744 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 110.744 125.984 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 116.5352 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
-			(at 115.57 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "CL05B104KA5NNNC"
-			(at 115.57 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a5493a40-d10d-461b-9c5f-ae2d2002cb7f")
-		)
-		(pin "2"
-			(uuid "b2482049-1709-4241-8259-785ec9af976f")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "C35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
 		(at 187.96 105.41 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7879,7 +8011,7 @@
 				)
 			)
 		)
-		(property "Value" "WA-MTAB"
+		(property "Value" "MOT1"
 			(at 149.86 115.57 0)
 			(effects
 				(font
@@ -8495,75 +8627,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 187.96 128.27 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "22935b61-5d84-4005-b62f-5b802916d508")
-		(property "Reference" "C20"
-			(at 188.468 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7u"
-			(at 188.214 126.492 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 188.9252 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 187.96 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "C_in"
-			(at 187.96 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "ac9b3f05-2234-4ae5-b255-19637b4736db")
-		)
-		(pin "1"
-			(uuid "7fd974e2-2c1a-49f6-a582-a6709b157caa")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 29.21 63.5 90)
 		(unit 1)
@@ -8935,6 +8998,166 @@
 		)
 	)
 	(symbol
+		(lib_id "Treadmill_Comp:MSS1P4-M3_89A")
+		(at 120.65 123.19 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f65f832-e8f8-4d3d-ac90-e01d199c5a37")
+		(property "Reference" "D1"
+			(at 120.142 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MSS1P4-M3_89A"
+			(at 123.952 120.396 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:DIODE_MSS1P4-M3_89A"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/89019/mss1p4.pdf"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DigiKey_Part_Number" ""
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MF" "Vishay Semiconductor"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "DESCRIPTION" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "MicroSMP Vishay Semiconductor"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Package" "MicroSMP Vishay Semiconductor"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Check_prices" "https://www.snapeda.com/parts/MSS1P4-M3/89A/Vishay/view-part/?ref=eda"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SnapEDA_Link" "https://www.snapeda.com/parts/MSS1P4-M3/89A/Vishay/view-part/?ref=snap"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MP" "MSS1P4-M3/89A"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Description_1" "Diode Schottky 40 V 1A Surface Mount MicroSMP (DO-219AD)"
+			(at 120.65 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8321e2ba-e93d-4553-a0eb-6f75aafcc0d5")
+		)
+		(pin "1"
+			(uuid "7a28857b-28a3-46e4-a2d5-40c497294782")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 161.29 62.23 0)
 		(unit 1)
@@ -9074,44 +9297,33 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 107.95 128.27 0)
-		(mirror y)
+		(lib_id "Device:R")
+		(at 121.92 129.54 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "49bcd73c-6390-4f04-be7f-2f1fcdb5eeb7")
-		(property "Reference" "C10"
-			(at 107.442 124.46 0)
+		(uuid "498c0b46-1d63-4989-a883-4630fb5fc4af")
+		(property "Reference" "R20"
+			(at 122.174 127.254 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "4.7u"
-			(at 107.696 126.492 0)
+		(property "Value" "10"
+			(at 121.92 129.54 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 106.9848 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 107.95 128.27 0)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 121.92 131.318 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9119,8 +9331,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "C_in"
-			(at 107.95 128.27 0)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
+			(at 121.92 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9128,16 +9340,25 @@
 				(hide yes)
 			)
 		)
-		(pin "2"
-			(uuid "afa4449f-b41c-4e83-b4bd-34ceefde74d6")
+		(property "Description" "ERJ-UP3J100V"
+			(at 121.92 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
 		)
 		(pin "1"
-			(uuid "6c763c3f-c99b-4104-9d47-9ee7a9fdf444")
+			(uuid "2c0310bd-b497-44b7-9333-06ff51643938")
+		)
+		(pin "2"
+			(uuid "916696b8-041e-41a6-b9b4-1b1ac6ee4ea4")
 		)
 		(instances
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "C10")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -9281,6 +9502,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 110.49 123.19 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4d2239e3-edfd-436f-a5ff-4adc9beb167e")
+		(property "Reference" "R17"
+			(at 110.236 120.904 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7"
+			(at 110.49 123.19 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 110.49 124.968 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
+			(at 110.49 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "ERJ-UP3J100V"
+			(at 110.49 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "70a72fc0-60fe-42ca-8dde-1c9313df21c7")
+		)
+		(pin "2"
+			(uuid "5fc2fec5-9061-4dc2-b484-e6ccc547e0ed")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Treadmill_Comp:MMSZ5231B-7-F")
 		(at 121.92 110.49 90)
 		(unit 1)
@@ -9370,7 +9658,7 @@
 				)
 			)
 		)
-		(property "Value" "WA-MTAB"
+		(property "Value" "MOT2"
 			(at 158.75 115.57 0)
 			(effects
 				(font
@@ -9675,7 +9963,7 @@
 			(uuid "e6a4ad00-c328-4dac-bd19-e1d32ebdf0f0")
 		)
 		(instances
-			(project ""
+			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "PS6")
 					(unit 1)
@@ -10305,7 +10593,7 @@
 	)
 	(symbol
 		(lib_id "power:GND1")
-		(at 146.05 153.67 0)
+		(at 146.05 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10313,7 +10601,7 @@
 		(dnp no)
 		(uuid "6c0d0503-cb02-4407-b9c9-dcea86712368")
 		(property "Reference" "#PWR010"
-			(at 146.05 160.02 0)
+			(at 146.05 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10322,7 +10610,7 @@
 			)
 		)
 		(property "Value" "HV_GND"
-			(at 142.494 157.226 0)
+			(at 142.494 171.196 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10331,7 +10619,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 146.05 153.67 0)
+			(at 146.05 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10340,7 +10628,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 153.67 0)
+			(at 146.05 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10349,7 +10637,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND1\" , ground"
-			(at 146.05 153.67 0)
+			(at 146.05 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10364,6 +10652,75 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 187.96 135.89 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6c280ea5-53b2-4d47-8b65-073e51a23a70")
+		(property "Reference" "C20"
+			(at 188.468 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 188.214 134.112 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 188.9252 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "C_in"
+			(at 187.96 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b9f60a3e-22a8-42c0-b907-db61c97ebe22")
+		)
+		(pin "1"
+			(uuid "e84ca604-5e4a-4644-b65f-82c9c624fa37")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -10716,73 +11073,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 173.99 121.92 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "768487ef-9f17-4547-a772-446999ece413")
-		(property "Reference" "R22"
-			(at 173.736 119.634 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10"
-			(at 173.99 121.92 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 173.99 123.698 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
-			(at 173.99 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "ERJ-UP3J100V"
-			(at 173.99 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "cabee805-d238-4241-b8d9-30cf9aff55d4")
-		)
-		(pin "2"
-			(uuid "104d8bec-81c6-46a5-8015-61ddedf61122")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Treadmill_Comp:MSS1P4-M3_89A")
 		(at 175.26 82.55 0)
 		(unit 1)
@@ -11077,76 +11367,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 180.34 128.27 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "850c6077-132b-45bf-be7f-7f28e1b1f209")
-		(property "Reference" "C43"
-			(at 185.166 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 185.166 125.984 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 179.3748 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
-			(at 180.34 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "CL05B104KA5NNNC"
-			(at 180.34 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "30ba4868-7c89-4b21-b40a-3fefef82b900")
-		)
-		(pin "2"
-			(uuid "67d149df-4905-452e-9c43-e3563e6e299e")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "C43")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 41.91 113.03 0)
 		(unit 1)
@@ -11207,74 +11427,6 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 121.92 121.92 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "853f29a4-cf6a-4c88-ab12-1193ad6343ca")
-		(property "Reference" "R20"
-			(at 122.174 119.634 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10"
-			(at 121.92 121.92 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 121.92 123.698 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
-			(at 121.92 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "ERJ-UP3J100V"
-			(at 121.92 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "02cf2afc-2655-4028-a4dd-5c82dd6c8884")
-		)
-		(pin "2"
-			(uuid "c6b9a9a7-b03f-4cec-bf76-45503f9bf027")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -11344,6 +11496,74 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "C51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 123.19 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8786fdd1-64df-4756-89af-71e1b83f8767")
+		(property "Reference" "R22"
+			(at 185.674 120.904 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7"
+			(at 185.42 123.19 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 185.42 124.968 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
+			(at 185.42 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "ERJ-UP3J100V"
+			(at 185.42 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fb9d861d-2709-403c-b9a9-a148eb541649")
+		)
+		(pin "2"
+			(uuid "f670921f-d7ed-4979-afa7-b2dda767ad78")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -11647,6 +11867,79 @@
 		)
 	)
 	(symbol
+		(lib_id "Treadmill_Comp:MMSZ5231B-7-F")
+		(at 121.92 151.13 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8cd74121-017e-47a7-82bd-9fe913d3eb10")
+		(property "Reference" "CR3"
+			(at 125.73 144.7799 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "MMSZ5231B-7-F"
+			(at 125.73 147.3199 90)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:SOD123_DIO"
+			(at 121.92 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "MMSZ5231B-7-F"
+			(at 121.92 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "520a8124-d5da-42b6-9dab-9383e12aea3b")
+		)
+		(pin "2"
+			(uuid "bf629090-5022-43d3-983b-7486d192c89f")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "CR3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 118.11 34.29 270)
 		(unit 1)
@@ -11706,6 +11999,76 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 107.95 135.89 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "94313c71-0427-49b6-91a3-15b240d843f4")
+		(property "Reference" "C10"
+			(at 107.442 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 107.696 134.112 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 106.9848 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 107.95 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "C_in"
+			(at 107.95 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c67003b4-3f88-4fb6-b910-9244f125ae18")
+		)
+		(pin "1"
+			(uuid "e2e52f41-8019-4347-bfb0-89845c61cec5")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -11949,7 +12312,7 @@
 	)
 	(symbol
 		(lib_id "Treadmill_Comp:IPP60R060P7XKSA1")
-		(at 163.83 121.92 0)
+		(at 163.83 129.54 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11959,7 +12322,7 @@
 		(fields_autoplaced yes)
 		(uuid "99744b23-51d1-4a00-8774-4a1e80bca2d3")
 		(property "Reference" "Q4"
-			(at 157.48 120.6499 0)
+			(at 157.48 128.2699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11968,7 +12331,7 @@
 			)
 		)
 		(property "Value" "IPP200N25N3 G"
-			(at 157.48 123.1899 0)
+			(at 157.48 130.8099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11978,7 +12341,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 158.75 119.38 0)
+			(at 158.75 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11987,7 +12350,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipp-b-i-200n25n3-g-datasheet-en.pdf?folderId=db3a3043163797a6011637d4bae7003b&fileId=db3a3043243b5f17012496b87e9f1971"
-			(at 163.83 134.62 0)
+			(at 163.83 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11996,7 +12359,7 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, drain/source/gate"
-			(at 163.83 121.92 0)
+			(at 163.83 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12005,7 +12368,7 @@
 			)
 		)
 		(property "Sim.Device" "NMOS"
-			(at 163.83 139.065 0)
+			(at 163.83 146.685 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12014,7 +12377,7 @@
 			)
 		)
 		(property "Sim.Type" "VDMOS"
-			(at 163.83 140.97 0)
+			(at 163.83 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12023,7 +12386,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=D 2=G 3=S"
-			(at 163.83 137.16 0)
+			(at 163.83 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12050,8 +12413,145 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 180.34 146.05 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2f88f9b-da69-4527-95d5-ba620a6c87a7")
+		(property "Reference" "C68"
+			(at 185.166 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 185.166 143.764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 179.3748 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
+			(at 180.34 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "CL05B104KA5NNNC"
+			(at 180.34 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "87174269-9a33-4dd3-977b-583148eec35a")
+		)
+		(pin "2"
+			(uuid "f9c83968-8d68-4505-b9ed-e030605098b1")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C68")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 173.99 129.54 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a40718a0-87e6-4a65-be71-3e845c683446")
+		(property "Reference" "R32"
+			(at 173.736 127.254 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10"
+			(at 173.99 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 173.99 131.318 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
+			(at 173.99 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "ERJ-UP3J100V"
+			(at 173.99 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "78d189b7-0f36-4f56-aa06-453d6fe6f520")
+		)
+		(pin "2"
+			(uuid "e2870b82-ec76-40b3-9adb-0475e3ec5dbe")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Treadmill_Comp:IPP60R060P7XKSA1")
-		(at 132.08 121.92 0)
+		(at 132.08 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12060,7 +12560,7 @@
 		(fields_autoplaced yes)
 		(uuid "a8812cc4-19c6-4eb2-9fcf-7387ffd847f4")
 		(property "Reference" "Q1"
-			(at 138.43 120.6499 0)
+			(at 138.43 128.2699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12069,7 +12569,7 @@
 			)
 		)
 		(property "Value" "IPP200N25N3 G"
-			(at 138.43 123.1899 0)
+			(at 138.43 130.8099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12079,7 +12579,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 137.16 119.38 0)
+			(at 137.16 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12088,7 +12588,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipp-b-i-200n25n3-g-datasheet-en.pdf?folderId=db3a3043163797a6011637d4bae7003b&fileId=db3a3043243b5f17012496b87e9f1971"
-			(at 132.08 134.62 0)
+			(at 132.08 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12097,7 +12597,7 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, drain/source/gate"
-			(at 132.08 121.92 0)
+			(at 132.08 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12106,7 +12606,7 @@
 			)
 		)
 		(property "Sim.Device" "NMOS"
-			(at 132.08 139.065 0)
+			(at 132.08 146.685 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12115,7 +12615,7 @@
 			)
 		)
 		(property "Sim.Type" "VDMOS"
-			(at 132.08 140.97 0)
+			(at 132.08 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12124,7 +12624,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=D 2=G 3=S"
-			(at 132.08 137.16 0)
+			(at 132.08 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12286,8 +12786,8 @@
 	)
 	(symbol
 		(lib_id "Treadmill_Comp:RCWCTE")
-		(at 90.17 130.81 0)
-		(mirror y)
+		(at 101.6 134.62 90)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12295,7 +12795,7 @@
 		(dnp no)
 		(uuid "ad6357ee-83b1-44c2-bec6-c5f93bbd5c58")
 		(property "Reference" "FET_LS2"
-			(at 86.868 128.016 0)
+			(at 98.806 137.922 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12304,7 +12804,7 @@
 			)
 		)
 		(property "Value" "RCWCTE"
-			(at 91.4399 133.35 90)
+			(at 104.14 133.3501 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12314,7 +12814,7 @@
 			)
 		)
 		(property "Footprint" "Treadmill_Feet:RCWCTE"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12324,7 +12824,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.koaspeer.com/pdfs/RC.pdf"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12333,7 +12833,7 @@
 			)
 		)
 		(property "Description" "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RCWCTE/11476558"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12342,7 +12842,7 @@
 			)
 		)
 		(property "PARTREV" "1/06/14"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12352,7 +12852,7 @@
 			)
 		)
 		(property "SNAPEDA_PN" "RCWCTE"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12362,7 +12862,7 @@
 			)
 		)
 		(property "MANUFACTURER" "KOA Speer"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12372,7 +12872,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "2 mm"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12382,7 +12882,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 90.17 130.81 0)
+			(at 101.6 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12604,6 +13104,75 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 187.96 146.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bff20a67-8b75-4e63-b437-ccd28d9bcdfa")
+		(property "Reference" "C43"
+			(at 188.468 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 188.214 144.272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 188.9252 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "C_in"
+			(at 187.96 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c019af2d-cd0e-4d9d-be6a-4a7bbe5f9c8f")
+		)
+		(pin "1"
+			(uuid "9c876e46-e889-44c9-ac5b-793ab5649521")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -13289,124 +13858,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Treadmill_Comp:RCWCTE")
-		(at 205.74 130.81 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cfb0450d-4534-4668-a3b4-318ad9f3187c")
-		(property "Reference" "FET_LS1"
-			(at 210.058 128.016 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "RCWCTE"
-			(at 204.4701 133.35 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Treadmill_Feet:RCWCTE"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.koaspeer.com/pdfs/RC.pdf"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RCWCTE/11476558"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "PARTREV" "1/06/14"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SNAPEDA_PN" "RCWCTE"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MANUFACTURER" "KOA Speer"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "2 mm"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "STANDARD" "Manufacturer Recommendations"
-			(at 205.74 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bc135100-b228-4127-83db-0c4d0adcfa8d")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "FET_LS1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 55.88 106.68 0)
 		(mirror y)
@@ -13680,73 +14131,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 127 128.27 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d5f3f502-d25f-4bfc-bc9b-268939bc709f")
-		(property "Reference" "R17"
-			(at 124.714 128.524 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10K"
-			(at 127 128.27 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 128.778 128.27 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
-			(at 127 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "ERJ-UP3J100V"
-			(at 127 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b72f435a-09de-4c29-b4d7-69e633df8772")
-		)
-		(pin "2"
-			(uuid "57b0ec47-8e9e-4219-9808-0699b4a1e5e4")
-		)
-		(instances
-			(project "120VDC Treadmill Motor Controller"
-				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 83.82 30.48 0)
 		(mirror y)
@@ -13886,17 +14270,35 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 95.25 35.56 90)
-		(mirror x)
+		(lib_id "Device:C")
+		(at 107.95 146.05 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d78053d1-3619-4a2f-8c73-310f75268d96")
-		(property "Reference" "#PWR016"
-			(at 101.6 35.56 0)
+		(uuid "d972833c-2b40-4fb3-b43b-d4583caf7679")
+		(property "Reference" "C35"
+			(at 107.442 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 107.696 144.272 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 106.9848 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13904,17 +14306,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "HV_GND"
-			(at 92.964 37.846 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 95.25 35.56 0)
+		(property "Datasheet" "~"
+			(at 107.95 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13922,8 +14315,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 95.25 35.56 0)
+		(property "Description" "C_in"
+			(at 107.95 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13931,22 +14324,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 95.25 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(pin "2"
+			(uuid "7499f2ec-7ae3-4c6c-aaad-5438d11c6693")
 		)
 		(pin "1"
-			(uuid "64a492da-d619-4330-957e-68011224e9e3")
+			(uuid "9fbc1e2d-e10a-4c27-a7f8-84399c416b06")
 		)
 		(instances
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "#PWR016")
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -14159,6 +14546,124 @@
 		)
 	)
 	(symbol
+		(lib_id "Treadmill_Comp:RCWCTE")
+		(at 194.31 134.62 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e17b4d7c-e8c9-4150-b915-46c30dae2a26")
+		(property "Reference" "FET_LS1"
+			(at 197.104 137.922 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "RCWCTE"
+			(at 191.77 133.3501 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:RCWCTE"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.koaspeer.com/pdfs/RC.pdf"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RCWCTE/11476558"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "PARTREV" "1/06/14"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SNAPEDA_PN" "RCWCTE"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "KOA Speer"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MAXIMUM_PACKAGE_HEIGHT" "2 mm"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "STANDARD" "Manufacturer Recommendations"
+			(at 194.31 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cef0eebd-0bc2-48b0-9d9b-2a68fce9104a")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "FET_LS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 115.57 105.41 0)
 		(unit 1)
@@ -14292,6 +14797,73 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 125.73 137.16 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb99f014-738f-4fc1-906c-3ce6d5b59624")
+		(property "Reference" "R49"
+			(at 125.984 139.446 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.2K"
+			(at 125.73 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 125.73 135.382 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
+			(at 125.73 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "ERJ-UP3J100V"
+			(at 125.73 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b6d3d18f-a68a-411e-922f-04f1679223c9")
+		)
+		(pin "2"
+			(uuid "7736c8ef-da1b-46cf-a7bd-b8b5ec38d5a9")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "R49")
 					(unit 1)
 				)
 			)
@@ -14434,33 +15006,24 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 168.91 128.27 0)
-		(mirror x)
+		(lib_id "Treadmill_Comp:MSS1P4-M3_89A")
+		(at 175.26 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fb8eaf7d-b22c-4a46-8435-1c367bde61bf")
-		(property "Reference" "R32"
-			(at 171.196 128.524 90)
+		(uuid "f5d5f2e3-7762-4139-b8f7-34a5f995c1fc")
+		(property "Reference" "D7"
+			(at 175.768 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10K"
-			(at 168.91 128.27 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 167.132 128.27 90)
+		(property "Value" "MSS1P4-M3_89A"
+			(at 171.958 120.396 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14468,8 +15031,18 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDP0000/AOA0000C337.pdf"
-			(at 168.91 128.27 0)
+		(property "Footprint" "Treadmill_Feet:DIODE_MSS1P4-M3_89A"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/89019/mss1p4.pdf"
+			(at 175.26 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14477,8 +15050,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ERJ-UP3J100V"
-			(at 168.91 128.27 0)
+		(property "Description" ""
+			(at 175.26 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14486,16 +15059,106 @@
 				(hide yes)
 			)
 		)
-		(pin "1"
-			(uuid "130fb6e5-034c-4fc2-8e9b-dac8bec2b3ea")
+		(property "DigiKey_Part_Number" ""
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MF" "Vishay Semiconductor"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "DESCRIPTION" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "MicroSMP Vishay Semiconductor"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Package" "MicroSMP Vishay Semiconductor"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Check_prices" "https://www.snapeda.com/parts/MSS1P4-M3/89A/Vishay/view-part/?ref=eda"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "SnapEDA_Link" "https://www.snapeda.com/parts/MSS1P4-M3/89A/Vishay/view-part/?ref=snap"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "MP" "MSS1P4-M3/89A"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
+		)
+		(property "Description_1" "Diode Schottky 40 V 1A Surface Mount MicroSMP (DO-219AD)"
+			(at 175.26 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+				(hide yes)
+			)
 		)
 		(pin "2"
-			(uuid "bb207568-e13c-4010-a755-a9ac68f9a7e6")
+			(uuid "9163c82f-3f7f-4f7d-8cdb-252dabbbf0b5")
+		)
+		(pin "1"
+			(uuid "b5899388-0eb2-4705-9ff2-b8c100e94cf0")
 		)
 		(instances
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
-					(reference "R32")
+					(reference "D7")
 					(unit 1)
 				)
 			)
