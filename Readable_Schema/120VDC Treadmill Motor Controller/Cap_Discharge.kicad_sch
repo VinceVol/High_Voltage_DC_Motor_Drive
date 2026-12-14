@@ -2574,7 +2574,7 @@
 				)
 			)
 		)
-		(property "Value" "HVCB2512FKC100K"
+		(property "Value" "SQP20AJB-3K3"
 			(at 125.73 91.44 90)
 			(effects
 				(font
