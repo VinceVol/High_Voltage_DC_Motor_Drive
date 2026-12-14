@@ -919,6 +919,9 @@
       "Net-(Q1-G)": [
         "Gate drive"
       ],
+      "Net-(Q10-G)": [
+        "Gate drive"
+      ],
       "Net-(Q2-G)": [
         "Gate drive"
       ],
@@ -948,6 +951,9 @@
       ],
       "Net-(U1-VSSB)": [
         "Gate Sink"
+      ],
+      "Net-(U11-VDDH)": [
+        "Gate drive"
       ],
       "Net-(U2-OUTA)": [
         "Gate drive"
@@ -1323,6 +1329,10 @@
     [
       "90bd79f8-5f7e-4ec8-978d-c0d61593fb92",
       "Feedback_2"
+    ],
+    [
+      "fb203f03-2fdb-4594-bf52-c25ee2cd51c2",
+      "PreChargeCircuit"
     ]
   ],
   "text_variables": {}
