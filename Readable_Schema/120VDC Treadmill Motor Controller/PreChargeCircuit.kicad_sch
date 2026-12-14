@@ -322,6 +322,168 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:L"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "L"
+				(at -1.27 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "L"
+				(at 1.905 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Inductor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "L_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -429,6 +591,340 @@
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Diode:1N4007"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N4007"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?41*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "1N4007_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N4007_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Diode:1N4937"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N4937"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.vishay.com/docs/88508/1n4933.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Fast Switching Plastic Rectifier, VRRM 600V, IF(AV) 1.0A, trr 200ns, DO-41"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?41*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "1N4937_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N4937_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1188,6 +1684,254 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Treadmill_Comp:UCC28880DR"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "UCC28880DR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "Treadmill_Feet:D0007A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/gpn/ucc28880"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "UCC28880DR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D0007A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "UCC28880DR_0_1"
+				(polyline
+					(pts
+						(xy -15.24 12.7) (xy -15.24 -12.7)
+					)
+					(stroke
+						(width 0.1016)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -15.24 -12.7) (xy 15.24 -12.7)
+					)
+					(stroke
+						(width 0.1016)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 15.24 12.7) (xy -15.24 12.7)
+					)
+					(stroke
+						(width 0.1016)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 15.24 -12.7) (xy 15.24 12.7)
+					)
+					(stroke
+						(width 0.1016)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin power_in line
+					(at -20.32 7.62 0)
+					(length 5.08)
+					(name "HVIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -20.32 -7.62 0)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 20.32 7.62 180)
+					(length 5.08)
+					(name "DRAIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20.32 0 180)
+					(length 5.08)
+					(name "FB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 -7.62 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 20.32 -10.16 180)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND1"
 			(power)
 			(pin_numbers
@@ -1291,8 +2035,8 @@
 		)
 	)
 	(rectangle
-		(start 27.94 72.39)
-		(end 128.27 163.83)
+		(start 15.24 104.14)
+		(end 115.57 195.58)
 		(stroke
 			(width 0)
 			(type dot)
@@ -1303,9 +2047,34 @@
 		)
 		(uuid b04a5025-8bca-40a1-83ce-1561c2ea6d32)
 	)
+	(rectangle
+		(start 16.51 16.51)
+		(end 128.27 101.6)
+		(stroke
+			(width 0)
+			(type dot)
+			(color 255 255 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid dff33d44-e31e-4698-b622-e94bcce4360c)
+	)
+	(text "3.3-V, 100-mA, High-Side Buck Converter Unisolated\n"
+		(exclude_from_sim no)
+		(at 18.542 19.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 255 0 1)
+			)
+			(justify left)
+		)
+		(uuid "3ebdc530-093a-47f3-9eab-4f4390f90939")
+	)
 	(text "2.83V ~ 18.8A OC"
 		(exclude_from_sim no)
-		(at 64.008 133.858 0)
+		(at 51.308 165.608 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -1315,7 +2084,7 @@
 	)
 	(text "Filter rectified mains into a reference voltage\nfor the comparator and then compare that to the \ncap voltage to determine whether caps == mains"
 		(exclude_from_sim no)
-		(at 29.718 77.216 0)
+		(at 17.018 108.966 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1327,7 +2096,7 @@
 	)
 	(text "VTLH = 2.757V\nVTHL = 2.845V"
 		(exclude_from_sim no)
-		(at 96.52 131.318 0)
+		(at 83.82 163.068 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -1354,13 +2123,19 @@
 		(uuid "15a38941-84e1-4164-893f-4b40d9a9b8e9")
 	)
 	(junction
-		(at 45.72 125.73)
+		(at 50.8 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3452dc43-6d1a-49ab-85e0-bd1eaf11d765")
+	)
+	(junction
+		(at 33.02 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "34fb16b4-c88b-4066-8476-c606e2a12f19")
 	)
 	(junction
-		(at 53.34 137.16)
+		(at 40.64 168.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "45bc7253-72b2-4a89-918a-b832314b6679")
@@ -1370,6 +2145,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4b8642fa-d5f6-433e-9ac0-c6dd1081cd14")
+	)
+	(junction
+		(at 50.8 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5809390d-61d6-469e-bc3f-80434b1e31e3")
 	)
 	(junction
 		(at 205.74 148.59)
@@ -1414,7 +2195,7 @@
 		(uuid "a2eaddec-4ff0-40df-bb65-293f482b34d1")
 	)
 	(junction
-		(at 69.85 134.62)
+		(at 57.15 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a40be4f1-94fb-49ef-9b2a-cec5ea6c5336")
@@ -1426,19 +2207,19 @@
 		(uuid "adf9c191-5d6d-467f-9e2b-09fd9ff3c984")
 	)
 	(junction
-		(at 50.8 93.98)
+		(at 38.1 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d794bb90-dc79-41a5-afa3-aa8792826068")
 	)
 	(junction
-		(at 53.34 125.73)
+		(at 40.64 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d7eba5be-8254-45f2-8881-7653c048cd2e")
 	)
 	(junction
-		(at 90.17 137.16)
+		(at 77.47 168.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dd1a4c01-899a-4869-be78-8662aab009cf")
@@ -1461,7 +2242,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 135.89) (xy 53.34 137.16)
+			(xy 40.64 167.64) (xy 40.64 168.91)
 		)
 		(stroke
 			(width 0)
@@ -1471,7 +2252,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 93.98) (xy 39.37 93.98)
+			(xy 22.86 125.73) (xy 26.67 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1491,6 +2272,16 @@
 	)
 	(wire
 		(pts
+			(xy 40.64 43.18) (xy 41.91 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dca1515-85d1-44fd-9bce-6d6d9b589c4c")
+	)
+	(wire
+		(pts
 			(xy 222.25 148.59) (xy 224.79 148.59)
 		)
 		(stroke
@@ -1501,13 +2292,33 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 137.16) (xy 53.34 138.43)
+			(xy 40.64 168.91) (xy 40.64 170.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "100152ee-72d8-43b9-8093-3f92003f05ad")
+	)
+	(wire
+		(pts
+			(xy 59.69 43.18) (xy 58.42 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11ca8b77-6349-4ccc-a89a-3f6ac8bd42e0")
+	)
+	(wire
+		(pts
+			(xy 29.21 43.18) (xy 29.21 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12427cd5-7fb3-47d3-8a80-db7ec687fe54")
 	)
 	(wire
 		(pts
@@ -1521,7 +2332,7 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 134.62) (xy 69.85 123.19)
+			(xy 57.15 166.37) (xy 57.15 154.94)
 		)
 		(stroke
 			(width 0)
@@ -1531,7 +2342,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 144.78) (xy 76.2 148.59)
+			(xy 63.5 176.53) (xy 63.5 180.34)
 		)
 		(stroke
 			(width 0)
@@ -1541,7 +2352,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 125.73) (xy 45.72 125.73)
+			(xy 26.67 157.48) (xy 33.02 157.48)
 		)
 		(stroke
 			(width 0)
@@ -1551,7 +2362,27 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 95.25) (xy 50.8 93.98)
+			(xy 59.69 48.26) (xy 59.69 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26c8d577-3bf6-4d35-9ad0-e3059778f28a")
+	)
+	(wire
+		(pts
+			(xy 29.21 52.07) (xy 26.67 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b86db66-084c-40b0-8c1b-748cc9d1ac64")
+	)
+	(wire
+		(pts
+			(xy 38.1 127) (xy 38.1 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1581,13 +2412,23 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 137.16) (xy 97.79 137.16)
+			(xy 77.47 168.91) (xy 85.09 168.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3a7524bb-7d50-4683-b0ea-0233f4d97392")
+	)
+	(wire
+		(pts
+			(xy 26.67 58.42) (xy 29.21 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d3e3af3-11c8-4d81-843d-70e6263cba45")
 	)
 	(wire
 		(pts
@@ -1601,7 +2442,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 139.7) (xy 71.12 139.7)
+			(xy 55.88 171.45) (xy 58.42 171.45)
 		)
 		(stroke
 			(width 0)
@@ -1611,13 +2452,33 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 92.71) (xy 35.56 93.98)
+			(xy 50.8 55.88) (xy 50.8 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42b9d394-461a-46e0-a8de-c159a30426d6")
+	)
+	(wire
+		(pts
+			(xy 22.86 124.46) (xy 22.86 125.73)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "42d2a211-069d-4a3b-b8ac-44bc9517c0f8")
+	)
+	(wire
+		(pts
+			(xy 29.21 58.42) (xy 29.21 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43845641-db92-4d62-b9cf-b649a3d19f2a")
 	)
 	(wire
 		(pts
@@ -1651,7 +2512,7 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 134.62) (xy 71.12 134.62)
+			(xy 57.15 166.37) (xy 58.42 166.37)
 		)
 		(stroke
 			(width 0)
@@ -1671,7 +2532,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 93.98) (xy 57.15 93.98)
+			(xy 38.1 125.73) (xy 44.45 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1681,7 +2542,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 123.19) (xy 90.17 127)
+			(xy 77.47 154.94) (xy 77.47 158.75)
 		)
 		(stroke
 			(width 0)
@@ -1691,7 +2552,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 137.16) (xy 53.34 137.16)
+			(xy 43.18 168.91) (xy 40.64 168.91)
 		)
 		(stroke
 			(width 0)
@@ -1711,7 +2572,7 @@
 	)
 	(wire
 		(pts
-			(xy 46.99 93.98) (xy 50.8 93.98)
+			(xy 34.29 125.73) (xy 38.1 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1728,6 +2589,16 @@
 			(type default)
 		)
 		(uuid "639b20f3-f4de-4cc2-bc8e-1e6c1c0c1da7")
+	)
+	(wire
+		(pts
+			(xy 59.69 67.31) (xy 50.8 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f40e044-d0e9-47b6-b33a-766c0a0fa4f3")
 	)
 	(wire
 		(pts
@@ -1771,7 +2642,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 134.62) (xy 90.17 137.16)
+			(xy 77.47 166.37) (xy 77.47 168.91)
 		)
 		(stroke
 			(width 0)
@@ -1841,13 +2712,23 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 125.73) (xy 76.2 125.73)
+			(xy 40.64 157.48) (xy 63.5 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "80d1315b-71ad-4bbc-b1b3-866211330ec9")
+	)
+	(wire
+		(pts
+			(xy 33.02 43.18) (xy 29.21 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83e697f8-3621-44b5-b1a8-198e2e13b1ed")
 	)
 	(wire
 		(pts
@@ -1861,7 +2742,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 125.73) (xy 76.2 129.54)
+			(xy 63.5 157.48) (xy 63.5 161.29)
 		)
 		(stroke
 			(width 0)
@@ -1891,7 +2772,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 146.05) (xy 53.34 148.59)
+			(xy 40.64 177.8) (xy 40.64 180.34)
 		)
 		(stroke
 			(width 0)
@@ -1921,7 +2802,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 125.73) (xy 53.34 125.73)
+			(xy 33.02 157.48) (xy 40.64 157.48)
 		)
 		(stroke
 			(width 0)
@@ -1941,7 +2822,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 134.62) (xy 69.85 134.62)
+			(xy 43.18 166.37) (xy 57.15 166.37)
 		)
 		(stroke
 			(width 0)
@@ -1958,6 +2839,16 @@
 			(type default)
 		)
 		(uuid "ab4a5017-e89f-406a-8c3f-456ed8f224cd")
+	)
+	(wire
+		(pts
+			(xy 29.21 67.31) (xy 41.91 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acdbbfa2-d25d-41f9-8051-eed7815832d8")
 	)
 	(wire
 		(pts
@@ -1981,7 +2872,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 125.73) (xy 45.72 128.27)
+			(xy 33.02 157.48) (xy 33.02 160.02)
 		)
 		(stroke
 			(width 0)
@@ -1998,6 +2889,16 @@
 			(type default)
 		)
 		(uuid "b8bb9649-d0fa-4721-a752-69f57ff283b9")
+	)
+	(wire
+		(pts
+			(xy 49.53 43.18) (xy 50.8 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0bd7af6-75a9-4982-8cb6-ecf39dcf0aa2")
 	)
 	(wire
 		(pts
@@ -2021,7 +2922,17 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 134.62) (xy 55.88 137.16)
+			(xy 59.69 55.88) (xy 59.69 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8133e09-75b8-42b0-b906-1ce7643800e8")
+	)
+	(wire
+		(pts
+			(xy 43.18 166.37) (xy 43.18 168.91)
 		)
 		(stroke
 			(width 0)
@@ -2041,13 +2952,23 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 102.87) (xy 50.8 104.14)
+			(xy 38.1 134.62) (xy 38.1 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "dd3d0a84-cc50-4dda-ad7b-6715ee9a7430")
+	)
+	(wire
+		(pts
+			(xy 50.8 43.18) (xy 50.8 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddd61b98-b4a5-432e-bf64-e0d9546314ae")
 	)
 	(wire
 		(pts
@@ -2058,6 +2979,16 @@
 			(type default)
 		)
 		(uuid "e1375bc5-5713-4b87-9940-e132813042e7")
+	)
+	(wire
+		(pts
+			(xy 50.8 67.31) (xy 49.53 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2cdb8be-d66d-4e0b-9507-ef1f0506273f")
 	)
 	(wire
 		(pts
@@ -2091,7 +3022,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 135.89) (xy 45.72 137.16)
+			(xy 33.02 167.64) (xy 33.02 168.91)
 		)
 		(stroke
 			(width 0)
@@ -2101,7 +3032,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 137.16) (xy 90.17 137.16)
+			(xy 73.66 168.91) (xy 77.47 168.91)
 		)
 		(stroke
 			(width 0)
@@ -2111,7 +3042,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 125.73) (xy 53.34 128.27)
+			(xy 40.64 157.48) (xy 40.64 160.02)
 		)
 		(stroke
 			(width 0)
@@ -2121,7 +3052,7 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 123.19) (xy 90.17 123.19)
+			(xy 57.15 154.94) (xy 77.47 154.94)
 		)
 		(stroke
 			(width 0)
@@ -2150,7 +3081,7 @@
 		(uuid "ff626c18-4da3-4a2a-922e-8c8a315e912b")
 	)
 	(label "rect_mains"
-		(at 35.56 92.71 90)
+		(at 22.86 124.46 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2182,7 +3113,7 @@
 		(uuid "4dba1a47-563b-4b4e-bb6e-da77c770b3d4")
 	)
 	(label "RC_OC_out"
-		(at 68.58 139.7 180)
+		(at 55.88 171.45 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2192,7 +3123,7 @@
 		(uuid "5a86e37a-d791-414b-8618-02ba8c1bd636")
 	)
 	(label "bypass_pre"
-		(at 97.79 137.16 0)
+		(at 85.09 168.91 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2249,7 +3180,7 @@
 	)
 	(global_label "3v3 5w"
 		(shape input)
-		(at 39.37 125.73 180)
+		(at 26.67 157.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2259,7 +3190,7 @@
 		)
 		(uuid "5fee3053-4800-4594-9088-07105396b832")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.4906 125.73 0)
+			(at 16.7906 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2280,6 +3211,17 @@
 		)
 		(uuid "28de62e4-f74f-4ab0-affe-4a04a5c921dd")
 	)
+	(hierarchical_label "Neutral"
+		(shape input)
+		(at 26.67 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "29c402a1-d089-40b0-93b9-75e86e1cf353")
+	)
 	(hierarchical_label "out_pre"
 		(shape output)
 		(at 242.57 148.59 0)
@@ -2290,6 +3232,17 @@
 			(justify left)
 		)
 		(uuid "4008b52d-3fc2-44f6-a734-e494f3eeb95a")
+	)
+	(hierarchical_label "Load"
+		(shape input)
+		(at 26.67 52.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8b0d67ba-a115-42b6-beef-14a2c6a60aa0")
 	)
 	(netclass_flag ""
 		(length 2.54)
@@ -2359,7 +3312,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 43.18 93.98 90)
+		(at 30.48 125.73 90)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2368,7 +3321,7 @@
 		(dnp no)
 		(uuid "093d64fb-87be-4467-a647-661d20d4437a")
 		(property "Reference" "R24"
-			(at 43.18 91.948 90)
+			(at 30.48 123.698 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2376,7 +3329,7 @@
 			)
 		)
 		(property "Value" "500"
-			(at 43.18 93.98 90)
+			(at 30.48 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2384,7 +3337,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 43.18 92.202 90)
+			(at 30.48 123.952 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2393,7 +3346,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 93.98 0)
+			(at 30.48 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2402,7 +3355,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 96.012 90)
+			(at 30.48 127.762 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2427,7 +3380,7 @@
 	)
 	(symbol
 		(lib_id "power:GND1")
-		(at 50.8 104.14 0)
+		(at 38.1 135.89 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2435,7 +3388,7 @@
 		(dnp no)
 		(uuid "0ca2304a-a4dc-4048-a3be-82b7cf592ffe")
 		(property "Reference" "#PWR013"
-			(at 50.8 110.49 0)
+			(at 38.1 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2444,7 +3397,7 @@
 			)
 		)
 		(property "Value" "HV_GND"
-			(at 50.292 104.14 0)
+			(at 37.592 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2453,7 +3406,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 104.14 0)
+			(at 38.1 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2462,7 +3415,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 104.14 0)
+			(at 38.1 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2471,7 +3424,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND1\" , ground"
-			(at 50.8 104.14 0)
+			(at 38.1 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2493,7 +3446,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 50.8 99.06 0)
+		(at 38.1 130.81 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2501,7 +3454,7 @@
 		(dnp no)
 		(uuid "0f6467f0-c06d-46dd-83b9-5c6a1a2fb4db")
 		(property "Reference" "C23"
-			(at 53.086 98.298 0)
+			(at 40.386 130.048 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2510,7 +3463,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 53.34 100.33 0)
+			(at 40.64 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2519,7 +3472,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 51.7652 102.87 0)
+			(at 39.0652 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2528,7 +3481,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 50.8 99.06 0)
+			(at 38.1 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2537,7 +3490,7 @@
 			)
 		)
 		(property "Description" "C_in"
-			(at 50.8 99.06 0)
+			(at 38.1 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2729,8 +3682,94 @@
 		)
 	)
 	(symbol
+		(lib_id "Diode:1N4007")
+		(at 45.72 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2f03aefa-d1ac-4c2a-a968-ba05a660cab9")
+		(property "Reference" "D9"
+			(at 45.72 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4007"
+			(at 45.72 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+			(at 45.72 71.755 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+			(at 45.72 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+			(at 45.72 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 45.72 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 45.72 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3785a2dd-6afa-475b-a970-f1e2cfd77688")
+		)
+		(pin "1"
+			(uuid "e9e593ea-d1e3-4e96-8cfc-76ed73079b42")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
-		(at 53.34 132.08 0)
+		(at 40.64 163.83 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2739,7 +3778,7 @@
 		(dnp no)
 		(uuid "30b37ce6-15c9-4572-b3dd-c6f945c99108")
 		(property "Reference" "R25"
-			(at 51.308 132.08 90)
+			(at 38.608 163.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2747,7 +3786,7 @@
 			)
 		)
 		(property "Value" "1.5K"
-			(at 53.34 132.08 90)
+			(at 40.64 163.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2755,7 +3794,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 51.562 132.08 90)
+			(at 38.862 163.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2764,7 +3803,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 132.08 0)
+			(at 40.64 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2773,7 +3812,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 55.372 132.08 90)
+			(at 42.672 163.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2791,6 +3830,76 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
 					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 59.69 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4bdf7a49-3512-48c7-937d-0b26e3f9abb3")
+		(property "Reference" "C29"
+			(at 63.5 50.7999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 59.944 50.038 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.6552 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 59.69 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 59.69 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "df32f862-6365-47e0-bbbd-3a78785434dc")
+		)
+		(pin "1"
+			(uuid "81dc2ce9-87e3-4317-a78b-99397e83f063")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -2858,6 +3967,76 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
 					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 50.8 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "580698df-1870-44bd-9a46-8cfe23df6228")
+		(property "Reference" "C24"
+			(at 54.61 50.7999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 51.054 50.038 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 51.7652 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 50.8 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 50.8 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "9049d626-d6d6-4721-9717-bf8b746818f6")
+		)
+		(pin "1"
+			(uuid "5b8e34ad-ff50-44d0-a214-74821ca7fab2")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -3003,7 +4182,7 @@
 	)
 	(symbol
 		(lib_id "power:GND1")
-		(at 76.2 148.59 0)
+		(at 63.5 180.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3011,7 +4190,7 @@
 		(dnp no)
 		(uuid "6da47784-e388-46fb-8afb-39b3a2705c44")
 		(property "Reference" "#PWR034"
-			(at 76.2 154.94 0)
+			(at 63.5 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3020,7 +4199,7 @@
 			)
 		)
 		(property "Value" "HV_GND"
-			(at 75.692 148.59 0)
+			(at 62.992 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3029,7 +4208,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 148.59 0)
+			(at 63.5 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3038,7 +4217,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 148.59 0)
+			(at 63.5 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3047,7 +4226,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND1\" , ground"
-			(at 76.2 148.59 0)
+			(at 63.5 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3135,8 +4314,93 @@
 		)
 	)
 	(symbol
+		(lib_id "Treadmill_Comp:UCC28880DR")
+		(at 96.52 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "854c13ce-8d9f-4e42-ab45-2dd9918870ba")
+		(property "Reference" "U6"
+			(at 96.52 33.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Value" "UCC28880DR"
+			(at 96.52 35.56 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Footprint" "Treadmill_Feet:D0007A"
+			(at 96.52 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/ucc28880"
+			(at 96.52 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 96.52 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "6"
+			(uuid "ae24b57c-e508-4e3e-9f61-ad148f77438f")
+		)
+		(pin "8"
+			(uuid "03057401-35c1-4e88-90c6-f43552860903")
+		)
+		(pin "3"
+			(uuid "48ea8fde-91f0-4162-a6fc-c3166a6a08c5")
+		)
+		(pin "4"
+			(uuid "a97b5799-9ba4-4aab-851b-6c7b12d46228")
+		)
+		(pin "1"
+			(uuid "fdea4609-95b4-4b7d-9440-50d639da3c83")
+		)
+		(pin "2"
+			(uuid "2df905a7-53bc-4a08-b54c-fbee63b2812f")
+		)
+		(pin "5"
+			(uuid "029b6d35-bd78-415e-b575-49c26d929236")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Comparator:MCP6561R")
-		(at 78.74 137.16 0)
+		(at 66.04 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3144,7 +4408,7 @@
 		(dnp no)
 		(uuid "94ef2cfc-d8e0-47f2-9a29-c6c417bf0b38")
 		(property "Reference" "U5"
-			(at 83.82 139.954 0)
+			(at 71.12 171.704 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3152,7 +4416,7 @@
 			)
 		)
 		(property "Value" "MCP6561R"
-			(at 83.82 142.494 0)
+			(at 71.12 174.244 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3160,7 +4424,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 78.74 137.16 0)
+			(at 66.04 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3169,7 +4433,7 @@
 			)
 		)
 		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/MCP6561-1R-1U-2-4-1.8V-Low-Power-Push-Pull-Output-Comparator-DS20002139E.pdf"
-			(at 78.74 137.16 0)
+			(at 66.04 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3178,7 +4442,7 @@
 			)
 		)
 		(property "Description" "Single 1.8V Low-Power Push-Pull Output Comparator, SOT-23-5"
-			(at 78.74 137.16 0)
+			(at 66.04 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3205,6 +4469,230 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
 					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N4937")
+		(at 45.72 43.18 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "96804afd-83b4-4804-9aad-887a21918609")
+		(property "Reference" "D8"
+			(at 45.72 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4937"
+			(at 45.72 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88508/1n4933.pdf"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Fast Switching Plastic Rectifier, VRRM 600V, IF(AV) 1.0A, trr 200ns, DO-41"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8099e93b-55eb-4520-ab9f-e52f8000f579")
+		)
+		(pin "1"
+			(uuid "c147ce71-db6c-438d-8efd-912a0be79c06")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:L")
+		(at 54.61 43.18 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "97a268db-7e36-4288-9997-9148853c7600")
+		(property "Reference" "L1"
+			(at 54.61 38.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 54.61 40.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 54.61 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 54.61 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 54.61 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3d37edc2-0841-4373-a191-7e73f6670440")
+		)
+		(pin "1"
+			(uuid "8d6d6532-736e-4ad6-965a-f4405d31f6f7")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 36.83 43.18 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ac894d07-70fc-49b2-8fbb-c5456413dbc2")
+		(property "Reference" "R27"
+			(at 36.576 45.466 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "10"
+			(at 36.83 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 36.83 41.402 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 36.83 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 36.83 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5cbabd66-dafb-4a7e-8fa7-02dd9f63be15")
+		)
+		(pin "2"
+			(uuid "0f65bddf-f584-41e9-8189-bb991aa9703a")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2"
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -3330,7 +4818,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 130.81 0)
+		(at 77.47 162.56 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3339,7 +4827,7 @@
 		(dnp no)
 		(uuid "b68c6f36-6519-484e-b191-91979f7b347d")
 		(property "Reference" "R34"
-			(at 88.138 130.81 90)
+			(at 75.438 162.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3347,7 +4835,7 @@
 			)
 		)
 		(property "Value" "47K"
-			(at 90.17 130.81 90)
+			(at 77.47 162.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3355,7 +4843,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 88.392 130.81 90)
+			(at 75.692 162.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3364,7 +4852,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 130.81 0)
+			(at 77.47 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3373,7 +4861,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 92.202 130.81 90)
+			(at 79.502 162.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3486,7 +4974,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 45.72 132.08 0)
+		(at 33.02 163.83 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3495,7 +4983,7 @@
 		(dnp no)
 		(uuid "c23fbe6e-808d-4bdb-9f96-8bf10a19f4d8")
 		(property "Reference" "C22"
-			(at 43.434 131.318 0)
+			(at 30.734 163.068 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3504,7 +4992,7 @@
 			)
 		)
 		(property "Value" "50nF"
-			(at 43.18 133.35 0)
+			(at 30.48 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3513,7 +5001,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 44.7548 135.89 0)
+			(at 32.0548 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3522,7 +5010,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 45.72 132.08 0)
+			(at 33.02 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3531,7 +5019,7 @@
 			)
 		)
 		(property "Description" "C_in"
-			(at 45.72 132.08 0)
+			(at 33.02 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3556,7 +5044,7 @@
 	)
 	(symbol
 		(lib_id "power:GND1")
-		(at 45.72 137.16 0)
+		(at 33.02 168.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3564,7 +5052,7 @@
 		(dnp no)
 		(uuid "dd2baf81-a77b-4188-b684-f39e87fc4c09")
 		(property "Reference" "#PWR01"
-			(at 45.72 143.51 0)
+			(at 33.02 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3573,7 +5061,7 @@
 			)
 		)
 		(property "Value" "HV_GND"
-			(at 45.212 137.16 0)
+			(at 32.512 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3582,7 +5070,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 137.16 0)
+			(at 33.02 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3591,7 +5079,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 137.16 0)
+			(at 33.02 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3600,7 +5088,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND1\" , ground"
-			(at 45.72 137.16 0)
+			(at 33.02 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3691,7 +5179,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 53.34 142.24 0)
+		(at 40.64 173.99 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3700,7 +5188,7 @@
 		(dnp no)
 		(uuid "e3591346-9ce7-4117-aa8f-1dbafc8187e7")
 		(property "Reference" "R26"
-			(at 51.308 142.24 90)
+			(at 38.608 173.99 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3708,7 +5196,7 @@
 			)
 		)
 		(property "Value" "9.1K"
-			(at 53.34 142.24 90)
+			(at 40.64 173.99 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3716,7 +5204,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 51.562 142.24 90)
+			(at 38.862 173.99 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3725,7 +5213,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 142.24 0)
+			(at 40.64 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3734,7 +5222,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 55.372 142.24 90)
+			(at 42.672 173.99 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3895,7 +5383,7 @@
 	)
 	(symbol
 		(lib_id "power:GND1")
-		(at 53.34 148.59 0)
+		(at 40.64 180.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3903,7 +5391,7 @@
 		(dnp no)
 		(uuid "f24578e6-6937-4828-91d3-d5dc38148928")
 		(property "Reference" "#PWR029"
-			(at 53.34 154.94 0)
+			(at 40.64 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3912,7 +5400,7 @@
 			)
 		)
 		(property "Value" "HV_GND"
-			(at 52.832 148.59 0)
+			(at 40.132 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3921,7 +5409,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 148.59 0)
+			(at 40.64 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3930,7 +5418,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 148.59 0)
+			(at 40.64 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3939,7 +5427,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND1\" , ground"
-			(at 53.34 148.59 0)
+			(at 40.64 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)

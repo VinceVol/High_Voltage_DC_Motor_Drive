@@ -375,14 +375,6 @@
         ""
       ],
       [
-        "pin_to_pin|419100|1003300|d6edf6c3-b227-4f8e-ae6d-3c6c3fd0682f|4761543d-f585-4b90-a9da-6f7bb8adb2ce|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92",
-        ""
-      ],
-      [
-        "pin_to_pin|419100|850900|5f15548f-818a-477c-9bb6-7700ecc697d1|0e64bff9-dbeb-4e52-960a-f396b901c248|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9",
-        ""
-      ],
-      [
         "pin_to_pin|431800|800100|1db82c79-785f-4071-8b38-12ec4d362740|d77e110d-3d11-4a2f-adeb-717651577119|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9",
         ""
       ],
@@ -436,10 +428,6 @@
       ],
       [
         "pin_to_pin|825500|1714500|26468b49-511d-4a2f-81b9-5599581ce17d|e1d3a35c-b4f2-4585-b963-47bba3b294f9|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
-        ""
-      ],
-      [
-        "pin_to_pin|825500|977900|3a11c525-bd0a-40f7-815f-191e9f17d535|1db82c79-785f-4071-8b38-12ec4d362740|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/90bd79f8-5f7e-4ec8-978d-c0d61593fb92|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
         ""
       ],
       [
@@ -1325,10 +1313,6 @@
     [
       "91d7d3c1-74bb-4c16-a061-6629b37677fd",
       "Cap_discharge"
-    ],
-    [
-      "90bd79f8-5f7e-4ec8-978d-c0d61593fb92",
-      "Feedback_2"
     ],
     [
       "fb203f03-2fdb-4594-bf52-c25ee2cd51c2",

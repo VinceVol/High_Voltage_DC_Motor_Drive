@@ -4756,7 +4756,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "NXJ1S0505TMC-R7:CONV_NXJ1S0505TMC-R7"
+		(property "Footprint" "Treadmill_Feet:CONV_NXJ1S0505TMC-R7"
 			(at 0 0 0)
 			(effects
 				(font
