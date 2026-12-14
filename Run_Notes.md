@@ -9,7 +9,7 @@ now than never (12/14/21).
 Had been working on getting the dyno set up with a actual treadmill motor and a magnetic brake to test varying load.
 
 <div align="center">
-  <img src="images/Dyno.jpg" alt="Dyno" width="500">
+  <img src="images/Dyno.jpg" alt="Dyno" height="500">
 </div>
 
 <p align="center">
@@ -21,7 +21,7 @@ reversed magnet. Fought this reversed magnet (even without glue) as I changed to
 longer a loose fit with the 1/4" endmill I used to make the magnet holes.
 
 <div align="center">
-  <img src="images/Dyno_Magnets.jpg" alt="Dyno Magnets" width="500">
+  <img src="images/Dyno_Magnets.jpg" alt="Dyno Magnets" height="500">
 </div>
 
 <p align="center">
@@ -34,7 +34,7 @@ Basically I ignored my own design with a 3K3 cap discharge resistor and instead 
 resistor. This equates to ~40Amps through the DN2450N8-G which is rated for 230mA.
 
 <div align="center">
-  <img src="images/blown_discharge_fet.jpg" alt="blown discharge fet" width="500">
+  <img src="images/blown_discharge_fet.jpg" alt="blown discharge fet" height="500">
 </div>
 
 <p align="center">
@@ -58,7 +58,7 @@ sat in a stalled state.
 Here were the after effects alongside an image of all the cooked components. 
 
 <div align="center">
-  <img src="images/12_12_Fried_Fets_and_Drive.png" alt="the big fry" width="500">
+  <img src="images/12_12_Fried_Fets_and_Drive.png" alt="the big fry" width="800">
 </div>
 
 <p align="center">
