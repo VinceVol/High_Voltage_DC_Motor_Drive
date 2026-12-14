@@ -56,3 +56,16 @@ sat in a stalled state.
 - **There was a big spark and the S of Q1 and the 3 legs connecting to the fet rolled off**
 
 Here were the after effects alongside an image of all the cooked components. 
+
+<div align="center">
+  <img src="images/12_12_Fried_Fets_and_Drive.png" alt="the big fry" width="500">
+</div>
+
+<p align="center">
+  <b>Figure 12.06.26.4:</b> <i>The BIG Fry</i>
+</p>
+
+- Q1 & Q2 G->S shorted
+- Gate Drive U1 fried & VDDB shorted to VSSB
+- R20 fried
+
