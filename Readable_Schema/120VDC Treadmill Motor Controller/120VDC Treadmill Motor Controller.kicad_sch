@@ -259,16 +259,6 @@
 				(justify right)
 			)
 		)
-		(pin "v_sense_out" output
-			(at 90.17 72.39 270)
-			(uuid "98d4d77c-dac4-47b6-88c1-695792c1fb83")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "EN_HV" input
 			(at 110.49 59.69 0)
 			(uuid "607c3dcd-5601-408f-bd0a-f9b3e41c8da1")
@@ -597,46 +587,6 @@
 		(pin "drive_en" output
 			(at 121.92 66.04 180)
 			(uuid "05b77526-35e6-4935-96a9-d9c0359f2be6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "A0_mux" output
-			(at 132.08 83.82 270)
-			(uuid "59d21791-368d-4a58-b715-d5d14d499a28")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "A1_mux" output
-			(at 134.62 83.82 270)
-			(uuid "e107f9ea-29e3-4bcb-b246-04d9481cb1b6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "A2_mux" output
-			(at 137.16 83.82 270)
-			(uuid "06138a87-6c75-4460-a17e-2acef3cf6e87")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "D_mux" input
-			(at 139.7 83.82 270)
-			(uuid "e6b9c3d1-be75-4c48-96af-818eed150142")
 			(effects
 				(font
 					(size 1.27 1.27)

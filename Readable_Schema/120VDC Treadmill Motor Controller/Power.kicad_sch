@@ -10530,7 +10530,7 @@
 		)
 	)
 	(sheet
-		(at 124.46 102.87)
+		(at 124.46 105.41)
 		(size 24.13 11.43)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10546,7 +10546,7 @@
 		)
 		(uuid "fb203f03-2fdb-4594-bf52-c25ee2cd51c2")
 		(property "Sheetname" "PreChargeCircuit"
-			(at 124.46 102.1584 0)
+			(at 124.46 104.6984 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10555,7 +10555,7 @@
 			)
 		)
 		(property "Sheetfile" "PreChargeCircuit.kicad_sch"
-			(at 124.46 114.8846 0)
+			(at 124.46 117.4246 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10566,7 +10566,7 @@
 		)
 		(pin "in_pre" input
 			(at 124.46 111.76 180)
-			(uuid "cddc0bcd-c40a-4421-8308-06d35e716686")
+			(uuid "ce726b1b-fd71-4a30-8124-829265229bce")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10574,29 +10574,9 @@
 				(justify left)
 			)
 		)
-		(pin "Load" input
-			(at 124.46 104.14 180)
-			(uuid "83606fb7-fccc-4f6e-be83-3ae041685c8b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "Neutral" input
-			(at 124.46 106.68 180)
-			(uuid "823cdf76-6097-4bc0-8c95-e29ad9f03284")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "out_pre" output
+		(pin "out_pre" input
 			(at 148.59 111.76 0)
-			(uuid "474519cf-6ce6-4847-ae94-dfdc3a125c3d")
+			(uuid "9b7ce227-79fa-4a3b-92fd-726ad5b4e7ad")
 			(effects
 				(font
 					(size 1.27 1.27)
