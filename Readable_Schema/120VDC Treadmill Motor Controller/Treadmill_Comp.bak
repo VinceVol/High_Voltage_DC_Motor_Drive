@@ -8828,7 +8828,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Converter_DCDC:Converter_DCDC_XP_POWER-ITxxxxxS_THT"
+		(property "Footprint" ""
 			(at -26.67 -6.35 0)
 			(effects
 				(font

@@ -113,7 +113,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -207,6 +206,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/4d2239e3-edfd-436f-a5ff-4adc9beb167e")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -411,6 +416,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/b07aed81-b691-44f8-8a8f-15b8a5376e48")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -515,14 +526,14 @@
 			)
 		)
 	)
-	(footprint "Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P60.96mm"
+	(footprint "Treadmill_Feet:R_Axial_DIN0617_L17.0mm_D6.5mm_P20.32mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "05868c7c-c541-49a8-b4af-e2c3844d0b37")
-		(at -21.85 187.56 90)
-		(descr "Resistor, Axial_Power series, Box, pin pitch=60.96mm, 15W, length*width*height=48*12.5*12.5mm^3, http://cdn-reichelt.de/documents/datenblatt/B400/5WAXIAL_9WAXIAL_11WAXIAL_17WAXIAL%23YAG.pdf")
-		(tags "Resistor Axial_Power series Box pin pitch 60.96mm 15W length 48mm width 12.5mm height 12.5mm")
+		(at 36.5 181.01 90)
+		(descr "Resistor, Axial_DIN0617 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=17*6mm^2, http://www.vishay.com/docs/20128/wkxwrx.pdf")
+		(tags "Resistor Axial_DIN0617 series Axial Horizontal pin pitch 20.32mm 2W length 17mm diameter 6mm")
 		(property "Reference" "R77"
-			(at 30.48 -7.37 90)
+			(at 10.16 -4.12 90)
 			(layer "F.SilkS")
 			(uuid "866bd432-a8d2-4dc9-af18-6fc29b85ef39")
 			(effects
@@ -532,8 +543,8 @@
 				)
 			)
 		)
-		(property "Value" "TUW15J470E"
-			(at 30.48 7.37 90)
+		(property "Value" "EP5WS470RJ"
+			(at 10.16 4.12 90)
 			(layer "F.Fab")
 			(uuid "13017db7-9462-470b-a290-c6cfbda9f174")
 			(effects
@@ -543,7 +554,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ohmite.com/assets/images/res-tuw-tum.pdf"
+		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=9-1773463-6&DocType=Data%20Sheet&DocLang=English&PartCntxt=1-2176083-1&DocFormat=pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -551,11 +562,10 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.15)
 				)
 			)
 		)
-		(property "Description" "PreCharge Resistor 470ohm"
+		(property "Description" "PreCharge Resistor 470ohm 5W"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -563,6 +573,30 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "resistor/THT"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ea130daf-6f36-4db0-b179-f4a0e00b3a46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Field5" "460"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a663ddd-7e86-476d-9f11-01c5a3fd3cd8")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -571,11 +605,17 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/82eb452c-5cb0-4a33-a83f-0f3107657353")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 59.52 0)
-			(end 54.6 0)
+			(start 18.88 0)
+			(end 18.78 0)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -585,7 +625,7 @@
 		)
 		(fp_line
 			(start 1.44 0)
-			(end 6.36 0)
+			(end 1.54 0)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -594,8 +634,8 @@
 			(uuid "61969c88-35ce-4a01-bd47-4939cfb15803")
 		)
 		(fp_rect
-			(start 6.36 -6.37)
-			(end 54.6 6.37)
+			(start 1.54 -3.375)
+			(end 18.78 3.375)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -605,8 +645,8 @@
 			(uuid "fecad64f-461d-495a-99e8-cc6145fc350c")
 		)
 		(fp_rect
-			(start -1.45 -6.5)
-			(end 62.41 6.5)
+			(start -1.45 -3.25)
+			(end 21.77 3.25)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -616,8 +656,8 @@
 			(uuid "264652a6-ad7c-47f6-a7f2-13bc588e5c48")
 		)
 		(fp_line
-			(start 60.96 0)
-			(end 54.48 0)
+			(start 20.32 0)
+			(end 18.66 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -627,7 +667,7 @@
 		)
 		(fp_line
 			(start 0 0)
-			(end 6.48 0)
+			(end 1.66 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -636,8 +676,8 @@
 			(uuid "210fb614-7366-4eb3-ba32-f2695accb1f5")
 		)
 		(fp_rect
-			(start 6.48 -6.25)
-			(end 54.48 6.25)
+			(start 1.66 -3.25)
+			(end 18.66 3.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -647,7 +687,7 @@
 			(uuid "a3cded02-577c-4ab1-b30d-90a0ec129d81")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 30.48 0 90)
+			(at 10.16 0 90)
 			(layer "F.Fab")
 			(uuid "60a5353f-19ad-4f0a-9d38-c0ae87cc2e09")
 			(effects
@@ -668,7 +708,7 @@
 			(uuid "16b75f84-1562-4269-8e52-ae3f968a906e")
 		)
 		(pad "2" thru_hole circle
-			(at 60.96 0 90)
+			(at 20.32 0 90)
 			(size 2.4 2.4)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -678,7 +718,7 @@
 			(uuid "d0d2cfe8-8d0b-45ac-aadb-6c1dac602f57")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_Power_L48.0mm_W12.5mm_P60.96mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0617_L17.0mm_D6.0mm_P20.32mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -746,6 +786,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/8724d8e2-b2dd-4b2d-a051-28400697c2a2")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -821,181 +867,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Treadmill_Feet:R_Axial_Power_L40.0mm_W8.5mm_P47.88mm"
-		(layer "F.Cu")
-		(uuid "0a526610-7f7a-4d87-b6fb-d41a27a22916")
-		(at 144.8 120.46 -90)
-		(descr "Resistor, Axial_Power series, Box, pin pitch=55.88mm, 15W, length*width*height=48*12.5*12.5mm^3, http://cdn-reichelt.de/documents/datenblatt/B400/5WAXIAL_9WAXIAL_11WAXIAL_17WAXIAL%23YAG.pdf")
-		(tags "Resistor Axial_Power series Box pin pitch 55.88mm 15W length 48mm width 12.5mm height 12.5mm")
-		(property "Reference" "R44"
-			(at 3 -3 0)
-			(layer "F.SilkS")
-			(uuid "5398efb9-a60b-461e-b942-64945b52b665")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "SQP20AJB-3K3"
-			(at 24.3 6.2 90)
-			(layer "F.Fab")
-			(uuid "b1611b12-2659-41dc-a3ff-b91403e8a3f6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/yageo/SQP20AJB-3K3/9167228"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "261b6724-4911-4c56-a527-fd289b91b397")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "3.3K"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "709b92c6-2eca-47bf-b9f4-0df989245e24")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "R_*")
-		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/242e78a8-1c79-48f1-be74-57a0009222ef")
-		(sheetname "/Power/Cap_discharge/")
-		(sheetfile "Cap_Discharge.kicad_sch")
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 1.44 0)
-			(end 3.82 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c27be91b-c72f-4230-b0bd-fc2f84f1580d")
-		)
-		(fp_line
-			(start 48.46 0)
-			(end 46.08 0)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "eb989d73-cd44-499b-9614-22306b5034d7")
-		)
-		(fp_rect
-			(start 3.82 -4.37)
-			(end 46.06 4.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "e5d7e5c5-3937-4a69-bc6a-83a63d7d4196")
-		)
-		(fp_line
-			(start 0 0)
-			(end 3.94 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "ae7bb501-b40b-4a83-b110-461cb1c39acc")
-		)
-		(fp_line
-			(start 49.9 0)
-			(end 45.96 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "7fe5df01-1a62-4bc8-ab77-49416680ad54")
-		)
-		(fp_rect
-			(start 3.94 -4.25)
-			(end 46 4.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "22b0b111-5b2d-45d9-ac17-d0626010008e")
-		)
-		(fp_rect
-			(start -1.45 -6.5)
-			(end 51.13 6.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "11ba15af-b28a-480e-8ce6-da11f32d6954")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 24.94 0 90)
-			(layer "F.Fab")
-			(uuid "29735fb6-cd4a-4999-901c-3499ee75d6f9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0 270)
-			(size 2.4 2.4)
-			(drill 1.2)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "170V Rect")
-			(pintype "passive")
-			(uuid "df447b5d-6b9b-47ff-82cb-bd59d841c3ad")
-		)
-		(pad "2" thru_hole circle
-			(at 49.9 0 270)
-			(size 2.4 2.4)
-			(drill 1.2)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "Net-(Q7-D)")
-			(pintype "passive")
-			(uuid "3a534707-bd00-43c5-b7d0-998e93b1ff1f")
-		)
-		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_Power_L48.0mm_W12.5mm_P55.88mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1125,6 +996,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/a4dddfa3-88f6-48ee-b33f-54a275d1aa5b")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1323,6 +1200,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/99744b23-51d1-4a00-8774-4a1e80bca2d3")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1465,7 +1348,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q4-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "061e0555-c816-4842-9490-36d82ea3da50")
 		)
@@ -1476,7 +1359,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q3-S)")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "df7261da-4168-4cff-82fa-0b1307717d52")
 		)
@@ -1487,7 +1370,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/in+")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "3a20664e-3d7e-4896-97bb-63965b9c708a")
 		)
@@ -1561,6 +1444,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/8cd74121-017e-47a7-82bd-9fe913d3eb10")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1947,7 +1836,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1975,6 +1864,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/0f5a9316-44df-4a5d-83c7-821f8b8f10f7")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2156,6 +2051,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/4770dda8-5f11-4c38-b973-959e9915ea62")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -2596,7 +2497,7 @@
 			(size 0.48 1.4032)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(Q7-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "1ed7b196-00ad-4a68-898d-d0b0752002d1")
 		)
@@ -2605,7 +2506,7 @@
 			(size 0.56 1.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(Q7-D)")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "8384faae-b123-44d3-9624-f5dcd7a0ea6b")
 		)
@@ -2614,7 +2515,7 @@
 			(size 0.48 1.4032)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "HV_GND")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "a00b7104-e67b-48f3-af89-6632680dfe61")
 		)
@@ -2648,7 +2549,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2676,6 +2577,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d972833c-2b40-4fb3-b43b-d4583caf7679")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2818,6 +2725,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/189d0fe1-b64d-4130-acca-510dcb989ff6")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2932,7 +2845,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2960,6 +2873,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/7d53b189-2de0-4d58-bc73-cea406efbcb4")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3101,7 +3020,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "23b1dd7a-a162-476f-9f04-4fc89a384d3c")
 		)
@@ -3112,7 +3031,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "63437349-bd6c-4ffe-a314-2d1643fd3e77")
 		)
@@ -3247,6 +3166,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/326fa05f-7105-41d6-a819-4e422a3bcd43")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3469,6 +3394,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/94b32b99-2f33-4154-b423-eaaff82dede7")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3601,7 +3532,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3629,6 +3560,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/94313c71-0427-49b6-91a3-15b240d843f4")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3773,6 +3710,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/d375afe1-4fbd-4eb9-b008-4c6b911b1054")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "5" "4")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -3805,7 +3748,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Power/N")
-			(pinfunction "AC(N)")
+			(pinfunction "AC(N)_1")
 			(pintype "power_in")
 			(uuid "7821f788-8f88-4fa3-8863-ae5ace40bccb")
 		)
@@ -3816,7 +3759,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Power/L")
-			(pinfunction "AC(L)")
+			(pinfunction "AC(L)_2")
 			(pintype "power_in")
 			(uuid "c98ff63b-ce35-4531-9522-6fb856880300")
 		)
@@ -3827,7 +3770,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "-Vout")
+			(pinfunction "-Vout_4")
 			(pintype "power_out")
 			(uuid "4ffef9e3-144e-43dc-910c-7aeb77158569")
 		)
@@ -3838,7 +3781,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(PS5-+Vout)")
-			(pinfunction "+Vout")
+			(pinfunction "+Vout_5")
 			(pintype "power_out")
 			(uuid "6922fc2b-cf12-4843-bd58-caf8b8b9224a")
 		)
@@ -3938,6 +3881,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/2f3b12d4-48db-441c-b6cb-62f80179cf99")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4080,7 +4029,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q3-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "220f39c4-8ad1-4133-a618-d30c079eaaef")
 		)
@@ -4091,7 +4040,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "170V Rect")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "fdc63e12-2e72-4dce-8abc-fbcdac9fdf38")
 		)
@@ -4102,7 +4051,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q3-S)")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "e30c421f-0bde-47b2-8c57-71fdbca01b59")
 		)
@@ -4176,6 +4125,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/b3cb008a-ac57-4314-a798-2e83c21f5888")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4432,6 +4387,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/c950da11-68fe-43ce-b8f5-355f687feb66")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4636,6 +4597,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/43ec9874-a7d1-4973-ae88-132cda446520")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4796,6 +4763,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/662bfc23-9e75-48d0-821a-25167e77a5bf")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4939,6 +4912,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/3c170102-d34e-4edf-98b0-fc2227efd6e8")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "5" "4" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5206,7 +5185,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "1")
+			(pinfunction "1_1")
 			(pintype "unspecified")
 			(uuid "e7547927-bbb2-4b3c-9b97-c5bd528baa29")
 		)
@@ -5217,7 +5196,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q9-S)")
-			(pinfunction "2")
+			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "00ee788e-5578-4abb-95a1-9da2207188ef")
 		)
@@ -5228,7 +5207,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D6-Pad3)")
-			(pinfunction "3")
+			(pinfunction "3_3")
 			(pintype "unspecified")
 			(uuid "3771cf3a-60cc-47ea-a987-8d5a14eade35")
 		)
@@ -5239,7 +5218,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Power/N")
-			(pinfunction "4")
+			(pinfunction "4_4")
 			(pintype "unspecified")
 			(uuid "a472e3fa-8bc4-4328-83c8-966f87badfc3")
 		)
@@ -5250,7 +5229,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(K1-Pad5)")
-			(pinfunction "5")
+			(pinfunction "5_5")
 			(pintype "unspecified+no_connect")
 			(uuid "3dba8e63-6310-47f0-9fc3-d251fcd9180f")
 		)
@@ -5350,6 +5329,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/6b261017-6e91-4cf4-830b-8b319a3b830d")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5492,7 +5477,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q2-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "cfe8bb41-918b-4351-b013-737646b0f04b")
 		)
@@ -5503,7 +5488,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "170V Rect")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "78ebcba2-dee5-4f36-bc03-72271b18151e")
 		)
@@ -5514,7 +5499,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q1-D)")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "4d1bedf5-80cc-454d-96a6-df1089ba6d61")
 		)
@@ -5587,6 +5572,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/2cc7dcc4-0897-4368-9123-ecbfaf3b84cb")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5701,7 +5692,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5729,6 +5720,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/3b9b4357-4398-4ff9-be9d-96ee31ee70e0")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5818,7 +5815,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "454f4208-7631-4590-9c17-002d3010a427")
-		(at -60.1425 95.39)
+		(at -53.44 124.41)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R78"
@@ -5871,6 +5868,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/fbe4c458-6ffc-4b26-913c-e412b382e791")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6013,6 +6016,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/fa9d8c3f-1e00-4d7a-b7e2-8a93f9289af2")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6155,6 +6164,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/2735c3c1-0af2-4364-9987-fce413f853eb")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6269,7 +6284,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6296,6 +6311,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/07d10215-62cc-45c1-9d98-de26b0dda242")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6447,7 +6468,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J6-Pin_1)")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "1a717325-5715-4fed-a374-4e97248f5c97")
@@ -6459,7 +6480,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "58dba310-a91d-4af5-92e0-406039e5316c")
@@ -6471,7 +6492,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "Pin_3")
+			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "b7f37a8a-bce7-4f4b-aeea-61da4b1936d6")
@@ -6596,6 +6617,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/4a66426d-2336-41f0-819f-2531406925d5")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6728,7 +6755,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6758,8 +6785,14 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/9655ed5d-6bd0-478d-bc61-71eba26570fd")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(zone_connect 1)
-		(attr exclude_from_pos_files allow_soldermask_bridges)
+		(attr allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -0.15 -0.75)
@@ -6901,7 +6934,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP4-A)")
-			(pinfunction "A")
+			(pinfunction "A_1")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -6937,7 +6970,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP1-B)")
-			(pinfunction "B")
+			(pinfunction "B_2")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -7026,6 +7059,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/000887aa-9b1e-4894-a2ae-85b3832b55fe")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7168,6 +7207,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/a2f88f9b-da69-4527-95d5-ba620a6c87a7")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7310,6 +7355,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/3c3a379d-0079-4145-8fd2-26469a247b37")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7453,6 +7504,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/5fddfabd-f41a-4bca-92aa-c78dbd4e197e")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7781,9 +7838,28 @@
 				)
 			)
 		)
+		(property "DESCRIPTION_1" "Bridge Rectifier Single Phase Standard 800 V Through Hole GBJ"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52dc0544-445a-406d-a8b7-6b34633fef57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/8a8082a8-bbf6-434e-a51b-1a1af5f930ac")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8031,6 +8107,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/c06cb04d-8a05-4e51-9c51-b34372d33d64")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "1" "2" "4" "8" "7" "6" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8164,7 +8246,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Power/PreChargeCircuit/bypass_pre")
-			(pinfunction "EN")
+			(pinfunction "EN_1")
 			(pintype "input")
 			(uuid "7c353659-a5f5-43b2-811b-2ded5150449e")
 		)
@@ -8173,7 +8255,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U11-PXFR)")
-			(pinfunction "PXFR")
+			(pinfunction "PXFR_2")
 			(pintype "unspecified")
 			(uuid "df44b2c0-de0f-406c-a133-0fefe23e7673")
 		)
@@ -8182,7 +8264,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Power/PreChargeCircuit/hv_3v3")
-			(pinfunction "VDDP")
+			(pinfunction "VDDP_3")
 			(pintype "power_in")
 			(uuid "5557ff9f-eaec-413f-a711-e17047bb7219")
 		)
@@ -8191,7 +8273,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "HV_GND")
-			(pinfunction "VSSP")
+			(pinfunction "VSSP_4")
 			(pintype "power_in")
 			(uuid "e1bed7ee-47c2-49eb-9d93-853a4b35fb35")
 		)
@@ -8200,7 +8282,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "170V Rect")
-			(pinfunction "VSSS")
+			(pinfunction "VSSS_5")
 			(pintype "power_in")
 			(uuid "33df3770-2457-4983-9158-0c8ef1b019f9")
 		)
@@ -8209,7 +8291,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U11-VDDM)")
-			(pinfunction "VDDM")
+			(pinfunction "VDDM_6")
 			(pintype "power_in")
 			(uuid "db348c99-5259-495e-8cd0-381d74c50c6b")
 		)
@@ -8218,7 +8300,7 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U11-VDDH)")
-			(pinfunction "VDDH")
+			(pinfunction "VDDH_7")
 			(pintype "power_in")
 			(uuid "b44125fe-f7c9-4eab-a2c0-76c4737478eb")
 		)
@@ -8227,338 +8309,11 @@
 			(size 2.253927 0.622132)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(U11-VDRV)")
-			(pinfunction "VDRV")
+			(pinfunction "VDRV_8")
 			(pintype "unspecified")
 			(uuid "369a2972-d3f3-45d7-a73c-bfc0c361b494")
 		)
 		(embedded_fonts no)
-	)
-	(footprint "Treadmill_Feet:DHA0016A"
-		(layer "F.Cu")
-		(uuid "59511d1a-d13f-4f0a-8670-ca10585a75fa")
-		(at -51.8675 97.245)
-		(descr "SSOP16: plastic shrink small outline package; 16 leads; body width 4.4 mm; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot369-1_po.pdf)")
-		(tags "SSOP 0.65")
-		(property "Reference" "PS4"
-			(at 0 -3.65 0)
-			(layer "F.SilkS")
-			(uuid "de440b14-02b2-485f-80e8-ef653fa0f088")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "UCC33011-Q1"
-			(at 0.1 3.625 0)
-			(layer "F.Fab")
-			(uuid "2a6faf5c-800d-4ed9-bae6-4f0d2cd8b8c7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc33011-q1.pdf?ts=1796915796172&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FUCC33011-Q1"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8cb39080-43c4-4a7c-ae77-2cd5f87cadd8")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Isolated Module DC DC Converter 1 Output 3.3V 300mA 3V - 5.5V Input"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "359b4e46-430a-4649-9671-391b28498e9d")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "*XP?POWER?ITxxxxx*")
-		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/624822e8-6747-44aa-a4dd-0f304e1612a9")
-		(sheetname "/Power/PreChargeCircuit/")
-		(sheetfile "PreChargeCircuit.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -4 -2.725)
-			(end 4 -2.725)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "d7f3d17d-da4a-48ec-8ebc-d00f2d31d5d7")
-		)
-		(fp_line
-			(start -4 2.725)
-			(end 4 2.725)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c5958bd5-2426-4c0a-8ae7-367c300297f4")
-		)
-		(fp_poly
-			(pts
-				(xy -2.9 -2.75) (xy -3.14 -3.08) (xy -2.66 -3.08) (xy -2.9 -2.75)
-			)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.SilkS")
-			(uuid "04ecd8cb-2580-4bee-a3ca-9e2cf3637cc7")
-		)
-		(fp_line
-			(start -3.65 -2.9)
-			(end -3.65 2.9)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "6708e6c8-022c-433f-ad2c-4e56c3797e03")
-		)
-		(fp_line
-			(start -3.65 -2.9)
-			(end 3.65 -2.9)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "baee52e6-b74c-4d98-bb92-ee2c8abd54c5")
-		)
-		(fp_line
-			(start -3.65 2.9)
-			(end 3.65 2.9)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "d8ed43cb-e1cb-4f14-81f7-b513023f6af9")
-		)
-		(fp_line
-			(start 3.75 -2.925)
-			(end 3.75 2.875)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "7fe33fae-c506-4036-9961-33c745e9060d")
-		)
-		(fp_line
-			(start -4.0725 2.6)
-			(end -4.0725 -1.6)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "2699b633-c8fd-4d1a-9c49-1ddbc1079b5f")
-		)
-		(fp_line
-			(start -2.2 -1.6)
-			(end -1.2 -2.6)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "8da96c17-7279-4fdc-b2f3-0fedefcc7c43")
-		)
-		(fp_line
-			(start -1.2 -2.6)
-			(end 2.2 -2.6)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "c5b64ccf-1423-42c3-b2f9-09718c7a09c9")
-		)
-		(fp_line
-			(start 2.2 -2.6)
-			(end 2.2 2.6)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "b10ae80c-0a5d-4012-b462-0e8e1a40a74d")
-		)
-		(fp_line
-			(start 2.2 2.6)
-			(end -2.2 2.6)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "6a719202-9ee5-4d39-8a8e-2ffa75f52c79")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0.1 -0.025 0)
-			(layer "F.Fab")
-			(uuid "648b4afe-b90f-4dc9-a8c4-72419177ef6a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -4.7725 -2.275)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(net "Net-(PS4-En{slash}Flt)")
-			(pinfunction "En/Flt")
-			(pintype "input")
-			(uuid "33de067d-935c-412d-b1b1-684771b4f775")
-		)
-		(pad "2" smd roundrect
-			(at -4.7725 -1.625)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "3669f026-fedb-4f22-bf51-6538ea2b66c1")
-		)
-		(pad "3" smd roundrect
-			(at -4.7725 -0.975)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "601452d0-7153-4ee3-bd41-d20f270cd664")
-		)
-		(pad "4" smd roundrect
-			(at -4.7725 -0.325)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "0e6de7bf-c270-4b30-bb3b-ca7e8c474a58")
-		)
-		(pad "5" smd roundrect
-			(at -4.7725 0.325)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(net "unconnected-(PS4-NC-Pad5)")
-			(pinfunction "NC")
-			(pintype "no_connect")
-			(uuid "8bf072a7-5fa3-4966-81c8-97eb12cb2da0")
-		)
-		(pad "6" smd roundrect
-			(at -4.7725 0.975)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "48fd470e-eea2-4c7d-be4e-15ea931d6796")
-		)
-		(pad "7" smd roundrect
-			(at -4.7725 1.625)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "92f1a14a-daee-4adf-b48d-e3facda674d5")
-		)
-		(pad "8" smd roundrect
-			(at -4.7725 2.275)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "ab554233-048a-47de-b1b2-4b3ea85fc504")
-		)
-		(pad "9" smd roundrect
-			(at 4.8725 2.25)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(net "/Power/PreChargeCircuit/hv_3v3")
-			(pinfunction "Sel")
-			(pintype "power_out")
-			(uuid "bc24c6e0-c74c-43e7-ba40-9a40d978c032")
-		)
-		(pad "10" smd roundrect
-			(at 4.8725 1.6)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "a3a968ef-2a2c-4e72-8cf4-101f2473de5e")
-		)
-		(pad "11" smd roundrect
-			(at 4.8725 0.95)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "7d70c9c5-e67f-4615-81f3-2a40a951fa6a")
-		)
-		(pad "12" smd roundrect
-			(at 4.8725 0.3)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "08298c10-6753-4062-92bf-879f1f02cc04")
-		)
-		(pad "13" smd roundrect
-			(at 4.8725 -0.35)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "7898ff49-9d84-40b7-8377-e27d109ff8bc")
-		)
-		(pad "14" smd roundrect
-			(at 4.8725 -1)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "b785e005-44be-4a06-805a-435ca006d96b")
-		)
-		(pad "15" smd roundrect
-			(at 4.8725 -1.65)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "c3feb50e-5da3-497e-93ba-be3abb42b1d3")
-		)
-		(pad "16" smd roundrect
-			(at 4.8725 -2.3)
-			(size 1.655 0.41)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.1219512195)
-			(uuid "0c70b320-8d28-4065-9953-8b93aeefeecf")
-		)
-		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SSOP-16_4.4x5.2mm_P0.65mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "F.Cu")
@@ -8616,6 +8371,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/e22d6310-1f23-4864-85f6-23a842cd7f7e")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8758,6 +8519,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/45d6c2fb-9fd1-4173-994c-48e93a686158")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8872,7 +8639,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8900,6 +8667,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/cb0121a2-e481-415a-b358-3815c94683e5")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8989,7 +8762,7 @@
 	(footprint "Package_TO_SOT_THT:TO-220-3_Vertical"
 		(layer "F.Cu")
 		(uuid "635b83ae-57b1-4053-b721-365567283e32")
-		(at -40.0825 90.53)
+		(at -33.38 119.55)
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf, generated with kicad-footprint-generator TO_SOT_THT_generate.py")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q10"
@@ -9080,6 +8853,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/2c62ccfd-9e48-443e-ba5e-3e7cd0fa1e8b")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9222,7 +9001,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q10-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "eb30609e-006a-4ba4-836d-933747c84df1")
 		)
@@ -9233,7 +9012,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Power/PreChargeCircuit/in_pre")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "d720b7fc-d7e9-45b9-8541-f1110a074960")
 		)
@@ -9244,7 +9023,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "170V Rect")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "8766557e-914a-4d68-8f0f-fcdd9ca497da")
 		)
@@ -9317,6 +9096,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/6ee8148c-cb33-4b34-a06a-57c5637f38e1")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9431,7 +9216,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9459,6 +9244,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/bff20a67-8b75-4e63-b437-ccd28d9bcdfa")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9601,6 +9392,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/fb5a42d5-a1e2-4c78-a666-373761fdc1a7")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9743,6 +9540,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/e824a599-0498-4ed8-b28d-ea4ab9f0e1da")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9996,9 +9799,28 @@
 				)
 			)
 		)
+		(property "DESCRIPTION_1" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22d6c2ca-45f5-44c3-899b-6c9e9daf5578")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/3f65f832-e8f8-4d3d-ac90-e01d199c5a37")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10188,6 +10010,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/c489246d-ce93-49db-8810-f8913ce0c70c")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10405,6 +10233,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/c20620b5-f06c-4e6b-a3a7-4e0d58c33e14")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10537,7 +10371,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10565,6 +10399,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/2d74a8cc-01ca-4df5-be95-3d90ead6099f")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10795,6 +10635,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/0a5b1bd3-4335-40d0-b218-dbf9087e285e")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "14" "1" "8" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10994,7 +10840,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LV_GND")
-			(pinfunction "-VIN")
+			(pinfunction "-VIN_1")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "44219efa-b0ed-4e18-8322-f3db8e9ddd49")
@@ -11004,7 +10850,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "5v 5w")
-			(pinfunction "+VIN")
+			(pinfunction "+VIN_3")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "4a991eff-f0d6-47eb-8b13-269ed9951b07")
@@ -11014,7 +10860,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/hs_ps_1_-")
-			(pinfunction "-VOUT")
+			(pinfunction "-VOUT_7")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "c13b7c68-dade-4aa7-9c8a-20a1f55959cc")
@@ -11024,7 +10870,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/hs_ps_1_+")
-			(pinfunction "+VOUT")
+			(pinfunction "+VOUT_8")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "c79c5eea-8ee6-4ecc-b126-b6ea2070249e")
@@ -11034,7 +10880,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(PS1-NC-Pad14)")
-			(pinfunction "NC")
+			(pinfunction "NC_14")
 			(pintype "no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "e1738209-befe-4ff0-99c8-acc7a45dd76e")
@@ -11129,7 +10975,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11157,6 +11003,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/2ea77e10-2bc6-46ae-aa59-71fc45c2be18")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11415,6 +11267,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/5973e6cb-7944-46ef-bf85-bc065740d24c")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "5" "9" "10" "12" "13" "14" "7" "3" "6" "8" "11")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11638,7 +11496,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Feedback/mcu_en")
-			(pinfunction "1A")
+			(pinfunction "1A_1")
 			(pintype "input")
 			(uuid "a02aa173-9621-4113-b81f-5c6697326d8a")
 		)
@@ -11648,7 +11506,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Feedback/OC_out")
-			(pinfunction "1B")
+			(pinfunction "1B_2")
 			(pintype "input")
 			(uuid "e8b96672-3549-470c-b9af-e06192fa24c0")
 		)
@@ -11658,7 +11516,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Feedback/Dr_All_En")
-			(pinfunction "1Y")
+			(pinfunction "1Y_3")
 			(pintype "output")
 			(uuid "4656ffa3-6a7a-4ca6-88dc-912c3704cb52")
 		)
@@ -11668,7 +11526,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "2A")
+			(pinfunction "2A_4")
 			(pintype "input")
 			(uuid "1b2b6281-a04c-4dd1-8b14-a92ec41ac899")
 		)
@@ -11678,7 +11536,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "2B")
+			(pinfunction "2B_5")
 			(pintype "input")
 			(uuid "e47c8deb-4515-41be-a381-6f8809f0d30c")
 		)
@@ -11688,7 +11546,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U4-2Y-Pad6)")
-			(pinfunction "2Y")
+			(pinfunction "2Y_6")
 			(pintype "output+no_connect")
 			(uuid "d90a966e-5969-4512-bbaf-cccca66abec0")
 		)
@@ -11698,7 +11556,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_7")
 			(pintype "power_in")
 			(uuid "dc11150b-64a2-4013-a394-1cf355538bac")
 		)
@@ -11708,7 +11566,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U4-3Y-Pad8)")
-			(pinfunction "3Y")
+			(pinfunction "3Y_8")
 			(pintype "output+no_connect")
 			(uuid "98ef27bd-cda6-4157-a247-66b1897a5523")
 		)
@@ -11718,7 +11576,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "3A")
+			(pinfunction "3A_9")
 			(pintype "input")
 			(uuid "7907bdde-50cc-41ac-99e2-aaacd6635557")
 		)
@@ -11728,7 +11586,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "3B")
+			(pinfunction "3B_10")
 			(pintype "input")
 			(uuid "f2c43200-8513-49b0-b82e-97d3eb755a9f")
 		)
@@ -11738,7 +11596,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U4-4Y-Pad11)")
-			(pinfunction "4Y")
+			(pinfunction "4Y_11")
 			(pintype "output+no_connect")
 			(uuid "eb2e8e04-244f-4906-89c5-aef9b8b2b0a6")
 		)
@@ -11748,7 +11606,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "4A")
+			(pinfunction "4A_12")
 			(pintype "input")
 			(uuid "41833e26-de55-42fa-acfb-ce64bb02782c")
 		)
@@ -11758,7 +11616,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "4B")
+			(pinfunction "4B_13")
 			(pintype "input")
 			(uuid "f3812081-e4c5-46b3-bd5d-8172388753a1")
 		)
@@ -11768,7 +11626,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "5v 5w")
-			(pinfunction "VCC")
+			(pinfunction "VCC_14")
 			(pintype "power_in")
 			(uuid "ebf34500-9f93-4d1c-82f8-78678d5d6412")
 		)
@@ -11845,6 +11703,15 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/2220be8d-ada7-432a-8cca-c0a814aba9bb")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "30" "37" "1" "2" "4" "5" "6" "7" "9" "10" "11" "12" "14" "15"
+					"16" "17" "19" "20" "39" "40" "3" "23" "28" "18" "13" "38" "8" "36"
+					"21" "22" "24" "25" "26" "27" "29" "35" "31" "32" "34" "33"
+				)
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13427,7 +13294,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "/Pi Pico/Mesa_Dir")
-			(pinfunction "GPIO0")
+			(pinfunction "GPIO0_1")
 			(pintype "bidirectional")
 			(options
 				(clearance outline)
@@ -13470,7 +13337,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.125)
 			(net "/Pi Pico/Mesa_Dir")
-			(pinfunction "GPIO0")
+			(pinfunction "GPIO0_1")
 			(pintype "bidirectional")
 			(uuid "95b1500a-c3a3-41f0-ad03-748e3796cd8d")
 		)
@@ -13480,7 +13347,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/mcu_en")
-			(pinfunction "GPIO1")
+			(pinfunction "GPIO1_2")
 			(pintype "bidirectional")
 			(uuid "e6a4066b-49f7-4a94-bd57-f57a10fb61bd")
 		)
@@ -13491,7 +13358,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/mcu_en")
-			(pinfunction "GPIO1")
+			(pinfunction "GPIO1_2")
 			(pintype "bidirectional")
 			(uuid "ba495a36-4fa3-4251-94cb-916bb8e5ec1f")
 		)
@@ -13500,7 +13367,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_3")
 			(pintype "power_out")
 			(options
 				(clearance outline)
@@ -13542,7 +13409,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_3")
 			(pintype "power_out")
 			(options
 				(clearance outline)
@@ -13577,7 +13444,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/H_Bridge/pwm_a")
-			(pinfunction "GPIO2")
+			(pinfunction "GPIO2_4")
 			(pintype "bidirectional")
 			(uuid "e4031987-0043-443b-a376-c5296efc6d85")
 		)
@@ -13588,7 +13455,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/H_Bridge/pwm_a")
-			(pinfunction "GPIO2")
+			(pinfunction "GPIO2_4")
 			(pintype "bidirectional")
 			(uuid "c6aecff2-afe0-48ee-a3d9-1d25fd6eeb04")
 		)
@@ -13598,7 +13465,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/H_Bridge/dir_b")
-			(pinfunction "GPIO3")
+			(pinfunction "GPIO3_5")
 			(pintype "bidirectional")
 			(uuid "d7d3a094-2a5d-4996-8890-76e4f550ab35")
 		)
@@ -13609,7 +13476,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/H_Bridge/dir_b")
-			(pinfunction "GPIO3")
+			(pinfunction "GPIO3_5")
 			(pintype "bidirectional")
 			(uuid "9a73aad8-d5d0-4eb1-aaa0-42c94c0af5dc")
 		)
@@ -13619,7 +13486,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO4-Pad6)")
-			(pinfunction "GPIO4")
+			(pinfunction "GPIO4_6")
 			(pintype "bidirectional+no_connect")
 			(uuid "026b3921-047a-4837-b776-f5c717572191")
 		)
@@ -13630,7 +13497,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO4-Pad6)_1")
-			(pinfunction "GPIO4")
+			(pinfunction "GPIO4_6")
 			(pintype "bidirectional+no_connect")
 			(uuid "6799b058-62c8-470b-af10-2f6cb873bad8")
 		)
@@ -13640,7 +13507,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Pi Pico/hv_enable")
-			(pinfunction "GPIO5")
+			(pinfunction "GPIO5_7")
 			(pintype "bidirectional")
 			(uuid "b4b39ce8-8309-4fb9-a712-5d4bffc12b21")
 		)
@@ -13651,7 +13518,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Pi Pico/hv_enable")
-			(pinfunction "GPIO5")
+			(pinfunction "GPIO5_7")
 			(pintype "bidirectional")
 			(uuid "4ba30006-816b-48ef-9fbe-31681749a87e")
 		)
@@ -13660,7 +13527,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_8")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -13702,7 +13569,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_8")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -13737,7 +13604,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO6)")
-			(pinfunction "GPIO6")
+			(pinfunction "GPIO6_9")
 			(pintype "bidirectional")
 			(uuid "f33a7c1f-014e-43fb-bf38-8522d8531535")
 		)
@@ -13748,7 +13615,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO6)")
-			(pinfunction "GPIO6")
+			(pinfunction "GPIO6_9")
 			(pintype "bidirectional")
 			(uuid "8945514f-4d73-44ac-965c-5888d2f49e06")
 		)
@@ -13758,7 +13625,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO7)")
-			(pinfunction "GPIO7")
+			(pinfunction "GPIO7_10")
 			(pintype "bidirectional")
 			(uuid "6e6fb269-0655-4397-9424-e3b00ff92afb")
 		)
@@ -13769,7 +13636,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO7)")
-			(pinfunction "GPIO7")
+			(pinfunction "GPIO7_10")
 			(pintype "bidirectional")
 			(uuid "0ec7d3d1-8068-44fc-9d94-c934320fa125")
 		)
@@ -13779,7 +13646,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO8)")
-			(pinfunction "GPIO8")
+			(pinfunction "GPIO8_11")
 			(pintype "bidirectional")
 			(uuid "15cc2699-fec3-4b2f-986d-0a5d6626f2ed")
 		)
@@ -13790,7 +13657,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO8)")
-			(pinfunction "GPIO8")
+			(pinfunction "GPIO8_11")
 			(pintype "bidirectional")
 			(uuid "b4740c9d-efb6-47c5-bde6-f2a0392e4c57")
 		)
@@ -13800,7 +13667,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Pi Pico/e_stp_out")
-			(pinfunction "GPIO9")
+			(pinfunction "GPIO9_12")
 			(pintype "bidirectional")
 			(uuid "be42f48f-0533-4826-8606-9cda67dca42c")
 		)
@@ -13811,7 +13678,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Pi Pico/e_stp_out")
-			(pinfunction "GPIO9")
+			(pinfunction "GPIO9_12")
 			(pintype "bidirectional")
 			(uuid "2ce09a4b-bbf8-4a2b-9d87-c3b3e0d38ef7")
 		)
@@ -13820,7 +13687,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_13")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -13862,7 +13729,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_13")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -13897,7 +13764,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/A0_mux")
-			(pinfunction "GPIO10")
+			(pinfunction "GPIO10_14")
 			(pintype "bidirectional")
 			(uuid "c466aab4-87a7-4f40-9608-584415acf0da")
 		)
@@ -13908,7 +13775,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/A0_mux")
-			(pinfunction "GPIO10")
+			(pinfunction "GPIO10_14")
 			(pintype "bidirectional")
 			(uuid "65086712-dc61-4cd9-850c-a97dc069d5e4")
 		)
@@ -13918,7 +13785,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/A1_mux")
-			(pinfunction "GPIO11")
+			(pinfunction "GPIO11_15")
 			(pintype "bidirectional")
 			(uuid "840f82bb-3b19-4c52-8d7c-39989a44cd44")
 		)
@@ -13929,7 +13796,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/A1_mux")
-			(pinfunction "GPIO11")
+			(pinfunction "GPIO11_15")
 			(pintype "bidirectional")
 			(uuid "e61b071a-44a5-44e5-b781-10e3a98103e0")
 		)
@@ -13939,7 +13806,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/A2_mux")
-			(pinfunction "GPIO12")
+			(pinfunction "GPIO12_16")
 			(pintype "bidirectional")
 			(uuid "ecd634fc-6b5c-4b3c-b71f-73e79621aa4d")
 		)
@@ -13950,7 +13817,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/A2_mux")
-			(pinfunction "GPIO12")
+			(pinfunction "GPIO12_16")
 			(pintype "bidirectional")
 			(uuid "46c389d9-c8f1-4ec8-ac4f-fd75c97544dc")
 		)
@@ -13960,7 +13827,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO13-Pad17)_1")
-			(pinfunction "GPIO13")
+			(pinfunction "GPIO13_17")
 			(pintype "bidirectional+no_connect")
 			(uuid "e3795e46-1448-4c4f-bfd9-a040110ca56a")
 		)
@@ -13971,7 +13838,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO13-Pad17)")
-			(pinfunction "GPIO13")
+			(pinfunction "GPIO13_17")
 			(pintype "bidirectional+no_connect")
 			(uuid "83b89f7b-f061-4c16-9952-07f6a616a36c")
 		)
@@ -13980,7 +13847,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_18")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14022,7 +13889,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_18")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14057,7 +13924,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/H_Bridge/pwm_b")
-			(pinfunction "GPIO14")
+			(pinfunction "GPIO14_19")
 			(pintype "bidirectional")
 			(uuid "fdfe9c61-4c1e-4562-a5b5-e42d281cd93b")
 		)
@@ -14068,7 +13935,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/H_Bridge/pwm_b")
-			(pinfunction "GPIO14")
+			(pinfunction "GPIO14_19")
 			(pintype "bidirectional")
 			(uuid "5e0ad42c-c033-4eb4-8370-3785eda46e52")
 		)
@@ -14078,7 +13945,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/H_Bridge/dir_a")
-			(pinfunction "GPIO15")
+			(pinfunction "GPIO15_20")
 			(pintype "bidirectional")
 			(uuid "c1179b10-5820-4b24-90eb-558d561e8ee7")
 		)
@@ -14089,7 +13956,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/H_Bridge/dir_a")
-			(pinfunction "GPIO15")
+			(pinfunction "GPIO15_20")
 			(pintype "bidirectional")
 			(uuid "91c4ee23-47e8-4687-b1d9-0ccb05f4888b")
 		)
@@ -14100,7 +13967,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO16-Pad21)_1")
-			(pinfunction "GPIO16")
+			(pinfunction "GPIO16_21")
 			(pintype "bidirectional+no_connect")
 			(uuid "e31b7e3a-2315-4bc5-b472-8ce1914208e1")
 		)
@@ -14110,7 +13977,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO16-Pad21)")
-			(pinfunction "GPIO16")
+			(pinfunction "GPIO16_21")
 			(pintype "bidirectional+no_connect")
 			(uuid "6b36706b-a454-4655-aee1-13912b74c37e")
 		)
@@ -14121,7 +13988,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO17-Pad22)")
-			(pinfunction "GPIO17")
+			(pinfunction "GPIO17_22")
 			(pintype "bidirectional+no_connect")
 			(uuid "7e22cfa6-6de1-4564-9c93-5e1ec9766d64")
 		)
@@ -14131,7 +13998,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO17-Pad22)_1")
-			(pinfunction "GPIO17")
+			(pinfunction "GPIO17_22")
 			(pintype "bidirectional+no_connect")
 			(uuid "b4a85e1a-0f47-42d9-b634-1adcfc848cb7")
 		)
@@ -14142,7 +14009,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_23")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14176,7 +14043,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_23")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14218,7 +14085,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO18)")
-			(pinfunction "GPIO18")
+			(pinfunction "GPIO18_24")
 			(pintype "bidirectional")
 			(uuid "366ceff6-5a48-4ad1-809c-9b32b5b6bebf")
 		)
@@ -14228,7 +14095,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO18)")
-			(pinfunction "GPIO18")
+			(pinfunction "GPIO18_24")
 			(pintype "bidirectional")
 			(uuid "c61211d7-2309-40d4-8d92-837d41604816")
 		)
@@ -14239,7 +14106,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO19)")
-			(pinfunction "GPIO19")
+			(pinfunction "GPIO19_25")
 			(pintype "bidirectional")
 			(uuid "648c123f-cab0-430c-afde-b667842f6efa")
 		)
@@ -14249,7 +14116,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO19)")
-			(pinfunction "GPIO19")
+			(pinfunction "GPIO19_25")
 			(pintype "bidirectional")
 			(uuid "f79c2708-b0f8-4715-8ba2-dd7eb62cc64b")
 		)
@@ -14260,7 +14127,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO20-Pad26)_1")
-			(pinfunction "GPIO20")
+			(pinfunction "GPIO20_26")
 			(pintype "bidirectional+no_connect")
 			(uuid "e6b0318b-9fe7-4c8b-bd29-f2ed8c9e9ef7")
 		)
@@ -14270,7 +14137,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO20-Pad26)")
-			(pinfunction "GPIO20")
+			(pinfunction "GPIO20_26")
 			(pintype "bidirectional+no_connect")
 			(uuid "32c94eb7-d270-4d50-8541-d82db102db22")
 		)
@@ -14281,7 +14148,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO21-Pad27)_1")
-			(pinfunction "GPIO21")
+			(pinfunction "GPIO21_27")
 			(pintype "bidirectional+no_connect")
 			(uuid "ca0b0501-c205-46a3-94a4-3e456f349d43")
 		)
@@ -14291,7 +14158,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO21-Pad27)")
-			(pinfunction "GPIO21")
+			(pinfunction "GPIO21_27")
 			(pintype "bidirectional+no_connect")
 			(uuid "a2428cfd-dfa2-4a36-9915-3dcc125358ce")
 		)
@@ -14302,7 +14169,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_28")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14336,7 +14203,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_28")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14378,7 +14245,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-GPIO22-Pad29)")
-			(pinfunction "GPIO22")
+			(pinfunction "GPIO22_29")
 			(pintype "bidirectional+no_connect")
 			(uuid "a494ccd8-6a3e-4ccb-ba04-04ef4f5b06fe")
 		)
@@ -14388,7 +14255,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-GPIO22-Pad29)_1")
-			(pinfunction "GPIO22")
+			(pinfunction "GPIO22_29")
 			(pintype "bidirectional+no_connect")
 			(uuid "df8f1870-43c6-4bcd-9940-179ea93103bf")
 		)
@@ -14399,7 +14266,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-RUN-Pad30)")
-			(pinfunction "RUN")
+			(pinfunction "RUN_30")
 			(pintype "passive+no_connect")
 			(uuid "10206aa8-a063-4b7d-8f11-337be2b9cd04")
 		)
@@ -14409,7 +14276,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-RUN-Pad30)_1")
-			(pinfunction "RUN")
+			(pinfunction "RUN_30")
 			(pintype "passive+no_connect")
 			(uuid "c15ad439-00fd-457f-b85e-b490e823ceb8")
 		)
@@ -14420,7 +14287,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/cur_sense")
-			(pinfunction "GPIO26_ADC0")
+			(pinfunction "GPIO26_ADC0_31")
 			(pintype "bidirectional")
 			(uuid "2cb57ce6-33b2-447e-bd33-682371109d02")
 		)
@@ -14430,7 +14297,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/cur_sense")
-			(pinfunction "GPIO26_ADC0")
+			(pinfunction "GPIO26_ADC0_31")
 			(pintype "bidirectional")
 			(uuid "702c8ed7-abe7-4b69-8b13-8a20ff9726cc")
 		)
@@ -14441,7 +14308,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO27_ADC1)")
-			(pinfunction "GPIO27_ADC1")
+			(pinfunction "GPIO27_ADC1_32")
 			(pintype "bidirectional")
 			(uuid "dcfb1645-411e-48fb-a9ca-7dcd47b7a8f8")
 		)
@@ -14451,7 +14318,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-GPIO27_ADC1)")
-			(pinfunction "GPIO27_ADC1")
+			(pinfunction "GPIO27_ADC1_32")
 			(pintype "bidirectional")
 			(uuid "91b4329d-1180-4be1-ba31-b4f699e51a14")
 		)
@@ -14462,7 +14329,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "AGND")
+			(pinfunction "AGND_33")
 			(pintype "power_out")
 			(options
 				(clearance outline)
@@ -14496,7 +14363,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "AGND")
+			(pinfunction "AGND_33")
 			(pintype "power_out")
 			(options
 				(clearance outline)
@@ -14538,7 +14405,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/D_mux")
-			(pinfunction "GPIO28_ADC2")
+			(pinfunction "GPIO28_ADC2_34")
 			(pintype "bidirectional")
 			(uuid "b3acf234-e5b7-474c-8da0-f63205651e48")
 		)
@@ -14548,7 +14415,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "/Feedback/D_mux")
-			(pinfunction "GPIO28_ADC2")
+			(pinfunction "GPIO28_ADC2_34")
 			(pintype "bidirectional")
 			(uuid "b1f90865-d8ec-4b03-a900-2b2899207c7b")
 		)
@@ -14559,7 +14426,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-ADC_VREF-Pad35)_1")
-			(pinfunction "ADC_VREF")
+			(pinfunction "ADC_VREF_35")
 			(pintype "power_in+no_connect")
 			(uuid "ca6b02e5-1593-44f4-bf50-0b8b03b33ccd")
 		)
@@ -14569,7 +14436,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-ADC_VREF-Pad35)")
-			(pinfunction "ADC_VREF")
+			(pinfunction "ADC_VREF_35")
 			(pintype "power_in+no_connect")
 			(uuid "3dd408dd-25ed-477a-9fd0-a11fb4244107")
 		)
@@ -14580,7 +14447,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-3V3-Pad36)")
-			(pinfunction "3V3")
+			(pinfunction "3V3_36")
 			(pintype "power_out+no_connect")
 			(uuid "474dd0f9-f7a4-42d1-a476-afd24c05720e")
 		)
@@ -14590,7 +14457,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-3V3-Pad36)_1")
-			(pinfunction "3V3")
+			(pinfunction "3V3_36")
 			(pintype "power_out+no_connect")
 			(uuid "8f3d0762-20b0-49c0-b9ed-3978a6c67da9")
 		)
@@ -14601,7 +14468,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-3V3_EN-Pad37)")
-			(pinfunction "3V3_EN")
+			(pinfunction "3V3_EN_37")
 			(pintype "passive+no_connect")
 			(uuid "59ed334b-ddc1-4661-8547-5506be99d279")
 		)
@@ -14611,7 +14478,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-3V3_EN-Pad37)_1")
-			(pinfunction "3V3_EN")
+			(pinfunction "3V3_EN_37")
 			(pintype "passive+no_connect")
 			(uuid "978b3d93-c64e-4361-a44d-b38ab23ca47e")
 		)
@@ -14622,7 +14489,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_38")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14656,7 +14523,7 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_38")
 			(pintype "passive")
 			(options
 				(clearance outline)
@@ -14698,7 +14565,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-VSYS)")
-			(pinfunction "VSYS")
+			(pinfunction "VSYS_39")
 			(pintype "power_in")
 			(uuid "bf90eea8-f43a-4392-8c84-02c74fb0fb5f")
 		)
@@ -14708,7 +14575,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "Net-(A1-VSYS)")
-			(pinfunction "VSYS")
+			(pinfunction "VSYS_39")
 			(pintype "power_in")
 			(uuid "39b7ab52-488f-482f-9ba5-f25991a9bdc5")
 		)
@@ -14719,7 +14586,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(A1-VBUS-Pad40)_1")
-			(pinfunction "VBUS")
+			(pinfunction "VBUS_40")
 			(pintype "power_out+no_connect")
 			(uuid "fe1e4430-f172-4393-bb5b-9d359a7d09df")
 		)
@@ -14729,7 +14596,7 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.5)
 			(net "unconnected-(A1-VBUS-Pad40)")
-			(pinfunction "VBUS")
+			(pinfunction "VBUS_40")
 			(pintype "power_out+no_connect")
 			(uuid "df76514d-7381-4d06-8548-5e4b510baded")
 		)
@@ -15807,6 +15674,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/94ef2cfc-d8e0-47f2-9a29-c6c417bf0b38")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "4" "2" "5" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16089,7 +15962,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Power/PreChargeCircuit/hv_3v3")
-			(pinfunction "V+")
+			(pinfunction "V+_2")
 			(pintype "power_in")
 			(uuid "4bea2b73-bab8-4224-b7b1-6f4ca7b00e9a")
 		)
@@ -16099,7 +15972,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Power/PreChargeCircuit/cap")
-			(pinfunction "+")
+			(pinfunction "+_3")
 			(pintype "input")
 			(uuid "92db24fd-2db3-487e-8ebd-b8328361caed")
 		)
@@ -16109,7 +15982,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Power/PreChargeCircuit/bef_cap")
-			(pinfunction "-")
+			(pinfunction "-_4")
 			(pintype "input")
 			(uuid "ae47d75a-da86-4b48-bac0-05d68d96ef64")
 		)
@@ -16119,7 +15992,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HV_GND")
-			(pinfunction "V-")
+			(pinfunction "V-_5")
 			(pintype "power_in")
 			(uuid "00adf149-6d07-4416-be7e-81167117f992")
 		)
@@ -16164,7 +16037,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16192,6 +16065,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/5b9f20b5-588e-4fa7-9675-758187c95c02")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16306,7 +16185,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16347,6 +16226,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/190e6337-f470-4156-a6f1-ee4a0405c1c1")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16457,7 +16342,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.175439)
 			(net "Net-(D4-K)")
-			(pinfunction "K")
+			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "d3d28770-87a3-4d19-9322-d310c1e39fca")
 		)
@@ -16467,7 +16352,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.175439)
 			(net "Net-(D4-A)")
-			(pinfunction "A")
+			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "decce067-353b-4b15-ae90-ca7f645b711b")
 		)
@@ -16553,6 +16438,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/14937fea-4286-42c4-a4fa-3f5340af06b7")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16695,6 +16586,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/498c0b46-1d63-4989-a883-4630fb5fc4af")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16899,6 +16796,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/c47fb5ba-f3d4-43f8-ba3e-925dcf5dcb8a")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17109,6 +17012,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/28cfeab4-1118-4bc9-a2d7-58a3ead48010")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17407,6 +17316,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/233a0995-128b-4819-9bac-5d132428432b")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17567,6 +17482,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/69a32716-b22c-4dc0-a94f-7bf4e65e28b1")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17653,6 +17574,380 @@
 			)
 		)
 	)
+	(footprint "Treadmill_Feet:DHA0016A"
+		(layer "F.Cu")
+		(uuid "8b09f77c-a5bb-4ee3-80ec-6255b83ebb11")
+		(at 35.6 100.29)
+		(descr "SSOP16: plastic shrink small outline package; 16 leads; body width 4.4 mm; (see NXP SSOP-TSSOP-VSO-REFLOW.pdf and sot369-1_po.pdf)")
+		(tags "SSOP 0.65")
+		(property "Reference" "PS3"
+			(at 0 -3.65 0)
+			(layer "F.SilkS")
+			(uuid "428a7bba-4f0a-4b63-8eb3-c2a58f5b0ef8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "UCC33011-Q1"
+			(at 0.1 3.625 0)
+			(layer "F.Fab")
+			(uuid "310268a8-e6b2-495c-85e8-8614825aaf3e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc33011-q1.pdf?ts=1796915796172&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FUCC33011-Q1"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fdd05697-6c3d-4927-a497-53f79eaf0e1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Isolated Module DC DC Converter 1 Output 3.3V 300mA 3V - 5.5V Input"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74434739-4754-432a-991b-d74e2a8a75b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "*XP?POWER?ITxxxxx*")
+		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/724bb39c-0ff3-4b40-bce4-21af8d570c0a")
+		(sheetname "/Power/PreChargeCircuit/")
+		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "1" "4" "5" "6" "7" "8" "10" "11" "9" "12" "13" "14" "15"
+					"16"
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -4 -2.725)
+			(end 4 -2.725)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e272f9d2-9551-4a33-9aca-489f41ac9b26")
+		)
+		(fp_line
+			(start -4 2.725)
+			(end 4 2.725)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "65823507-9259-488c-a053-353445c6a11c")
+		)
+		(fp_poly
+			(pts
+				(xy -2.9 -2.75) (xy -3.14 -3.08) (xy -2.66 -3.08) (xy -2.9 -2.75)
+			)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "e0a813a2-da26-4d06-af25-98ef1d5937bc")
+		)
+		(fp_line
+			(start -3.65 -2.9)
+			(end -3.65 2.9)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "14aa0dba-fcc2-4888-a237-ee3e43fa6976")
+		)
+		(fp_line
+			(start -3.65 -2.9)
+			(end 3.65 -2.9)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4c67593c-d252-481f-9979-8b58308b4492")
+		)
+		(fp_line
+			(start -3.65 2.9)
+			(end 3.65 2.9)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "83f73f2d-4f8d-4f00-b90d-999c008f4aa8")
+		)
+		(fp_line
+			(start 3.75 -2.925)
+			(end 3.75 2.875)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "adcbc67b-7e87-4568-b01d-b1ec2691b96c")
+		)
+		(fp_line
+			(start -4.0725 2.6)
+			(end -4.0725 -1.6)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "65e6e910-f948-45c5-ac0c-a5652e0f6de3")
+		)
+		(fp_line
+			(start -2.2 -1.6)
+			(end -1.2 -2.6)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2a25fabf-0a79-4614-9599-a758314132b5")
+		)
+		(fp_line
+			(start -1.2 -2.6)
+			(end 2.2 -2.6)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f8c42b2e-749b-4ff9-ac3c-b8440411ef92")
+		)
+		(fp_line
+			(start 2.2 -2.6)
+			(end 2.2 2.6)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "04c9b8cc-dd6c-405c-b7e5-ed397d9fd30f")
+		)
+		(fp_line
+			(start 2.2 2.6)
+			(end -2.2 2.6)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "94f68805-be5a-48cb-90fb-1593936d036e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.1 -0.025 0)
+			(layer "F.Fab")
+			(uuid "06277a8c-ad57-4500-b8df-355e6ec50dc5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -4.7725 -2.275)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "Net-(PS3-En{slash}Flt)")
+			(pinfunction "En/Flt_1")
+			(pintype "input")
+			(uuid "6e665032-3f6a-4665-bc70-cbb5278d5bf7")
+		)
+		(pad "2" smd roundrect
+			(at -4.7725 -1.625)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "5v 5w")
+			(pinfunction "Vinp_2")
+			(pintype "power_in")
+			(uuid "c2d7c143-6ab4-498d-abce-d98ddd4df0f7")
+		)
+		(pad "3" smd roundrect
+			(at -4.7725 -0.975)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "5v 5w")
+			(pinfunction "Vinp_3")
+			(pintype "power_in")
+			(uuid "f4139a53-2cef-4b11-a924-65b2fedf1c29")
+		)
+		(pad "4" smd roundrect
+			(at -4.7725 -0.325)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "LV_GND")
+			(pinfunction "GndP_4")
+			(pintype "power_in")
+			(uuid "832add07-0277-4dfc-a308-b3fc3bb40df8")
+		)
+		(pad "5" smd roundrect
+			(at -4.7725 0.325)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "LV_GND")
+			(pinfunction "GndP_5")
+			(pintype "power_in")
+			(uuid "d6e15082-3e8f-4e7b-8fea-faae653d4c66")
+		)
+		(pad "6" smd roundrect
+			(at -4.7725 0.975)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "LV_GND")
+			(pinfunction "GndP_6")
+			(pintype "power_in")
+			(uuid "9e40acce-160d-4446-8603-d8e2506381ab")
+		)
+		(pad "7" smd roundrect
+			(at -4.7725 1.625)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "LV_GND")
+			(pinfunction "GndP_7")
+			(pintype "power_in")
+			(uuid "c5d69eef-1a1c-4d71-86c7-d394e5b238e1")
+		)
+		(pad "8" smd roundrect
+			(at -4.7725 2.275)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "LV_GND")
+			(pinfunction "GndP_8")
+			(pintype "power_in")
+			(uuid "f4b087f7-3d1a-42ba-9115-811e2f46e8be")
+		)
+		(pad "9" smd roundrect
+			(at 4.8725 2.25)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "/Power/PreChargeCircuit/hv_3v3")
+			(pinfunction "Sel_9")
+			(pintype "power_out")
+			(uuid "b8473fc4-f453-4790-9127-7bc5641b54b2")
+		)
+		(pad "10" smd roundrect
+			(at 4.8725 1.6)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "/Power/PreChargeCircuit/hv_3v3")
+			(pinfunction "Vcc_10")
+			(pintype "power_out")
+			(uuid "3ba49558-80c2-4b6c-b19a-4d86742b3b83")
+		)
+		(pad "11" smd roundrect
+			(at 4.8725 0.95)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "/Power/PreChargeCircuit/hv_3v3")
+			(pinfunction "Vcc_11")
+			(pintype "power_out")
+			(uuid "7fbbb7ac-9aa4-4213-8420-44459903a770")
+		)
+		(pad "12" smd roundrect
+			(at 4.8725 0.3)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "HV_GND")
+			(pinfunction "GndS_12")
+			(pintype "power_out")
+			(uuid "7dbe53dc-6767-4b60-91b9-e8c2e83aa560")
+		)
+		(pad "13" smd roundrect
+			(at 4.8725 -0.35)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "HV_GND")
+			(pinfunction "GndS_13")
+			(pintype "power_out")
+			(uuid "b8dfa4ac-659b-4ce5-8d8b-67f3e53ed875")
+		)
+		(pad "14" smd roundrect
+			(at 4.8725 -1)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "HV_GND")
+			(pinfunction "GndS_14")
+			(pintype "power_out")
+			(uuid "00e64759-8154-40a8-a009-18e19a69edea")
+		)
+		(pad "15" smd roundrect
+			(at 4.8725 -1.65)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "HV_GND")
+			(pinfunction "GndS_15")
+			(pintype "power_out")
+			(uuid "b4d2a9be-8448-4306-a573-02cc5622bd54")
+		)
+		(pad "16" smd roundrect
+			(at 4.8725 -2.3)
+			(size 1.655 0.41)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1219512195)
+			(net "HV_GND")
+			(pinfunction "GndS_16")
+			(pintype "power_out")
+			(uuid "9aa2c582-3792-4c4b-acd4-f1862149d59f")
+		)
+		(embedded_fonts no)
+		(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SSOP-16_4.4x5.2mm_P0.65mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "8b9f7272-396a-447f-8b47-3f6163149b9f")
@@ -17681,7 +17976,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17709,6 +18004,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/0953c834-84cb-42e2-a0d3-77d1c831d72e")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17850,7 +18151,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "a13a568c-bfdb-43e5-b515-a1508c3313e5")
 		)
@@ -17861,7 +18162,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "51f5be9d-cc00-41bc-8740-cbe564bdf0af")
 		)
@@ -17906,7 +18207,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17936,8 +18237,14 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/a5c559ed-cc1f-4440-a446-7462d4ea4839")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(zone_connect 1)
-		(attr exclude_from_pos_files allow_soldermask_bridges)
+		(attr allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -0.15 -0.75)
@@ -18079,7 +18386,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP1-A)")
-			(pinfunction "A")
+			(pinfunction "A_1")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -18115,7 +18422,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP1-B)")
-			(pinfunction "B")
+			(pinfunction "B_2")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -18279,6 +18586,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/7d86c1a7-9147-4f57-8c1d-aa8112668a11")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "6" "2" "3" "7" "5" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -19495,7 +19808,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu")
 			(net "5v 5w")
-			(pinfunction "VIN")
+			(pinfunction "VIN_1")
 			(pintype "input")
 			(options
 				(clearance outline)
@@ -19560,7 +19873,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu")
 			(net "unconnected-(VR1-SW-Pad2)")
-			(pinfunction "SW")
+			(pinfunction "SW_2")
 			(pintype "no_connect")
 			(uuid "98ea4940-a285-40d3-aa39-cd402ff8195c")
 		)
@@ -19569,7 +19882,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu")
 			(net "3v3 5w")
-			(pinfunction "VOUT")
+			(pinfunction "VOUT_3")
 			(pintype "output")
 			(uuid "bad5cef3-a300-4f21-87a9-65184d7e724c")
 		)
@@ -19578,7 +19891,7 @@
 			(size 0.5 0.5)
 			(layers "F.Cu")
 			(net "LV_GND")
-			(pinfunction "PGND")
+			(pinfunction "PGND_4")
 			(pintype "power_in")
 			(options
 				(clearance outline)
@@ -19644,7 +19957,7 @@
 			(layers "F.Cu" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(VR1-PG-Pad5)")
-			(pinfunction "PG")
+			(pinfunction "PG_5")
 			(pintype "output+no_connect")
 			(uuid "a300507d-a720-43a7-929d-49a508d764d7")
 		)
@@ -19654,7 +19967,7 @@
 			(layers "F.Cu" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "5v 5w")
-			(pinfunction "EN")
+			(pinfunction "EN_6")
 			(pintype "input")
 			(uuid "32bee9ba-5a6a-40b0-b3fa-5b9fa82b46ef")
 		)
@@ -19664,7 +19977,7 @@
 			(layers "F.Cu" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(VR1-FB)")
-			(pinfunction "FB")
+			(pinfunction "FB_7")
 			(pintype "input")
 			(uuid "7d4c3def-c100-4c1e-aac0-dbe6d0b08fee")
 		)
@@ -20063,9 +20376,28 @@
 				)
 			)
 		)
+		(property "DESCRIPTION_1" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db7019ab-3ac5-4ff5-b992-8543a5353984")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/f5d5f2e3-7762-4139-b8f7-34a5f995c1fc")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20256,6 +20588,14 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/06d612d2-0073-4c09-bd03-38ee76f45455")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
+					"9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21164,7 +21504,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/A0_mux")
-			(pinfunction "A0")
+			(pinfunction "A0_1")
 			(pintype "bidirectional")
 			(uuid "038e004e-852e-4971-be46-d800c969c6f1")
 		)
@@ -21173,7 +21513,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "5v 5w")
-			(pinfunction "EN")
+			(pinfunction "EN_2")
 			(pintype "unspecified")
 			(uuid "61e5a425-0842-4bbf-8d0e-b8ac9ca2c04c")
 		)
@@ -21182,7 +21522,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-N.C.-Pad3)")
-			(pinfunction "N.C.")
+			(pinfunction "N.C._3")
 			(pintype "no_connect")
 			(uuid "3a5de0b0-dc89-4051-9555-91777c315e9f")
 		)
@@ -21191,7 +21531,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-S1-Pad4)")
-			(pinfunction "S1")
+			(pinfunction "S1_4")
 			(pintype "bidirectional+no_connect")
 			(uuid "db63d4d5-24d5-47ed-bf13-9c4ac0dc6d5f")
 		)
@@ -21200,7 +21540,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/fet_t")
-			(pinfunction "S2")
+			(pinfunction "S2_5")
 			(pintype "bidirectional")
 			(uuid "249bd272-ac6c-48d4-8885-676ab473345c")
 		)
@@ -21209,7 +21549,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/cap_t")
-			(pinfunction "S3")
+			(pinfunction "S3_6")
 			(pintype "bidirectional")
 			(uuid "7d010e16-3742-4deb-a1d6-8c9366dbaecb")
 		)
@@ -21218,7 +21558,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/rec_t")
-			(pinfunction "S4")
+			(pinfunction "S4_7")
 			(pintype "bidirectional")
 			(uuid "034ae17e-8b76-4d58-b36d-ba505e44f53c")
 		)
@@ -21227,7 +21567,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/D_mux")
-			(pinfunction "D")
+			(pinfunction "D_8")
 			(pintype "unspecified")
 			(uuid "6ca2b927-d8fe-46e3-8b6c-12c8102fde13")
 		)
@@ -21236,7 +21576,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-S8-Pad9)")
-			(pinfunction "S8")
+			(pinfunction "S8_9")
 			(pintype "bidirectional+no_connect")
 			(uuid "c0a8a025-90a6-4749-be65-baa8937b1ade")
 		)
@@ -21245,7 +21585,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-S7-Pad10)")
-			(pinfunction "S7")
+			(pinfunction "S7_10")
 			(pintype "bidirectional+no_connect")
 			(uuid "90772095-dd1f-4136-b618-34c663795dee")
 		)
@@ -21254,7 +21594,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-S6-Pad11)")
-			(pinfunction "S6")
+			(pinfunction "S6_11")
 			(pintype "bidirectional+no_connect")
 			(uuid "86b920dc-ed81-4de8-8bd6-a906c94c1a87")
 		)
@@ -21263,7 +21603,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U10-S5-Pad12)")
-			(pinfunction "S5")
+			(pinfunction "S5_12")
 			(pintype "bidirectional+no_connect")
 			(uuid "cf171c65-7d79-4924-9515-1cdef0ff85fa")
 		)
@@ -21272,7 +21612,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "5v 5w")
-			(pinfunction "VDD")
+			(pinfunction "VDD_13")
 			(pintype "power_in")
 			(uuid "3fd45774-d824-42fc-8e7d-ccf994d448f5")
 		)
@@ -21281,7 +21621,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_14")
 			(pintype "power_out")
 			(uuid "afe4f88f-da29-41f6-bcd7-fc2524e0eead")
 		)
@@ -21290,7 +21630,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/A2_mux")
-			(pinfunction "A2")
+			(pinfunction "A2_15")
 			(pintype "bidirectional")
 			(uuid "d55aeea8-1848-4ab8-8f10-1ed24cdab99a")
 		)
@@ -21299,7 +21639,7 @@
 			(size 1.405599 0.3508)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Feedback/A1_mux")
-			(pinfunction "A1")
+			(pinfunction "A1_16")
 			(pintype "bidirectional")
 			(uuid "aa986e83-860b-499d-aa62-a41be96245b6")
 		)
@@ -21361,6 +21701,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/74233d71-cafb-48a6-96cd-96cfe1f762b2")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21591,6 +21937,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/529314e6-e1e3-48bd-9380-5366301f7341")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "14" "1" "8" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21790,7 +22142,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LV_GND")
-			(pinfunction "-VIN")
+			(pinfunction "-VIN_1")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "ed18cbdb-e31e-41c1-932d-7fb6987889e3")
@@ -21800,7 +22152,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "5v 5w")
-			(pinfunction "+VIN")
+			(pinfunction "+VIN_3")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "66d4c27c-2ac6-4ed4-97cb-c6c742733295")
@@ -21810,7 +22162,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/ls_ps_-")
-			(pinfunction "-VOUT")
+			(pinfunction "-VOUT_7")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "89f997eb-ed5f-40b5-999b-fe23939cdb62")
@@ -21820,7 +22172,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/ls_ps_+")
-			(pinfunction "+VOUT")
+			(pinfunction "+VOUT_8")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "74e7bb2e-a909-4486-b3a8-8a86d38b8851")
@@ -21830,7 +22182,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(PS6-NC-Pad14)")
-			(pinfunction "NC")
+			(pinfunction "NC_14")
 			(pintype "no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "39ec6816-ff4d-47bb-8d5f-3a522d6a8bb4")
@@ -21953,6 +22305,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/6bfa7927-9681-47bd-a73e-571bf48fc52a")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22157,6 +22515,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/1edbb202-c8f2-48ec-a15d-d4dd00497d92")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22379,6 +22743,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/ad6357ee-83b1-44c2-bec6-c5f93bbd5c58")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22601,6 +22971,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/96d4b664-027c-4bdb-9690-b176caa599f0")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22733,7 +23109,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22761,6 +23137,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/12c20075-d289-4e49-84ec-4d02c1c935c2")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22903,6 +23285,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/93037168-b92c-4a9d-b6ba-7e457548d2ef")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23045,6 +23433,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/628e3359-5ffb-4491-ace4-713069ce6908")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23236,6 +23630,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/0f5da05c-5234-4f48-a8c9-74ca5ce1535d")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23444,7 +23844,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23472,6 +23872,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/f773f72a-dcfb-4c3b-9260-09f44d0409ab")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23614,6 +24020,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/97279726-a43e-4144-a1e6-8f03a93b574d")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23700,6 +24112,210 @@
 			)
 		)
 	)
+	(footprint "Treadmill_Feet:R_Axial_DIN0617_L17.0mm_D6.5mm_P20.32mm_Horizontal"
+		(layer "F.Cu")
+		(uuid "bbcebe08-2e06-4f35-9995-0fd069e3e8e0")
+		(at 52.19 186.3)
+		(descr "Resistor, Axial_DIN0617 series, Axial, Horizontal, pin pitch=20.32mm, 2W, length*diameter=17*6mm^2, http://www.vishay.com/docs/20128/wkxwrx.pdf")
+		(tags "Resistor Axial_DIN0617 series Axial Horizontal pin pitch 20.32mm 2W length 17mm diameter 6mm")
+		(property "Reference" "R81"
+			(at 10.16 -4.12 0)
+			(layer "F.SilkS")
+			(uuid "0a6abe33-1e56-451d-a80e-ef160891cf48")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "EP5WS3K3J"
+			(at 10.16 4.12 0)
+			(layer "F.Fab")
+			(uuid "6157c5d9-4c8f-428b-930e-a5abd4bfe610")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=9-1773463-6&DocType=Data%20Sheet&DocLang=English&PartCntxt=1-2176083-1&DocFormat=pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9677b904-f559-41d3-bab4-6d688a846b64")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PreCharge Resistor 470ohm 5W"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35929387-7e32-43c4-9ef7-a25c05017460")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "resistor/THT"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1b718f09-1f41-460f-810d-71b54febae87")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Field5" "3.3K"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36f67e75-2989-4a8e-a689-b4baf36d19b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/e7eb5d8c-dea7-46fd-95d5-dd525219c5da")
+		(sheetname "/Power/Cap_discharge/")
+		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start 1.44 0)
+			(end 1.54 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "81f04b08-ba60-4037-bbd9-3086c2a8b9ac")
+		)
+		(fp_line
+			(start 18.88 0)
+			(end 18.78 0)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6583d448-6073-405c-a716-91fef10c02d3")
+		)
+		(fp_rect
+			(start 1.54 -3.375)
+			(end 18.78 3.375)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "fd9c3dde-48a1-4616-9c26-e90b47b2b41c")
+		)
+		(fp_rect
+			(start -1.45 -3.25)
+			(end 21.77 3.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "6b46e175-1210-42aa-a666-2a7908b5730f")
+		)
+		(fp_line
+			(start 0 0)
+			(end 1.66 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a94407f2-0302-4009-88ee-2996c401c9a9")
+		)
+		(fp_line
+			(start 20.32 0)
+			(end 18.66 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ba50351a-98fd-4527-a4db-45f5ffe709cd")
+		)
+		(fp_rect
+			(start 1.66 -3.25)
+			(end 18.66 3.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5a9c275c-6e04-4b7d-a2ca-a0739a8b7566")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 10.16 0 0)
+			(layer "F.Fab")
+			(uuid "0a5f17b9-26c3-4651-80cf-d11c0b1bad89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 2.4 2.4)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "Net-(Q7-D)")
+			(pintype "passive")
+			(uuid "ffb221d9-0f73-4b72-af58-7ac1dc64c06d")
+		)
+		(pad "2" thru_hole circle
+			(at 20.32 0)
+			(size 2.4 2.4)
+			(drill 1.2)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "170V Rect")
+			(pintype "passive")
+			(uuid "25f11761-a9bf-4f1d-b4b2-ba3525ac3e0c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0617_L17.0mm_D6.0mm_P20.32mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "bd406537-e4e7-4746-9cd0-0c262d0dbefa")
@@ -23728,7 +24344,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23756,6 +24372,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/2e344014-b38e-498e-9102-972b32906c4e")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23870,7 +24492,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23898,6 +24520,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/d9a4867c-48b2-4747-8502-f1040810b2b0")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24040,6 +24668,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/0dd77765-43cd-44e9-ad03-0ddc5c62c459")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24167,7 +24801,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24195,6 +24829,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/b5915aac-0124-4505-b70d-cdaccaac5223")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24338,6 +24978,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/f001c1fb-99b8-4d89-99d2-70d57d91ca3f")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24594,6 +25240,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/5f2df8f2-55a0-4a79-87b7-b222b85b8af6")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24774,6 +25426,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/a8812cc4-19c6-4eb2-9fcf-7387ffd847f4")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24916,7 +25574,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q1-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "262392cd-91fc-4276-9e4c-80eed6b0a281")
 		)
@@ -24927,7 +25585,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q1-D)")
-			(pinfunction "D")
+			(pinfunction "D_2")
 			(pintype "passive")
 			(uuid "b8250a8f-8fee-4729-85e1-6aa7c5811598")
 		)
@@ -24938,7 +25596,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Feedback/in+")
-			(pinfunction "S")
+			(pinfunction "S_3")
 			(pintype "passive")
 			(uuid "afeb359b-4725-4da1-9768-043dd73effce")
 		)
@@ -25011,6 +25669,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/eacc66f9-ce30-4a9f-81de-3fcc2501aae2")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25153,6 +25817,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/63dd1d5b-4174-4eed-bf93-cc13ad0a9e0e")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25213,7 +25883,7 @@
 			(size 0.715 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(PS4-En{slash}Flt)")
+			(net "Net-(PS3-En{slash}Flt)")
 			(pintype "passive")
 			(uuid "a64f3efe-abe3-439d-8aba-51c6717564b5")
 		)
@@ -25267,7 +25937,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25295,6 +25965,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/d5c3a457-4738-44a2-92b8-7d2875766ec3")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25437,6 +26113,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/4cb46a61-8c2c-4d24-b5ab-cc60adead969")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25551,7 +26233,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25581,8 +26263,14 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/d503abe8-eb65-40e9-84c3-ec803d749e66")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(zone_connect 1)
-		(attr exclude_from_pos_files allow_soldermask_bridges)
+		(attr allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -0.15 -0.75)
@@ -25724,7 +26412,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP3-A)")
-			(pinfunction "A")
+			(pinfunction "A_1")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -25760,7 +26448,7 @@
 			(size 1 0.5)
 			(layers "F.Cu" "F.Mask")
 			(net "Net-(JP1-B)")
-			(pinfunction "B")
+			(pinfunction "B_2")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
@@ -25849,6 +26537,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/7ea592c2-54e0-4119-b055-1082b2f0712f")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25991,6 +26685,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/8bc33eb3-9b96-4a48-be22-e8e6d9397214")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26195,6 +26895,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/e1252a2e-0eb1-4ee4-8e04-1a5ed93a54fe")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26405,6 +27111,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/63911aba-2f57-4c2b-a33f-d2aaec7328ed")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26613,7 +27325,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26641,6 +27353,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/bbe2e69b-8f4c-409d-b3e9-f302fa7cbfac")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26782,7 +27500,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "03786164-1786-46e9-a536-d1aeddff18c5")
 		)
@@ -26793,7 +27511,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "62fc2264-9e2c-40d3-a3f3-d3e8e8bb973c")
 		)
@@ -26928,6 +27646,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/120f06df-0b3c-4630-9f99-5283b4f419a4")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27088,6 +27812,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/03bf1b5a-6960-4d2e-a71e-6fcede568279")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27230,6 +27960,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/294caa3c-f3b5-4e29-b121-0643fd412e27")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27434,6 +28170,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/5139b3a8-10ab-443c-8561-0024a862d7f7")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27732,6 +28474,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/6450c9c6-e4ac-44df-9aba-fbe35c0f8bd0")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27980,6 +28728,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/c56d3c73-b5c7-4053-a9fc-811582753f00")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "14" "1" "8" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28179,7 +28933,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LV_GND")
-			(pinfunction "-VIN")
+			(pinfunction "-VIN_1")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "5b38c8d5-f904-4760-8449-663de54b27bd")
@@ -28189,7 +28943,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "5v 5w")
-			(pinfunction "+VIN")
+			(pinfunction "+VIN_3")
 			(pintype "input")
 			(solder_mask_margin 0.102)
 			(uuid "fe3f4f91-bc27-4d74-b277-f0d1258e1359")
@@ -28199,7 +28953,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/hs_ps_2_-")
-			(pinfunction "-VOUT")
+			(pinfunction "-VOUT_7")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "97c1cbf9-d0d2-45e5-99ec-f4cc1c2dc304")
@@ -28209,7 +28963,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/H_Bridge/hs_ps_2_+")
-			(pinfunction "+VOUT")
+			(pinfunction "+VOUT_8")
 			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "edb60fec-102e-4181-b7cc-5db82cbfcd37")
@@ -28219,7 +28973,7 @@
 			(size 1 2.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(PS2-NC-Pad14)")
-			(pinfunction "NC")
+			(pinfunction "NC_14")
 			(pintype "no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "339b7694-5c00-410f-86cd-9adc6cf02538")
@@ -28342,6 +29096,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/b68c6f36-6519-484e-b191-91979f7b347d")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28431,7 +29191,7 @@
 	(footprint "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "d9f5289e-547e-4c8b-b1e6-e1a352ccd8b5")
-		(at -40.3425 100.83)
+		(at -33.64 129.85)
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R50"
@@ -28484,6 +29244,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/f051c3e1-cb3b-4f58-b95a-a6d2b813281f")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28626,6 +29392,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/0a65b8b5-0209-4d6d-9419-035970ed186c")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28769,6 +29541,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/20e98a65-57a3-4aa6-8d74-ba0fd2b099ca")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29245,7 +30023,7 @@
 			(size 1.3716 0.5588)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(C45-Pad1)")
-			(pinfunction "1")
+			(pinfunction "1_1")
 			(pintype "unspecified")
 			(uuid "2f1195fa-161d-4414-8471-f3e6254e953b")
 		)
@@ -29254,7 +30032,7 @@
 			(size 1.3716 0.5588)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "LV_GND")
-			(pinfunction "2")
+			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "ed9294b4-3407-45b1-93bb-981402b9c6c5")
 		)
@@ -29263,7 +30041,7 @@
 			(size 1.3716 0.5588)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(Discharge1-Pad1)")
-			(pinfunction "3")
+			(pinfunction "3_3")
 			(pintype "unspecified")
 			(uuid "dcbeaf91-aa17-4d8a-a104-541c1f377a33")
 		)
@@ -29272,7 +30050,7 @@
 			(size 1.3716 0.5588)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "HV_GND")
-			(pinfunction "4")
+			(pinfunction "4_4")
 			(pintype "unspecified")
 			(uuid "ec5050e4-608f-4941-beaa-b26e24cecb30")
 		)
@@ -29332,6 +30110,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/e17924a9-9e22-4b53-b84c-847c61c64198")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29483,7 +30267,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J9-Pin_1)")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "7f447bf4-116b-4c25-8344-bcf78997f0d7")
@@ -29495,7 +30279,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "d0623b74-feb1-4ae7-8ead-cb8647899183")
@@ -29507,7 +30291,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J9-Pin_3)")
-			(pinfunction "Pin_3")
+			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "15016362-c985-43df-84e0-2a769ffbb23c")
@@ -29519,7 +30303,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/Pi Pico/e_stp_out")
-			(pinfunction "Pin_4")
+			(pinfunction "Pin_4_4")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "38a68778-1e86-4765-83b1-e4994006928b")
@@ -29554,7 +30338,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29582,6 +30366,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/cd723b5e-5749-4e21-82e2-b27de763aff8")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29724,6 +30514,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/640b7287-03f0-44d1-927e-d28b3fe28a2d")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29838,7 +30634,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29866,6 +30662,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/ef41bfdb-2bb6-414d-b026-12f9ac87e6fc")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30008,6 +30810,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/a40718a0-87e6-4a65-be71-3e845c683446")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30163,6 +30971,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/e3135f43-4d26-4f9e-8cb1-a0ec4011de4a")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30305,6 +31119,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/eb99f014-738f-4fc1-906c-3ce6d5b59624")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30419,7 +31239,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30447,6 +31267,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/be169bff-21f4-41c2-a9df-840787cb157a")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30589,6 +31415,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/07cef84f-0fee-4046-80a1-91b7b8a9d4ee")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30731,6 +31563,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2/1c8cf065-10be-4e0b-9df4-d945eb383546")
 		(sheetname "/Power/PreChargeCircuit/")
 		(sheetfile "PreChargeCircuit.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30845,7 +31683,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30873,6 +31711,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/c14958b6-46bc-4a8f-a4ca-b62686323dae")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31077,6 +31921,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/e17b4d7c-e8c9-4150-b915-46c30dae2a26")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31209,7 +32059,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31237,6 +32087,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/6c280ea5-53b2-4d47-8b65-073e51a23a70")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31379,6 +32235,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/91d7d3c1-74bb-4c16-a061-6629b37677fd/bc934dfc-396d-4707-83c6-3bda886405fd")
 		(sheetname "/Power/Cap_discharge/")
 		(sheetfile "Cap_Discharge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31521,6 +32383,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/0a536e54-31a2-4464-998a-75b1992185b7")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31663,6 +32531,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/8786fdd1-64df-4756-89af-71e1b83f8767")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31777,7 +32651,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31805,6 +32679,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/f0b493a3-405f-4dfe-b0a6-eee9908fbf64")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31917,7 +32797,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -31945,6 +32825,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/5fd20f7a-40fc-4ae4-a0ef-d9c5bfeaae2e")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32096,7 +32982,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "LV_GND")
-			(pinfunction "Pin_1")
+			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "fec4855c-0492-4368-ae4f-efcc8310cc80")
@@ -32108,7 +32994,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(A1-GPIO6)")
-			(pinfunction "Pin_2")
+			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "114fa301-301f-432c-a5f3-6cd1cdcb0eee")
@@ -32120,7 +33006,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "5v 5w")
-			(pinfunction "Pin_3")
+			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "cdc3e988-fbc4-4346-bb52-b57b30f09019")
@@ -32184,6 +33070,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/84e3bbbc-4a7c-4264-8e56-3f6c0a1a9c20")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32441,6 +33333,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/04f3a983-a195-4e52-9026-317869eb4d21")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32730,6 +33628,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/ce0260c4-ccf3-4651-86b2-0e594d5280ee")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32864,7 +33768,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -32894,6 +33798,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/bee055de-dc62-4507-82f3-e339b05dc7f5")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33041,6 +33951,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/36a318c2-b98c-434a-9298-a8588d042c1a")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33158,7 +34074,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -33188,6 +34104,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/c70a5f36-b63e-4b3b-b63e-1616d95a2987")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33335,6 +34257,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/b21e7f27-f810-463c-856a-e7bc2b7544bb")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33452,7 +34380,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -33482,6 +34410,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/ab3c285c-b383-4516-85aa-fe32dc449665")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33629,6 +34563,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/1e54b303-bcd7-46d9-96b2-b28afe6f9c78")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33903,7 +34843,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q9-G)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "fa462490-699d-4e20-8476-1cb2d044c305")
 		)
@@ -33913,7 +34853,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q9-S)")
-			(pinfunction "S")
+			(pinfunction "S_2")
 			(pintype "passive")
 			(uuid "c041b95e-8e03-4389-98b9-05536551a689")
 		)
@@ -33923,7 +34863,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q6-D)")
-			(pinfunction "D")
+			(pinfunction "D_3")
 			(pintype "passive")
 			(uuid "dbcedf89-a1ca-4e14-8e52-a67b44abacc6")
 		)
@@ -33970,7 +34910,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -34000,6 +34940,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/df736494-0448-40df-b40b-77512fbce3c6")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34147,6 +35093,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/7a2aad12-7991-4435-ba5b-049676225d65")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34294,6 +35246,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/82046b28-1b83-4b32-99f3-cf0bf9624290")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34441,6 +35399,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/cb1d406d-2e7d-46d6-941d-0b8e5ca16c5b")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34558,7 +35522,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -34588,6 +35552,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/87e0f1f6-a051-4195-b73f-e890be3cff2a")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34735,6 +35705,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/61ead5c0-aff5-4fc8-b9e1-31ab3b44791c")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34882,6 +35858,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/ddd386b0-7de5-4318-a30a-6bfcdab44d06")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35029,6 +36011,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/1ff8d90b-4fc0-48b9-963b-1952ee4a2f72")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35176,6 +36164,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/70e6174f-ce3a-458a-a8e9-e27467711148")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35450,7 +36444,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(JP1-B)")
-			(pinfunction "G")
+			(pinfunction "G_1")
 			(pintype "input")
 			(uuid "5444a4a2-1fcc-4c9a-b7d3-681da9064314")
 		)
@@ -35460,7 +36454,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "LV_GND")
-			(pinfunction "S")
+			(pinfunction "S_2")
 			(pintype "passive")
 			(uuid "f36fdaf5-7700-4ee5-a4f4-d6746bfe9801")
 		)
@@ -35470,7 +36464,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(Q6-D)")
-			(pinfunction "D")
+			(pinfunction "D_3")
 			(pintype "passive")
 			(uuid "b7346b35-63f2-4c1a-afd9-7e5a0e75ad79")
 		)
@@ -35547,6 +36541,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/f0176779-4236-44a8-9d80-66ac822aeb0f")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35664,7 +36664,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -35694,6 +36694,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d069cc25-54cd-49aa-bd06-40dc8544027c")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35811,7 +36817,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -35841,6 +36847,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/fdf808ec-2ce3-4f28-9d4a-b6c60330f933")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35988,6 +37000,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/e7f86251-d3a8-411f-9d6b-184e2230289b")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36233,6 +37251,14 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/69ba16be-7843-4991-a2d9-bad7c5777b86")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
+					"9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36392,7 +37418,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U2-INA)")
-			(pinfunction "INA")
+			(pinfunction "INA_1")
 			(pintype "passive")
 			(uuid "30f96311-6f24-4269-be79-2ea41875be8f")
 		)
@@ -36401,7 +37427,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U2-INB)")
-			(pinfunction "INB")
+			(pinfunction "INB_2")
 			(pintype "passive")
 			(uuid "981ad26a-badd-470c-9e48-239139a88cae")
 		)
@@ -36410,7 +37436,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5v 5w")
-			(pinfunction "VCCI_1")
+			(pinfunction "VCCI_1_3")
 			(pintype "passive")
 			(uuid "c915d44d-8879-41b8-b62d-57f471f4babb")
 		)
@@ -36419,7 +37445,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_4")
 			(pintype "passive")
 			(uuid "08a7238e-4f78-469b-8e1f-885b0b65f1c3")
 		)
@@ -36428,7 +37454,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/EN_drive")
-			(pinfunction "EN")
+			(pinfunction "EN_5")
 			(pintype "passive")
 			(uuid "84d55db1-8138-4329-b1c7-acdce1b6eb21")
 		)
@@ -36437,7 +37463,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U2-DT)")
-			(pinfunction "DT")
+			(pinfunction "DT_6")
 			(pintype "passive")
 			(uuid "4287e018-a6de-4b30-95a9-fd4a6de3fc93")
 		)
@@ -36446,7 +37472,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-NC-Pad7)")
-			(pinfunction "NC")
+			(pinfunction "NC_7")
 			(pintype "no_connect")
 			(uuid "2a9859b0-2009-4fbe-98a4-f401313fab87")
 		)
@@ -36455,7 +37481,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-VCCI_2-Pad8)")
-			(pinfunction "VCCI_2")
+			(pinfunction "VCCI_2_8")
 			(pintype "passive+no_connect")
 			(uuid "459e99a1-c915-4c39-9b10-6ac73c308bb9")
 		)
@@ -36464,7 +37490,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/ls_ps_-")
-			(pinfunction "VSSB")
+			(pinfunction "VSSB_9")
 			(pintype "passive")
 			(uuid "56486377-7839-46ea-95f5-ae146d9df6db")
 		)
@@ -36473,7 +37499,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U2-OUTB)")
-			(pinfunction "OUTB")
+			(pinfunction "OUTB_10")
 			(pintype "passive")
 			(uuid "902b4ce5-9daf-4b9f-871f-51ee66811ef6")
 		)
@@ -36482,7 +37508,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/ls_ps_+")
-			(pinfunction "VDDB")
+			(pinfunction "VDDB_11")
 			(pintype "passive")
 			(uuid "83771c32-9a22-450e-af0e-a1bf0d8e894e")
 		)
@@ -36491,7 +37517,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-NP_1-Pad12)")
-			(pinfunction "NP_1")
+			(pinfunction "NP_1_12")
 			(pintype "passive+no_connect")
 			(uuid "46a694d1-c4cf-4c16-b3e3-13b3980eba82")
 		)
@@ -36500,7 +37526,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-NP_2-Pad13)")
-			(pinfunction "NP_2")
+			(pinfunction "NP_2_13")
 			(pintype "passive+no_connect")
 			(uuid "d2bfdb74-352e-4171-ac04-28a88eb69f4e")
 		)
@@ -36509,7 +37535,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/hs_ps_1_-")
-			(pinfunction "VSSA")
+			(pinfunction "VSSA_14")
 			(pintype "passive")
 			(uuid "c7917574-e139-4b88-b5de-3095631ce655")
 		)
@@ -36518,7 +37544,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U2-OUTA)")
-			(pinfunction "OUTA")
+			(pinfunction "OUTA_15")
 			(pintype "passive")
 			(uuid "42b3df1d-0c47-4dda-8d77-1115f61034f7")
 		)
@@ -36527,7 +37553,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/hs_ps_1_+")
-			(pinfunction "VDDA")
+			(pinfunction "VDDA_16")
 			(pintype "passive")
 			(uuid "d5347e7b-d536-4e2a-b6b2-f49fb7babe06")
 		)
@@ -36604,6 +37630,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/5bff59e1-6979-401b-9841-29bcf1dcc61e")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36721,7 +37753,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -36751,6 +37783,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/00faf3ea-1554-44d0-b6a1-0f823971955e")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36868,7 +37906,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -36898,6 +37936,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/47986f83-4763-4162-9912-bf0a14e57671")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37015,7 +38059,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -37045,6 +38089,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d7794182-12de-47de-bc86-730e5b850868")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37312,9 +38362,29 @@
 				(justify mirror)
 			)
 		)
+		(property "DESCRIPTION_1" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a1481af8-2634-4ec6-a081-080876830241")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/76df9e1a-b4e7-4c0e-bbdb-744cab38fa52")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37508,6 +38578,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/85c7205d-abdd-4a12-a9f1-0d1de6c946fe")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37625,7 +38701,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -37655,6 +38731,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/b0b15a8c-d5e9-4e71-9c63-081f0ce4d8f1")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37772,7 +38854,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -37802,6 +38884,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d732c8e7-284e-4dbd-a3f8-9ca296fe4772")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37949,6 +39037,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/7713eb93-26b1-4a3f-ab93-ad173cc7a4c3")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38066,7 +39160,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -38096,6 +39190,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/dcfc17a2-211f-4724-9ab6-988160eee158")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38243,6 +39343,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/899ea72f-6878-440c-b544-0e61111231ef")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38390,6 +39496,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/74140a62-791b-4dc8-88d8-9904b32c8124")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38538,6 +39650,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/cb8b6a95-6a29-44ff-9f16-b9a0a2750560")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38685,6 +39803,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/4d03ffae-d47f-4b08-a7d5-4d189daaf0ab")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38802,7 +39926,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -38832,6 +39956,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/53ec57ad-4620-49e2-b516-bd5a25cb8392")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -38949,7 +40079,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -38979,6 +40109,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/3a850b67-5cf8-4c06-962d-754d324c78fc")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39096,7 +40232,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -39126,6 +40262,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/0e69116d-0049-4476-b4f2-236ca55a7621")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39273,6 +40415,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/5172a48d-0e5d-4373-bbe7-72b5ae6a4dc6")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39422,6 +40570,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/0f3914fc-7773-4de6-af3d-1272ac19b949")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39612,7 +40766,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "Net-(A1-VSYS)")
-			(pinfunction "K")
+			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "77936f7c-fdbc-4704-bdac-dbf0e69920c1")
 		)
@@ -39622,7 +40776,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net "5v 5w")
-			(pinfunction "A")
+			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "00a6f2f4-4bc2-409e-aebd-4ccb23501e19")
 		)
@@ -39699,6 +40853,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/18c8ad9e-238f-4006-9c77-92efdf2b8729")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39846,6 +41006,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/43fe37a1-95f6-4161-ad17-48fc22cf1d04")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39963,7 +41129,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -39993,6 +41159,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/6d79ae99-3c57-463b-a169-ca6262e67ea9")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40140,6 +41312,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/4c920b37-b08e-44b3-b9d4-41925e1f3b79")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40287,6 +41465,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/82bfccfd-97c3-47c7-a53d-f418eb366f33")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40554,9 +41738,29 @@
 				(justify mirror)
 			)
 		)
+		(property "DESCRIPTION_1" "MSS2P3 Series 30 V 2 A Surface Mount Schottky Barrier Rectifier - MicroSMP"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "56a6d4ab-aa21-4fe0-bce1-8025b64243db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/8b6aaffc-b2e8-44ac-90c1-1878205ef91f")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40750,6 +41954,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d184adfb-5fdf-472a-9850-cce686160ab6")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40897,6 +42107,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/7e2197f8-163c-4312-b500-67370ac4f724")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41044,6 +42260,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/6ced5be3-5c20-4868-aa74-81961a7c369b")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41191,6 +42413,12 @@
 		(path "/dc45a2ff-df18-49a4-81ff-80d10381c9e9/158577f8-e0ba-436d-92fd-79d297fe4800")
 		(sheetname "/Pi Pico/")
 		(sheetfile "PiPico.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41338,6 +42566,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/6b437bdd-0a08-4b0c-a83a-8395b64496f1")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41455,7 +42689,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -41485,6 +42719,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d4255b8f-06a6-4831-9d14-f1a472c24ade")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41730,6 +42970,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/e106f7e7-7617-4108-8c1b-a45a4d9e4fef")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1_2" "1" "2_2" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42181,6 +43427,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/b694bdd9-b200-42d7-a08f-77fd010ad8aa")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42329,6 +43581,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/4edb4880-189b-4afb-ac80-53f61bd02b6c")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42722,7 +43980,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -42752,6 +44010,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/175e4bb2-69b6-4613-aa05-a28ad86432ec")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42900,6 +44164,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/71dcf04f-4c1b-412e-89b0-0f26fab9d963")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43323,6 +44593,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/cbcce43e-ece7-4a0f-b52e-21dc46a89706")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43471,6 +44747,12 @@
 		(path "/23f081f2-fcb5-4e72-b320-a9766db11ad0/7f4d8ea2-8c30-4a29-81e8-951589eda0d7")
 		(sheetname "/Feedback/")
 		(sheetfile "Feeback.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "10" "9" "8" "7" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44064,7 +45346,7 @@
 			(size 2.0066 4.4196)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/Feedback/in+")
-			(pinfunction "IN+")
+			(pinfunction "IN+_1")
 			(pintype "input")
 			(teardrops
 				(best_length_ratio 0.5)
@@ -44084,7 +45366,7 @@
 			(size 2.0066 4.4196)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "HV_GND")
-			(pinfunction "IN-")
+			(pinfunction "IN-_2")
 			(pintype "input")
 			(uuid "9e2e79dd-fd31-45e6-9ead-e71168d28ae9")
 		)
@@ -44093,7 +45375,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/Feedback/OC_out")
-			(pinfunction "*OC")
+			(pinfunction "*OC_3")
 			(pintype "output")
 			(uuid "96919aa6-0f0a-43dd-914e-37a404dd7f42")
 		)
@@ -44102,7 +45384,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "3v3 5w")
-			(pinfunction "VS")
+			(pinfunction "VS_4")
 			(pintype "power_in")
 			(uuid "dfe325f5-67ce-4766-a3e7-4711ab6d2ac2")
 		)
@@ -44111,7 +45393,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U3-VOC)")
-			(pinfunction "VOC")
+			(pinfunction "VOC_5")
 			(pintype "input")
 			(uuid "1a591913-ab53-4154-9ecf-dd9561f07d79")
 		)
@@ -44120,7 +45402,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U3-VOUT)")
-			(pinfunction "VOUT")
+			(pinfunction "VOUT_6")
 			(pintype "output")
 			(uuid "6f0ba8d5-2afe-469c-84ce-11a72f866313")
 		)
@@ -44129,7 +45411,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U3-VREF-Pad7)")
-			(pinfunction "VREF")
+			(pinfunction "VREF_7")
 			(pintype "output+no_connect")
 			(uuid "265b5bff-39da-46a6-8169-dd45d550f9d1")
 		)
@@ -44138,7 +45420,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U3-NC-Pad8)")
-			(pinfunction "NC")
+			(pinfunction "NC_8")
 			(pintype "no_connect")
 			(uuid "76ce6c7d-da97-40e7-b380-86f43e709937")
 		)
@@ -44147,7 +45429,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_9")
 			(pintype "power_in")
 			(uuid "f3cf1f7a-7534-483a-8022-ed11f3edb741")
 		)
@@ -44156,7 +45438,7 @@
 			(size 2.0066 0.6096)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U3-NC-Pad10)")
-			(pinfunction "NC")
+			(pinfunction "NC_10")
 			(pintype "no_connect")
 			(uuid "3518dd9f-5478-47af-8d46-c3187385aa65")
 		)
@@ -44222,6 +45504,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/3058bd16-4230-4a6e-92fe-f784ce6bf86a")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44369,6 +45657,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/ed56ea65-334e-44ea-8c2c-7ce30a87722c")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44516,6 +45810,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/d120dc9f-73ca-4b7b-8c22-f35f9b35a8cd")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44663,6 +45963,12 @@
 		(path "/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/7b690e45-16d4-4e16-a5a0-fe4c6a932a58")
 		(sheetname "/Power/")
 		(sheetfile "Power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44780,7 +46086,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -44810,6 +46116,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/8a88876d-7a30-483c-95ee-83a116b81a72")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -45055,6 +46367,14 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/04bd3878-1294-4506-8427-c05a2ee77889")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
+					"9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -45214,7 +46534,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-INA)")
-			(pinfunction "INA")
+			(pinfunction "INA_1")
 			(pintype "passive")
 			(uuid "dfe1dce6-ba51-4e95-a107-8d62523eef39")
 		)
@@ -45223,7 +46543,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-INB)")
-			(pinfunction "INB")
+			(pinfunction "INB_2")
 			(pintype "passive")
 			(uuid "dd3fe041-37e6-42a4-8a77-d233f2708f1f")
 		)
@@ -45232,7 +46552,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "5v 5w")
-			(pinfunction "VCCI_1")
+			(pinfunction "VCCI_1_3")
 			(pintype "passive")
 			(uuid "b79b6770-7f70-4523-98f5-186d042448b2")
 		)
@@ -45241,7 +46561,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "LV_GND")
-			(pinfunction "GND")
+			(pinfunction "GND_4")
 			(pintype "passive")
 			(uuid "ac335960-d5e3-417f-9051-48d6337702e3")
 		)
@@ -45250,7 +46570,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/EN_drive")
-			(pinfunction "EN")
+			(pinfunction "EN_5")
 			(pintype "passive")
 			(uuid "08894b7c-f74f-49b9-958c-7edc000ce805")
 		)
@@ -45259,7 +46579,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-DT)")
-			(pinfunction "DT")
+			(pinfunction "DT_6")
 			(pintype "passive")
 			(uuid "8b703945-87bd-422d-ab59-2538b7dfe98c")
 		)
@@ -45268,7 +46588,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-NC-Pad7)")
-			(pinfunction "NC")
+			(pinfunction "NC_7")
 			(pintype "no_connect")
 			(uuid "575dc1d2-4779-4faf-b257-6431da4fffdf")
 		)
@@ -45277,7 +46597,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-VCCI_2-Pad8)")
-			(pinfunction "VCCI_2")
+			(pinfunction "VCCI_2_8")
 			(pintype "passive+no_connect")
 			(uuid "9f03f7e0-b69e-4ae3-b44b-7663a38851bb")
 		)
@@ -45286,7 +46606,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/ls_ps_-")
-			(pinfunction "VSSB")
+			(pinfunction "VSSB_9")
 			(pintype "passive")
 			(uuid "81df3a50-f204-45c9-a795-f1851e86f84d")
 		)
@@ -45295,7 +46615,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-OUTB)")
-			(pinfunction "OUTB")
+			(pinfunction "OUTB_10")
 			(pintype "passive")
 			(uuid "07bcd341-ead6-409c-bf4e-0c937232a28d")
 		)
@@ -45304,7 +46624,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/ls_ps_+")
-			(pinfunction "VDDB")
+			(pinfunction "VDDB_11")
 			(pintype "passive")
 			(uuid "1b564bc4-49c7-450a-aefa-fd931bf99234")
 		)
@@ -45313,7 +46633,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-NP_1-Pad12)")
-			(pinfunction "NP_1")
+			(pinfunction "NP_1_12")
 			(pintype "passive+no_connect")
 			(uuid "1bb25c75-051b-4792-b05c-a78339a9a6cf")
 		)
@@ -45322,7 +46642,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U1-NP_2-Pad13)")
-			(pinfunction "NP_2")
+			(pinfunction "NP_2_13")
 			(pintype "passive+no_connect")
 			(uuid "88ccade8-d248-4057-9375-39eddc12e51e")
 		)
@@ -45331,7 +46651,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/hs_ps_2_-")
-			(pinfunction "VSSA")
+			(pinfunction "VSSA_14")
 			(pintype "passive")
 			(uuid "3d93a865-fbbe-40e2-8e84-cbec709ae7ba")
 		)
@@ -45340,7 +46660,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "Net-(U1-OUTA)")
-			(pinfunction "OUTA")
+			(pinfunction "OUTA_15")
 			(pintype "passive")
 			(uuid "410c2e12-1e70-4675-8199-e0c5ee4ddc05")
 		)
@@ -45349,7 +46669,7 @@
 			(size 0.65 1.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "/H_Bridge/hs_ps_2_+")
-			(pinfunction "VDDA")
+			(pinfunction "VDDA_16")
 			(pintype "passive")
 			(uuid "f97dbba9-fd03-46b6-bdd4-a1ca795d28b5")
 		)
@@ -45396,7 +46716,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -45426,6 +46746,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/e861933f-0ec9-452c-8019-ee2331785ba4")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -45543,7 +46869,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45573,6 +46899,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/164f81fe-6835-461b-a883-3e41ed64a8cc")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -45720,6 +47052,12 @@
 		(path "/49a5a11b-8174-445d-b343-1fe5ec8c60de/e62f4ca1-12b5-4cc3-9c74-4cd9a406235f")
 		(sheetname "/H_Bridge/")
 		(sheetfile "HBridge.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -46608,149 +47946,103 @@
 			(justify left bottom mirror)
 		)
 	)
-	(segment
-		(start 115.011317 33.542567)
-		(end 113.95 32.48125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U2-INB)")
-		(uuid "284b42e2-c22d-4e76-9b44-611ab8687993")
+	(via
+		(at 142.3 90.05625)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(capping no)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(filling no)
+		(net "Net-(Q9-S)")
+		(uuid "35dbe99c-e3af-49d4-8282-2d133d3d03f6")
 	)
 	(segment
-		(start 116.208031 35.626964)
-		(end 115.011317 34.43025)
+		(start 118.490531 30.969464)
+		(end 117.561786 30.969464)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INB)")
-		(uuid "6e89849c-a178-40f5-85d4-341d335d5f21")
+		(net "/H_Bridge/pwm_a")
+		(uuid "32cd8497-3095-4f40-82a9-211feaa6d6dd")
 	)
 	(segment
-		(start 116.178031 32.176964)
-		(end 114.254286 32.176964)
+		(start 118.488031 31.016964)
+		(end 118.538031 31.066964)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INB)")
-		(uuid "8f252278-e61d-44fe-891f-a82447961ac3")
+		(net "/H_Bridge/pwm_a")
+		(uuid "eabe3d71-8266-4f3b-a763-ff024c16b985")
 	)
 	(segment
-		(start 115.011317 34.43025)
-		(end 115.011317 33.542567)
+		(start 117.561786 30.969464)
+		(end 117.45 31.08125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INB)")
-		(uuid "a6e07c6f-dd22-4336-b4e5-2ff0fb059f00")
+		(net "/H_Bridge/pwm_a")
+		(uuid "f5fb2f1a-42b5-48ca-a5f7-b24a730c4765")
 	)
 	(segment
-		(start 114.254286 32.176964)
-		(end 113.9 32.53125)
+		(start 117.373031 32.176964)
+		(end 117.373031 33.108219)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INB)")
-		(uuid "ce546475-131f-4781-8530-2a98dea1794d")
+		(net "/H_Bridge/dir_b")
+		(uuid "286a5f19-986f-4c8f-8348-1670d9b68ba0")
 	)
 	(segment
-		(start 114.235714 37.916964)
-		(end 113.9 37.58125)
+		(start 117.373031 33.108219)
+		(end 117.3 33.18125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-DT)")
-		(uuid "54808449-ab28-4241-92d1-cf2b9dd37cca")
+		(net "/H_Bridge/dir_b")
+		(uuid "a655c761-0baa-41fe-b7e7-3d16a15d391d")
 	)
 	(segment
-		(start 116.178031 37.916964)
-		(end 114.235714 37.916964)
+		(start 117.373031 33.301964)
+		(end 117.388031 33.316964)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-DT)")
-		(uuid "a926807d-8859-4e5a-b5d9-e494df619a88")
+		(net "/H_Bridge/dir_b")
+		(uuid "fab7f4b0-292e-4b75-955c-603749910579")
 	)
 	(segment
-		(start 116.178031 39.059281)
-		(end 116.2 39.08125)
+		(start 117.3475 47.63375)
+		(end 117.3 47.68125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-DT)")
-		(uuid "b8806b2d-71e4-4f56-90bf-0fcde9711c4b")
+		(net "/H_Bridge/pwm_b")
+		(uuid "a9fd85a4-5c81-4c57-b8ce-e40f87361c08")
 	)
 	(segment
-		(start 116.178031 37.916964)
-		(end 116.178031 39.059281)
+		(start 118.3975 47.63375)
+		(end 117.3475 47.63375)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-DT)")
-		(uuid "f3fbb65e-4afa-47ed-bbed-beccf57cc242")
+		(net "/H_Bridge/pwm_b")
+		(uuid "e1f50f5f-fd43-4fbe-a339-1568742a96d1")
 	)
 	(segment
-		(start 114.114286 31.016964)
-		(end 116.178031 31.016964)
+		(start 117.295 49.87625)
+		(end 117.3 49.88125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INA)")
-		(uuid "48da2621-2311-48c9-a6b7-d430e4e2b715")
+		(net "/H_Bridge/dir_a")
+		(uuid "051cca29-359d-45b7-a8c2-f9d8d9f573cc")
 	)
 	(segment
-		(start 113.9 31.23125)
-		(end 114.114286 31.016964)
+		(start 117.295 48.776964)
+		(end 117.295 49.87625)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U2-INA)")
-		(uuid "b4a74137-5de7-4189-9cbb-0978284cdbe9")
-	)
-	(segment
-		(start 115.2 29.83125)
-		(end 113.75 31.28125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U2-INA)")
-		(uuid "ca5fb852-3f36-47f5-885b-cec39b7a54cd")
-	)
-	(segment
-		(start 116.2325 29.83125)
-		(end 115.2 29.83125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U2-INA)")
-		(uuid "d31f4a39-cabd-44ef-9b6f-972b16e072ac")
-	)
-	(segment
-		(start 113.8 31.23125)
-		(end 113.9 31.23125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U2-INA)")
-		(uuid "eb72a38f-6750-454b-a310-d780deb7f1b9")
-	)
-	(segment
-		(start 114.05 47.63125)
-		(end 113.8 47.88125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U1-INA)")
-		(uuid "243ac9d7-630e-4d2e-bdc6-f11a3c066b19")
-	)
-	(segment
-		(start 115.05 46.48125)
-		(end 113.7 47.83125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U1-INA)")
-		(uuid "4049f1d8-ade0-4510-85cd-8425262e5d0c")
-	)
-	(segment
-		(start 116.1325 46.48125)
-		(end 115.05 46.48125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U1-INA)")
-		(uuid "5ee59eea-43ca-4ea8-ba91-ca298900bf21")
-	)
-	(segment
-		(start 116.1 47.63125)
-		(end 114.05 47.63125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "Net-(U1-INA)")
-		(uuid "79b42e08-2ac9-4c15-a627-d0e8fb54ccf2")
+		(net "/H_Bridge/dir_a")
+		(uuid "acf33cc0-cde8-432f-adb4-d5f0f083f713")
 	)
 	(segment
 		(start 116.13 52.184107)
@@ -46793,126 +48085,44 @@
 		(uuid "7effc157-156b-44b2-b364-be56f91150d0")
 	)
 	(segment
-		(start 114.164286 54.445536)
-		(end 113.95 54.23125)
+		(start 114.114286 31.016964)
+		(end 116.178031 31.016964)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U1-DT)")
-		(uuid "05454e1d-6878-4697-a693-d16c74866742")
+		(net "Net-(U2-INA)")
+		(uuid "48da2621-2311-48c9-a6b7-d430e4e2b715")
 	)
 	(segment
-		(start 116.1 54.445536)
-		(end 116.1 55.58125)
+		(start 113.9 31.23125)
+		(end 114.114286 31.016964)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U1-DT)")
-		(uuid "c9dcb66d-9d7e-449c-9a1b-02a35d4cfa42")
+		(net "Net-(U2-INA)")
+		(uuid "b4a74137-5de7-4189-9cbb-0978284cdbe9")
 	)
 	(segment
-		(start 116.1 54.445536)
-		(end 114.164286 54.445536)
+		(start 115.2 29.83125)
+		(end 113.75 31.28125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "Net-(U1-DT)")
-		(uuid "f784e235-02df-4f53-809b-dc87393d573a")
+		(net "Net-(U2-INA)")
+		(uuid "ca5fb852-3f36-47f5-885b-cec39b7a54cd")
 	)
 	(segment
-		(start 117.373031 32.176964)
-		(end 117.373031 33.108219)
+		(start 116.2325 29.83125)
+		(end 115.2 29.83125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/H_Bridge/dir_b")
-		(uuid "286a5f19-986f-4c8f-8348-1670d9b68ba0")
+		(net "Net-(U2-INA)")
+		(uuid "d31f4a39-cabd-44ef-9b6f-972b16e072ac")
 	)
 	(segment
-		(start 117.373031 33.108219)
-		(end 117.3 33.18125)
+		(start 113.8 31.23125)
+		(end 113.9 31.23125)
 		(width 0.2)
 		(layer "B.Cu")
-		(net "/H_Bridge/dir_b")
-		(uuid "a655c761-0baa-41fe-b7e7-3d16a15d391d")
-	)
-	(segment
-		(start 117.373031 33.301964)
-		(end 117.388031 33.316964)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/dir_b")
-		(uuid "fab7f4b0-292e-4b75-955c-603749910579")
-	)
-	(segment
-		(start 118.490531 30.969464)
-		(end 117.561786 30.969464)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/pwm_a")
-		(uuid "32cd8497-3095-4f40-82a9-211feaa6d6dd")
-	)
-	(segment
-		(start 118.488031 31.016964)
-		(end 118.538031 31.066964)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/pwm_a")
-		(uuid "eabe3d71-8266-4f3b-a763-ff024c16b985")
-	)
-	(segment
-		(start 117.561786 30.969464)
-		(end 117.45 31.08125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/pwm_a")
-		(uuid "f5fb2f1a-42b5-48ca-a5f7-b24a730c4765")
-	)
-	(segment
-		(start 117.3475 47.63375)
-		(end 117.3 47.68125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/pwm_b")
-		(uuid "a9fd85a4-5c81-4c57-b8ce-e40f87361c08")
-	)
-	(segment
-		(start 118.3975 47.63375)
-		(end 117.3475 47.63375)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/pwm_b")
-		(uuid "e1f50f5f-fd43-4fbe-a339-1568742a96d1")
-	)
-	(segment
-		(start 117.295 49.87625)
-		(end 117.3 49.88125)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/dir_a")
-		(uuid "051cca29-359d-45b7-a8c2-f9d8d9f573cc")
-	)
-	(segment
-		(start 117.295 48.776964)
-		(end 117.295 49.87625)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/H_Bridge/dir_a")
-		(uuid "acf33cc0-cde8-432f-adb4-d5f0f083f713")
-	)
-	(via
-		(at 142.3 90.05625)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(capping no)
-		(covering
-			(front no)
-			(back no)
-		)
-		(plugging
-			(front no)
-			(back no)
-		)
-		(filling no)
-		(net "Net-(Q9-S)")
-		(uuid "35dbe99c-e3af-49d4-8282-2d133d3d03f6")
+		(net "Net-(U2-INA)")
+		(uuid "eb72a38f-6750-454b-a310-d780deb7f1b9")
 	)
 	(segment
 		(start 148.7 88.15625)
@@ -46945,6 +48155,134 @@
 		(layer "B.Cu")
 		(net "Net-(Q6-D)")
 		(uuid "f0c5504c-bf9b-4903-a3be-d6774ccb8187")
+	)
+	(segment
+		(start 114.235714 37.916964)
+		(end 113.9 37.58125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-DT)")
+		(uuid "54808449-ab28-4241-92d1-cf2b9dd37cca")
+	)
+	(segment
+		(start 116.178031 37.916964)
+		(end 114.235714 37.916964)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-DT)")
+		(uuid "a926807d-8859-4e5a-b5d9-e494df619a88")
+	)
+	(segment
+		(start 116.178031 39.059281)
+		(end 116.2 39.08125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-DT)")
+		(uuid "b8806b2d-71e4-4f56-90bf-0fcde9711c4b")
+	)
+	(segment
+		(start 116.178031 37.916964)
+		(end 116.178031 39.059281)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-DT)")
+		(uuid "f3fbb65e-4afa-47ed-bbed-beccf57cc242")
+	)
+	(segment
+		(start 115.011317 33.542567)
+		(end 113.95 32.48125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-INB)")
+		(uuid "284b42e2-c22d-4e76-9b44-611ab8687993")
+	)
+	(segment
+		(start 116.208031 35.626964)
+		(end 115.011317 34.43025)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-INB)")
+		(uuid "6e89849c-a178-40f5-85d4-341d335d5f21")
+	)
+	(segment
+		(start 116.178031 32.176964)
+		(end 114.254286 32.176964)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-INB)")
+		(uuid "8f252278-e61d-44fe-891f-a82447961ac3")
+	)
+	(segment
+		(start 115.011317 34.43025)
+		(end 115.011317 33.542567)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-INB)")
+		(uuid "a6e07c6f-dd22-4336-b4e5-2ff0fb059f00")
+	)
+	(segment
+		(start 114.254286 32.176964)
+		(end 113.9 32.53125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U2-INB)")
+		(uuid "ce546475-131f-4781-8530-2a98dea1794d")
+	)
+	(segment
+		(start 114.164286 54.445536)
+		(end 113.95 54.23125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-DT)")
+		(uuid "05454e1d-6878-4697-a693-d16c74866742")
+	)
+	(segment
+		(start 116.1 54.445536)
+		(end 116.1 55.58125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-DT)")
+		(uuid "c9dcb66d-9d7e-449c-9a1b-02a35d4cfa42")
+	)
+	(segment
+		(start 116.1 54.445536)
+		(end 114.164286 54.445536)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-DT)")
+		(uuid "f784e235-02df-4f53-809b-dc87393d573a")
+	)
+	(segment
+		(start 114.05 47.63125)
+		(end 113.8 47.88125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-INA)")
+		(uuid "243ac9d7-630e-4d2e-bdc6-f11a3c066b19")
+	)
+	(segment
+		(start 115.05 46.48125)
+		(end 113.7 47.83125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-INA)")
+		(uuid "4049f1d8-ade0-4510-85cd-8425262e5d0c")
+	)
+	(segment
+		(start 116.1325 46.48125)
+		(end 115.05 46.48125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-INA)")
+		(uuid "5ee59eea-43ca-4ea8-ba91-ca298900bf21")
+	)
+	(segment
+		(start 116.1 47.63125)
+		(end 114.05 47.63125)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "Net-(U1-INA)")
+		(uuid "79b42e08-2ac9-4c15-a627-d0e8fb54ccf2")
 	)
 	(group ""
 		(uuid "7e64ed19-916f-4f2b-b087-c4aac0dc33ef")
