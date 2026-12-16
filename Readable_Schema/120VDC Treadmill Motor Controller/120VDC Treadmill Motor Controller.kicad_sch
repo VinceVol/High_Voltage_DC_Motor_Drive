@@ -1,13 +1,13 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "319bc5c0-2dd5-4df3-a34b-9170833ebccd")
 	(paper "A4")
 	(lib_symbols)
 	(wire
 		(pts
-			(xy 123.19 114.3) (xy 156.21 114.3)
+			(xy 123.19 121.92) (xy 156.21 121.92)
 		)
 		(stroke
 			(width 0)
@@ -27,7 +27,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 101.6) (xy 129.54 101.6)
+			(xy 123.19 99.06) (xy 129.54 99.06)
 		)
 		(stroke
 			(width 0)
@@ -44,6 +44,26 @@
 			(type default)
 		)
 		(uuid "29f58a88-393a-43f6-9715-bacc48479050")
+	)
+	(wire
+		(pts
+			(xy 123.19 107.95) (xy 138.43 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "413a42cc-5583-497c-ab8a-acd8112911f4")
+	)
+	(wire
+		(pts
+			(xy 138.43 107.95) (xy 138.43 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42120a65-f5c3-4e73-b8cf-10fd2eff05b2")
 	)
 	(wire
 		(pts
@@ -97,6 +117,16 @@
 	)
 	(wire
 		(pts
+			(xy 133.35 83.82) (xy 133.35 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d1ece65-79b1-47b2-a267-4c96aedd0d00")
+	)
+	(wire
+		(pts
 			(xy 113.03 82.55) (xy 109.22 82.55)
 		)
 		(stroke
@@ -104,16 +134,6 @@
 			(type default)
 		)
 		(uuid "6f589a5f-2ca4-4242-b52d-ac30172e01af")
-	)
-	(wire
-		(pts
-			(xy 127 99.06) (xy 123.19 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7903e56c-88cd-48c0-ba44-5187f88c8883")
 	)
 	(wire
 		(pts
@@ -137,27 +157,17 @@
 	)
 	(wire
 		(pts
-			(xy 127 83.82) (xy 127 99.06)
+			(xy 135.89 83.82) (xy 135.89 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a39cd8bf-a9f4-4d95-a28e-1a7bc5b8475d")
+		(uuid "aa51029e-7f0c-4e23-9bfa-cc29b75b23ec")
 	)
 	(wire
 		(pts
-			(xy 110.49 62.23) (xy 121.92 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a603dfc2-5863-4e64-ae12-5b2a1c3b0d5f")
-	)
-	(wire
-		(pts
-			(xy 129.54 101.6) (xy 129.54 83.82)
+			(xy 129.54 99.06) (xy 129.54 83.82)
 		)
 		(stroke
 			(width 0)
@@ -167,7 +177,27 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 111.76) (xy 156.21 111.76)
+			(xy 140.97 110.49) (xy 123.19 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf96a235-8bf2-4ddf-a9cc-8d20419b9365")
+	)
+	(wire
+		(pts
+			(xy 133.35 102.87) (xy 123.19 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c947accc-2279-4578-994d-3b9c6358900c")
+	)
+	(wire
+		(pts
+			(xy 123.19 119.38) (xy 156.21 119.38)
 		)
 		(stroke
 			(width 0)
@@ -187,7 +217,17 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 107.95) (xy 156.21 107.95)
+			(xy 135.89 105.41) (xy 123.19 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcab0c07-471a-40e6-91a1-26eaf3c5b9e7")
+	)
+	(wire
+		(pts
+			(xy 123.19 115.57) (xy 156.21 115.57)
 		)
 		(stroke
 			(width 0)
@@ -204,6 +244,16 @@
 			(type default)
 		)
 		(uuid "f7daa09e-deae-4b9a-9c5e-351b0ce80f1a")
+	)
+	(wire
+		(pts
+			(xy 140.97 83.82) (xy 140.97 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9d535ab-ccfb-4fdb-a69e-dca01c242a2c")
 	)
 	(wire
 		(pts
@@ -228,11 +278,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "1fa0373b-ff98-4bf0-acad-d32450f2dcd0")
 		(property "Sheetname" "Power"
 			(at 87.63 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -242,21 +294,13 @@
 		)
 		(property "Sheetfile" "Power.kicad_sch"
 			(at 87.63 72.9746 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(pin "MCU_PreCharge" input
-			(at 110.49 62.23 0)
-			(uuid "0af5e42b-e238-4d48-8203-8d18cc7b8333")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "EN_HV" input
@@ -279,7 +323,7 @@
 	)
 	(sheet
 		(at 104.14 96.52)
-		(size 19.05 19.05)
+		(size 19.05 27.94)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -289,11 +333,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "23f081f2-fcb5-4e72-b320-a9766db11ad0")
 		(property "Sheetname" "Feedback"
 			(at 112.776 95.758 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -302,7 +348,9 @@
 			)
 		)
 		(property "Sheetfile" "Feeback.kicad_sch"
-			(at 104.14 116.1546 0)
+			(at 101.854 122.428 90)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -311,7 +359,7 @@
 			)
 		)
 		(pin "in+" input
-			(at 123.19 111.76 0)
+			(at 123.19 119.38 0)
 			(uuid "6bae7488-54f7-4669-b02c-88e681ba2de5")
 			(effects
 				(font
@@ -321,18 +369,8 @@
 			)
 		)
 		(pin "in-" output
-			(at 123.19 114.3 0)
+			(at 123.19 121.92 0)
 			(uuid "e55e94eb-c4df-4e52-a8a2-1a83118ae667")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "EN_Drives" output
-			(at 123.19 107.95 0)
-			(uuid "5abe190b-83f1-40ac-8ab6-592032d2121a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -350,9 +388,9 @@
 				(justify right)
 			)
 		)
-		(pin "above_1" output
+		(pin "cur_sense" output
 			(at 123.19 99.06 0)
-			(uuid "a7effa4c-6085-476c-87e2-cbebf927a234")
+			(uuid "f07f7f56-3eb6-4b4f-b968-64ede5b70ce4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -360,9 +398,49 @@
 				(justify right)
 			)
 		)
-		(pin "cur_sense" output
-			(at 123.19 101.6 0)
-			(uuid "f07f7f56-3eb6-4b4f-b968-64ede5b70ce4")
+		(pin "A0_mux" input
+			(at 123.19 102.87 0)
+			(uuid "539418bd-6a56-4c52-90ab-a25929e4774e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "A1_mux" input
+			(at 123.19 105.41 0)
+			(uuid "bf528edc-efed-4aae-81db-bf18f60e76f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "A2_mux" input
+			(at 123.19 107.95 0)
+			(uuid "fead63b4-edfa-4795-84af-8661a4b22260")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "D_mux" output
+			(at 123.19 110.49 0)
+			(uuid "6a4f1b9d-9a76-467c-a319-c88bb6d220c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "Dr_All_En" output
+			(at 123.19 115.57 0)
+			(uuid "6d57b890-b5cd-4bdb-93eb-774afc28f1e7")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -391,11 +469,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "49a5a11b-8174-445d-b343-1fe5ec8c60de")
 		(property "Sheetname" "H_Bridge"
 			(at 156.21 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -405,6 +485,8 @@
 		)
 		(property "Sheetfile" "HBridge.kicad_sch"
 			(at 156.21 125.0446 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -413,7 +495,7 @@
 			)
 		)
 		(pin "i_sense_+" output
-			(at 156.21 111.76 180)
+			(at 156.21 119.38 180)
 			(uuid "369f0efd-4a21-4bb3-aa06-da5819d47f29")
 			(effects
 				(font
@@ -423,7 +505,7 @@
 			)
 		)
 		(pin "i_sense_-" input
-			(at 156.21 114.3 180)
+			(at 156.21 121.92 180)
 			(uuid "6bda7a6b-ba4d-4b39-8b55-fee5501bcf49")
 			(effects
 				(font
@@ -473,7 +555,7 @@
 			)
 		)
 		(pin "EN_drives" input
-			(at 156.21 107.95 180)
+			(at 156.21 115.57 180)
 			(uuid "9f27ec73-7b42-46f6-b4fc-7e42899cedbb")
 			(effects
 				(font
@@ -502,11 +584,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "dc45a2ff-df18-49a4-81ff-80d10381c9e9")
 		(property "Sheetname" "Pi Pico"
 			(at 121.92 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -516,12 +600,14 @@
 		)
 		(property "Sheetfile" "PiPico.kicad_sch"
 			(at 121.92 84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
-				(hide yes)
 			)
 		)
 		(pin "current_sense" input
@@ -574,16 +660,6 @@
 				(justify left)
 			)
 		)
-		(pin "pre_charge_mcu" output
-			(at 121.92 62.23 180)
-			(uuid "e03e3b99-b2ff-48ae-ba86-6e11b681b401")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "drive_en" output
 			(at 121.92 66.04 180)
 			(uuid "05b77526-35e6-4935-96a9-d9c0359f2be6")
@@ -604,9 +680,39 @@
 				(justify left)
 			)
 		)
-		(pin "above_1" input
-			(at 127 83.82 270)
-			(uuid "7108c26e-5973-422c-9b74-7f16b13f07cf")
+		(pin "A0_mux" output
+			(at 133.35 83.82 270)
+			(uuid "b38f3d7d-db9c-43a2-aa83-bffa085b0e70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "A1_mux" output
+			(at 135.89 83.82 270)
+			(uuid "675aa6d8-3b95-42aa-927d-11e334d3e2ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "A2_mux" output
+			(at 138.43 83.82 270)
+			(uuid "84be5a8b-c578-45a1-9f3f-1974d4b23e9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "D_mux" input
+			(at 140.97 83.82 270)
+			(uuid "647597b7-5ab1-458d-93fd-e2126ad08fde")
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -3,6 +3,8 @@
     "3dviewports": [],
     "design_settings": {
       "defaults": {
+        "apply_defaults_to_fp_barcodes": false,
+        "apply_defaults_to_fp_dimensions": false,
         "apply_defaults_to_fp_fields": false,
         "apply_defaults_to_fp_shapes": false,
         "apply_defaults_to_fp_text": false,
@@ -48,7 +50,23 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.0
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.0,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
         }
       },
       "diff_pair_dimensions": [
@@ -64,7 +82,7 @@
       },
       "rule_severities": {
         "annular_width": "error",
-        "clearance": "error",
+        "clearance": "warning",
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
@@ -77,6 +95,7 @@
         "extra_footprint": "warning",
         "footprint": "error",
         "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_field_mismatch": "warning",
         "footprint_symbol_mismatch": "warning",
         "footprint_type_mismatch": "ignore",
         "hole_clearance": "error",
@@ -94,6 +113,7 @@
         "mirrored_text_on_front_layer": "warning",
         "missing_courtyard": "ignore",
         "missing_footprint": "warning",
+        "missing_tuning_profile": "warning",
         "net_conflict": "warning",
         "nonmirrored_text_on_back_layer": "warning",
         "npth_inside_courtyard": "ignore",
@@ -113,9 +133,12 @@
         "too_many_vias": "error",
         "track_angle": "error",
         "track_dangling": "warning",
+        "track_not_centered_on_via": "ignore",
+        "track_on_post_machined_layer": "error",
         "track_segment_length": "error",
         "track_width": "error",
         "tracks_crossing": "error",
+        "tuning_profile_track_geometries": "ignore",
         "unconnected_items": "error",
         "unresolved_variable": "error",
         "via_dangling": "warning",
@@ -123,21 +146,21 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.1524,
-        "min_connection": 0.0,
-        "min_copper_edge_clearance": 0.5,
+        "min_clearance": 0.15,
+        "min_connection": 0.15,
+        "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.25,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
-        "min_silk_clearance": 0.0,
-        "min_text_height": 0.8,
-        "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.0,
-        "min_via_annular_width": 0.1,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.15,
+        "min_via_annular_width": 0.13,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
@@ -155,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -166,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -177,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -230,22 +256,37 @@
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
+      "bom_rev": "",
       "dist": "",
       "distpn": "",
       "internal_id": "",
       "mfg": "",
-      "mpn": ""
+      "mpn": "",
+      "sch_revision": ""
     },
     "layer_pairs": [],
     "layer_presets": [],
     "viewports": []
   },
   "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
   "cvpcb": {
     "equivalence_files": []
   },
   "erc": {
     "erc_exclusions": [
+      [
+        "lib_symbol_issues|2247900|571500|5973e6cb-7944-46ef-bf85-bc065740d24c|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
       [
         "lib_symbol_issues|609600|1422400|5973e6cb-7944-46ef-bf85-bc065740d24c|00000000-0000-0000-0000-000000000000|||",
         ""
@@ -283,6 +324,10 @@
         ""
       ],
       [
+        "lib_symbol_mismatch|381000|1104900|e106f7e7-7617-4108-8c1b-a45a4d9e4fef|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
+      [
         "lib_symbol_mismatch|673100|584200|7f4d8ea2-8c30-4a29-81e8-951589eda0d7|00000000-0000-0000-0000-000000000000|||",
         ""
       ],
@@ -296,6 +341,10 @@
       ],
       [
         "multiple_net_names|1485900|1498600|5390f25c-45ae-4f67-ba13-4732954f5645|07fc4533-0184-4c0f-8207-0f36b1a080ed|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de",
+        ""
+      ],
+      [
+        "multiple_net_names|1485900|1638300|bab22b12-af7d-48eb-bd89-128dd2547ba1|07fc4533-0184-4c0f-8207-0f36b1a080ed|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de",
         ""
       ],
       [
@@ -335,6 +384,22 @@
         ""
       ],
       [
+        "pin_to_pin|1219200|1409700|520a8124-d5da-42b6-9dab-9383e12aea3b|7736c8ef-da1b-46cf-a7bd-b8b5ec38d5a9|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de",
+        ""
+      ],
+      [
+        "pin_to_pin|1219200|1511300|bf629090-5022-43d3-983b-7486d192c89f|4837c413-c804-45bd-a17a-a9fa43be46f6|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de",
+        ""
+      ],
+      [
+        "pin_to_pin|1282700|1181100|5f15548f-818a-477c-9bb6-7700ecc697d1|0e64bff9-dbeb-4e52-960a-f396b901c248|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9",
+        ""
+      ],
+      [
+        "pin_to_pin|1282700|1333500|d6edf6c3-b227-4f8e-ae6d-3c6c3fd0682f|4761543d-f585-4b90-a9da-6f7bb8adb2ce|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0",
+        ""
+      ],
+      [
         "pin_to_pin|1612900|685800|6045aeba-3538-408e-b9a8-00b11fec8a9a|3bdeab9e-7baa-431f-97b8-547a0fa57675|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
         ""
       ],
@@ -343,7 +408,15 @@
         ""
       ],
       [
+        "pin_to_pin|1625600|685800|23ccbc99-8504-44df-abf2-da6fabe84f99|f9083157-8858-49e4-bffe-27e0fd8d4ac5|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2",
+        ""
+      ],
+      [
         "pin_to_pin|1638300|1231900|d77e110d-3d11-4a2f-adeb-717651577119|e3b9a04c-32c4-4bf2-a2ed-c5fd10f8a4e2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9",
+        ""
+      ],
+      [
+        "pin_to_pin|1689100|1308100|3a11c525-bd0a-40f7-815f-191e9f17d535|1db82c79-785f-4071-8b38-12ec4d362740|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/23f081f2-fcb5-4e72-b320-a9766db11ad0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
         ""
       ],
       [
@@ -356,6 +429,10 @@
       ],
       [
         "pin_to_pin|1993900|787400|f9028869-7627-480a-b3d1-a8c2571c02e6|d6cc6bb4-8531-46be-b4a1-cec10f9df9ac|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
+        ""
+      ],
+      [
+        "pin_to_pin|2006600|584200|c69debf4-774c-4cee-9893-27996a2cdf27|b5aaa2d9-c8f3-47fe-84ca-266990fdf458|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2",
         ""
       ],
       [
@@ -383,7 +460,15 @@
         ""
       ],
       [
+        "pin_to_pin|469900|228600|a9b6b421-e320-44e4-a764-a21fb2a48168|f1bbb9ee-5953-4e4a-a06e-aa158eead1fc|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
+        ""
+      ],
+      [
         "pin_to_pin|469900|355600|e46868fc-1bfc-4159-8308-31f8a24b1a11|1f771184-4f51-4917-9ea6-ca92c3d6c7d1|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
+        ""
+      ],
+      [
+        "pin_to_pin|469900|355600|e46868fc-1bfc-4159-8308-31f8a24b1a11|41ac0806-93a8-465c-88c3-ca3017a9f17d|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
         ""
       ],
       [
@@ -416,6 +501,10 @@
       ],
       [
         "pin_to_pin|800100|1308100|9b38d10b-883b-4c1c-98e7-c6aaaa85c5f9|01f89f0e-65c2-410b-a5c4-e466e887fd78|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
+        ""
+      ],
+      [
+        "pin_to_pin|800100|406400|e82c2a14-2b92-4259-8e26-a0b6d739a61c|c44261a3-f842-49a5-bf32-9a3749105ac2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2",
         ""
       ],
       [
@@ -483,6 +572,18 @@
         ""
       ],
       [
+        "power_pin_not_driven|2006600|635000|dd0c0df7-9061-4067-9515-414cc66dbc55|00000000-0000-0000-0000-000000000000|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|2006600|685800|fd940de9-3d4e-4660-b71f-cbdb29e843d9|00000000-0000-0000-0000-000000000000|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|2006600|736600|3e519b7d-ea25-415c-b38a-6234560a7592|00000000-0000-0000-0000-000000000000|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|",
+        ""
+      ],
+      [
         "power_pin_not_driven|2019300|647700|75689282-4878-4ec1-b9d8-2328f7f17499|00000000-0000-0000-0000-000000000000|||",
         ""
       ],
@@ -508,6 +609,10 @@
       ],
       [
         "power_pin_not_driven|444500|215900|d8fcd43b-c29a-4488-84fa-ad1a08ae5114|00000000-0000-0000-0000-000000000000|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|596900|381000|9c8bd6e2-d76e-486d-9e38-cbc1055c124d|00000000-0000-0000-0000-000000000000|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|/319bc5c0-2dd5-4df3-a34b-9170833ebccd/1fa0373b-ff98-4bf0-acad-d32450f2dcd0/fb203f03-2fdb-4594-bf52-c25ee2cd51c2|",
         ""
       ],
       [
@@ -715,11 +820,14 @@
       "duplicate_sheet_names": "error",
       "endpoint_off_grid": "warning",
       "extra_units": "error",
+      "field_name_whitespace": "warning",
       "footprint_filter": "ignore",
       "footprint_link_issues": "warning",
       "four_way_junction": "ignore",
       "global_label_dangling": "warning",
+      "ground_pin_not_ground": "warning",
       "hier_label_mismatch": "error",
+      "isolated_pin_label": "warning",
       "label_dangling": "error",
       "label_multiple_wires": "warning",
       "lib_symbol_issues": "warning",
@@ -737,11 +845,13 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
       "simulation_model_issue": "ignore",
       "single_global_label": "ignore",
+      "stacked_pin_name": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
       "undefined_netclass": "error",
@@ -774,6 +884,7 @@
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
+        "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
@@ -784,7 +895,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.9
+        "track_width": 0.9,
+        "tuning_profile": ""
       },
       {
         "clearance": 0.2,
@@ -792,7 +904,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5
+        "track_width": 0.5,
+        "tuning_profile": ""
       },
       {
         "clearance": 0.2,
@@ -800,7 +913,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3
+        "track_width": 0.3,
+        "tuning_profile": ""
       },
       {
         "clearance": 0.2,
@@ -808,7 +922,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3
+        "track_width": 0.3,
+        "tuning_profile": ""
       },
       {
         "clearance": 0.2,
@@ -816,7 +931,8 @@
         "pcb_color": "rgb(0, 255, 0)",
         "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3
+        "track_width": 0.3,
+        "tuning_profile": ""
       },
       {
         "clearance": 0.3,
@@ -825,14 +941,15 @@
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
+        "tuning_profile": "",
         "via_diameter": 1.2,
         "via_drill": 0.6
       }
     ],
     "meta": {
-      "version": 4
+      "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
       "/Feedback/in+": [
         "HIGH CURRENT"
@@ -863,9 +980,6 @@
       "3v3 5w": [
         "5W LowV"
       ],
-      "5v 15w": [
-        "15W5V"
-      ],
       "5v 5w": [
         "15W5V",
         "Gate drive"
@@ -873,12 +987,6 @@
       "LV_GND": [
         "15W5V",
         "Gate drive"
-      ],
-      "Net-(C15-Pad2)": [
-        "Gate Sink"
-      ],
-      "Net-(C18-Pad1)": [
-        "Gate Sink"
       ],
       "Net-(D1-Pad1)": [
         "Gate drive"
@@ -891,12 +999,6 @@
       ],
       "Net-(D7-Pad1)": [
         "Gate drive"
-      ],
-      "Net-(J2-Pin_1)": [
-        "HIGH CURRENT"
-      ],
-      "Net-(J2-Pin_2)": [
-        "HIGH CURRENT"
       ],
       "Net-(PS5-+Vout)": [
         "5W LowV"
@@ -919,12 +1021,6 @@
       "Net-(Q3-S)": [
         "HIGH CURRENT"
       ],
-      "Net-(Q4-G)": [
-        "Gate drive"
-      ],
-      "Net-(Q5-G)": [
-        "Gate drive"
-      ],
       "Net-(Q6-D)": [
         "Gate drive"
       ],
@@ -934,25 +1030,10 @@
       "Net-(U1-OUTA)": [
         "Gate drive"
       ],
-      "Net-(U1-OUTB)": [
-        "Gate drive"
-      ],
-      "Net-(U1-VSSB)": [
-        "Gate Sink"
-      ],
-      "Net-(U11-VDDH)": [
+      "Net-(U11-VDRV)": [
         "Gate drive"
       ],
       "Net-(U2-OUTA)": [
-        "Gate drive"
-      ],
-      "Net-(U2-OUTB)": [
-        "Gate drive"
-      ],
-      "Net-(U2-VSSB)": [
-        "Gate Sink"
-      ],
-      "Net-(U5-VDRV)": [
         "Gate drive"
       ]
     },
@@ -974,6 +1055,10 @@
   },
   "schematic": {
     "annotate_start_num": 0,
+    "annotation": {
+      "method": 0,
+      "sort_order": 0
+    },
     "bom_export_filename": "${PROJECTNAME}.csv",
     "bom_fmt_presets": [],
     "bom_fmt_settings": {
@@ -1249,6 +1334,7 @@
       "sort_asc": true,
       "sort_field": "Reference"
     },
+    "bus_aliases": {},
     "connection_grid_size": 50.0,
     "drawing": {
       "dashed_lines_dash_length_ratio": 12.0,
@@ -1256,6 +1342,7 @@
       "default_line_thickness": 6.0,
       "default_text_size": 50.0,
       "field_names": [],
+      "hop_over_size_choice": 0,
       "intersheets_ref_own_page": false,
       "intersheets_ref_prefix": "",
       "intersheets_ref_short": false,
@@ -1279,6 +1366,7 @@
     "net_format_name": "",
     "page_layout_descr_file": "",
     "plot_directory": "",
+    "reuse_designators": true,
     "space_save_all_events": true,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",
@@ -1287,12 +1375,21 @@
     "spice_save_all_dissipations": false,
     "spice_save_all_voltages": false,
     "subpart_first_id": 65,
-    "subpart_id_separator": 0
+    "subpart_id_separator": 0,
+    "top_level_sheets": [
+      {
+        "filename": "120VDC Treadmill Motor Controller.kicad_sch",
+        "name": "120VDC Treadmill Motor Controller",
+        "uuid": "319bc5c0-2dd5-4df3-a34b-9170833ebccd"
+      }
+    ],
+    "used_designators": "",
+    "variants": []
   },
   "sheets": [
     [
       "319bc5c0-2dd5-4df3-a34b-9170833ebccd",
-      "Root"
+      "120VDC Treadmill Motor Controller"
     ],
     [
       "1fa0373b-ff98-4bf0-acad-d32450f2dcd0",
@@ -1319,5 +1416,11 @@
       "PreChargeCircuit"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {},
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": []
+  }
 }
