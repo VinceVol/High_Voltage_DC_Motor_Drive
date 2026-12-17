@@ -2589,6 +2589,18 @@
 		(uuid "59cc6e40-6383-4f01-bb24-61cb40fcaeeb")
 	)
 	(rectangle
+		(start 58.42 20.32)
+		(end 74.93 38.1)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "5e2872e2-2951-4701-a0a4-da9a4f248c97")
+	)
+	(rectangle
 		(start 236.22 92.71)
 		(end 243.84 113.03)
 		(stroke
@@ -2611,6 +2623,18 @@
 			(type none)
 		)
 		(uuid "80bdc84f-14e1-41da-bc82-a3a085c2b889")
+	)
+	(rectangle
+		(start 74.93 20.32)
+		(end 91.44 38.1)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9624d3d8-7dbf-4489-b32c-ff323f19964f")
 	)
 	(rectangle
 		(start 29.21 90.17)
@@ -2637,7 +2661,7 @@
 		(uuid "cedc528a-c2ae-4b74-b60a-4a4fb5e81964")
 	)
 	(rectangle
-		(start 30.48 12.7)
+		(start 12.7 12.7)
 		(end 102.87 45.72)
 		(stroke
 			(width 0)
@@ -2672,7 +2696,7 @@
 	)
 	(text "Low side fets share a power supply"
 		(exclude_from_sim no)
-		(at 50.292 14.732 0)
+		(at 31.242 14.732 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2741,6 +2765,16 @@
 			)
 		)
 		(uuid "cfa519c5-b18f-49d0-b408-f5a27125402e")
+	)
+	(text "Left | Right"
+		(exclude_from_sim no)
+		(at 75.692 18.796 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "d135f072-1de1-46d3-91d9-3150ae40447e")
 	)
 	(text "RC Input Filter"
 		(exclude_from_sim no)
@@ -2889,6 +2923,12 @@
 		(uuid "267a444d-885b-4f7b-9ce3-32dd73fafdb6")
 	)
 	(junction
+		(at 80.01 25.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "270dc488-eed8-4c7d-bf9f-8fa7748585d1")
+	)
+	(junction
 		(at 101.6 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2899,6 +2939,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2cc5de49-4b57-4f90-933f-189fc77dc0f1")
+	)
+	(junction
+		(at 87.63 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2dedb9e8-6885-4f44-8653-a08212e1050e")
 	)
 	(junction
 		(at 43.18 63.5)
@@ -2931,7 +2977,7 @@
 		(uuid "379428bd-ce1c-4a28-9e42-943a5be91437")
 	)
 	(junction
-		(at 83.82 35.56)
+		(at 64.77 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3b4ea61e-d09e-4273-bd5d-83508fe65162")
@@ -2967,7 +3013,7 @@
 		(uuid "49f42f0e-3ecc-4dec-a56a-109096b180d5")
 	)
 	(junction
-		(at 91.44 25.4)
+		(at 72.39 25.4)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "56bf36b7-aa0a-4393-ba0d-1725c9b84016")
@@ -3087,6 +3133,12 @@
 		(uuid "7b6b1ed3-0065-48c1-93ee-367634dca590")
 	)
 	(junction
+		(at 87.63 25.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7c3a2d23-c72d-4c18-84e5-beb71e475709")
+	)
+	(junction
 		(at 180.34 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3171,6 +3223,12 @@
 		(uuid "9390902e-be5f-4fa4-b83b-1fccc0e29fb7")
 	)
 	(junction
+		(at 80.01 35.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "98fe6484-7455-4a53-af4b-d08b16740c87")
+	)
+	(junction
 		(at 161.29 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3207,7 +3265,7 @@
 		(uuid "b1acc474-aa5d-469c-ac4c-64840401c94e")
 	)
 	(junction
-		(at 91.44 35.56)
+		(at 72.39 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b4c03c61-946e-4220-b8e4-a60ac892b373")
@@ -3219,7 +3277,7 @@
 		(uuid "b9ce2a61-b647-4d13-98a5-9c3102216549")
 	)
 	(junction
-		(at 83.82 25.4)
+		(at 64.77 25.4)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b9ecf699-9ef0-498f-bf15-466f4214f303")
@@ -3372,7 +3430,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 25.4) (xy 95.25 25.4)
+			(xy 72.39 25.4) (xy 80.01 25.4)
 		)
 		(stroke
 			(width 0)
@@ -3409,6 +3467,16 @@
 			(type default)
 		)
 		(uuid "025e373e-8529-438c-9197-9852843f9a2a")
+	)
+	(wire
+		(pts
+			(xy 80.01 25.4) (xy 80.01 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02ada75d-f971-4bf9-a3ab-0e6788edad31")
 	)
 	(wire
 		(pts
@@ -3522,7 +3590,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 35.56) (xy 43.18 35.56)
+			(xy 21.59 35.56) (xy 24.13 35.56)
 		)
 		(stroke
 			(width 0)
@@ -3542,7 +3610,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 26.67) (xy 91.44 25.4)
+			(xy 72.39 26.67) (xy 72.39 25.4)
 		)
 		(stroke
 			(width 0)
@@ -3722,7 +3790,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 35.56) (xy 95.25 35.56)
+			(xy 72.39 35.56) (xy 80.01 35.56)
 		)
 		(stroke
 			(width 0)
@@ -3832,7 +3900,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 35.56) (xy 83.82 35.56)
+			(xy 59.69 35.56) (xy 64.77 35.56)
 		)
 		(stroke
 			(width 0)
@@ -4142,7 +4210,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 34.29) (xy 83.82 35.56)
+			(xy 64.77 34.29) (xy 64.77 35.56)
 		)
 		(stroke
 			(width 0)
@@ -4472,6 +4540,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 25.4) (xy 90.17 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "585dfd2d-f6ea-42ba-a385-8b53d9c06aea")
+	)
+	(wire
+		(pts
 			(xy 196.85 119.38) (xy 196.85 129.54)
 		)
 		(stroke
@@ -4592,7 +4670,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 26.67) (xy 83.82 25.4)
+			(xy 64.77 26.67) (xy 64.77 25.4)
 		)
 		(stroke
 			(width 0)
@@ -4612,7 +4690,7 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 25.4) (xy 43.18 25.4)
+			(xy 21.59 25.4) (xy 24.13 25.4)
 		)
 		(stroke
 			(width 0)
@@ -4789,6 +4867,16 @@
 			(type default)
 		)
 		(uuid "6d769bc7-665b-4284-9cb4-9f46bbe51cec")
+	)
+	(wire
+		(pts
+			(xy 87.63 25.4) (xy 87.63 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d802505-0fad-4060-bfff-3094d65e9530")
 	)
 	(wire
 		(pts
@@ -5122,7 +5210,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 35.56) (xy 91.44 35.56)
+			(xy 64.77 35.56) (xy 72.39 35.56)
 		)
 		(stroke
 			(width 0)
@@ -5412,6 +5500,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 35.56) (xy 90.17 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4a30c84-eb77-44b1-9a70-26c24aeed671")
+	)
+	(wire
+		(pts
 			(xy 199.39 109.22) (xy 193.04 109.22)
 		)
 		(stroke
@@ -5459,6 +5557,16 @@
 			(type default)
 		)
 		(uuid "a832960e-f728-435e-b08e-4f88f16be197")
+	)
+	(wire
+		(pts
+			(xy 80.01 25.4) (xy 87.63 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8744b56-8a74-48c1-a852-cae0fd9b7c79")
 	)
 	(wire
 		(pts
@@ -5592,7 +5700,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 25.4) (xy 91.44 25.4)
+			(xy 64.77 25.4) (xy 72.39 25.4)
 		)
 		(stroke
 			(width 0)
@@ -5712,6 +5820,16 @@
 	)
 	(wire
 		(pts
+			(xy 80.01 35.56) (xy 87.63 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be7ab8e5-5f1c-4ca9-a798-c36e6ccce85e")
+	)
+	(wire
+		(pts
 			(xy 240.03 91.44) (xy 240.03 99.06)
 		)
 		(stroke
@@ -5759,6 +5877,16 @@
 			(type default)
 		)
 		(uuid "c55eaeca-3065-4012-ba83-ccef90160652")
+	)
+	(wire
+		(pts
+			(xy 87.63 34.29) (xy 87.63 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5e1ea7a-13a1-4b81-9a1e-a327d0739da3")
 	)
 	(wire
 		(pts
@@ -5912,7 +6040,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 34.29) (xy 91.44 35.56)
+			(xy 72.39 34.29) (xy 72.39 35.56)
 		)
 		(stroke
 			(width 0)
@@ -6122,7 +6250,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 25.4) (xy 83.82 25.4)
+			(xy 59.69 25.4) (xy 64.77 25.4)
 		)
 		(stroke
 			(width 0)
@@ -6279,6 +6407,16 @@
 			(type default)
 		)
 		(uuid "f0cb9e9d-77f9-479b-8a9a-1ae141ed58ff")
+	)
+	(wire
+		(pts
+			(xy 80.01 34.29) (xy 80.01 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1ad609c-98ab-400e-ab6d-4d6a1815afa3")
 	)
 	(wire
 		(pts
@@ -6481,7 +6619,7 @@
 		(uuid "3e2db892-eed3-49ad-947d-b4bca1b6bd81")
 	)
 	(label "ls_ps_+"
-		(at 95.25 25.4 0)
+		(at 90.17 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6581,7 +6719,7 @@
 		(uuid "8a5c07c0-e53f-47e6-84e1-bb17ad604767")
 	)
 	(label "ls_ps_-"
-		(at 95.25 35.56 0)
+		(at 90.17 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6680,7 +6818,7 @@
 	)
 	(global_label "5v 5w"
 		(shape input)
-		(at 40.64 25.4 180)
+		(at 21.59 25.4 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6690,7 +6828,7 @@
 		)
 		(uuid "3a701436-5c55-4b57-903c-8fabcb77af24")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 31.9701 25.4 0)
+			(at 12.9201 25.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7031,7 +7169,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 87.63 25.4 0)
+		(at 68.58 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7040,7 +7178,7 @@
 		)
 		(uuid "326e3a75-04ec-46eb-b3f1-4f1f4bb46a1f")
 		(property "Netclass" "1W 15V"
-			(at 83.058 21.336 0)
+			(at 64.008 21.336 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7052,7 +7190,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at -121.92 -49.53 0)
+			(at -140.97 -49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9092,7 +9230,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 40.64 35.56 270)
+		(at 21.59 35.56 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9102,7 +9240,7 @@
 		(dnp no)
 		(uuid "20a37fba-02f7-4024-a029-caddc201517f")
 		(property "Reference" "#PWR014"
-			(at 34.29 35.56 0)
+			(at 15.24 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9113,7 +9251,7 @@
 			)
 		)
 		(property "Value" "LV_GND"
-			(at 39.116 38.354 90)
+			(at 20.066 38.354 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9123,7 +9261,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 35.56 0)
+			(at 21.59 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9134,7 +9272,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 35.56 0)
+			(at 21.59 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9145,7 +9283,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 40.64 35.56 0)
+			(at 21.59 35.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10119,7 +10257,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 91.44 30.48 0)
+		(at 72.39 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10129,7 +10267,7 @@
 		(dnp no)
 		(uuid "4d03ffae-d47f-4b08-a7d5-4d189daaf0ab")
 		(property "Reference" "C40"
-			(at 86.868 28.194 0)
+			(at 67.818 28.194 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10140,7 +10278,7 @@
 			)
 		)
 		(property "Value" "0.1u"
-			(at 86.868 32.512 0)
+			(at 67.818 32.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10151,7 +10289,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
-			(at 92.4052 34.29 0)
+			(at 73.3552 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10162,7 +10300,7 @@
 			)
 		)
 		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
-			(at 91.44 30.48 0)
+			(at 72.39 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10173,7 +10311,7 @@
 			)
 		)
 		(property "Description" "CL05B104KA5NNNC"
-			(at 91.44 30.48 0)
+			(at 72.39 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10576,7 +10714,7 @@
 	)
 	(symbol
 		(lib_id "Treadmill_Comp:NXJ1S0505TMC-R7")
-		(at 60.96 30.48 0)
+		(at 41.91 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10587,7 +10725,7 @@
 		(fields_autoplaced yes)
 		(uuid "529314e6-e1e3-48bd-9380-5366301f7341")
 		(property "Reference" "PS6"
-			(at 60.96 17.78 0)
+			(at 41.91 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10597,7 +10735,7 @@
 			)
 		)
 		(property "Value" "NXJ1S0505TMC-R7"
-			(at 60.96 20.32 0)
+			(at 41.91 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10607,7 +10745,7 @@
 			)
 		)
 		(property "Footprint" "Treadmill_Feet:CONV_NXJ1S0505TMC-R7"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10619,7 +10757,7 @@
 			)
 		)
 		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/NXJ1S0505TMC-R7_Murata.pdf"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10631,7 +10769,7 @@
 			)
 		)
 		(property "Description" "Isolated 1W single-output SM DC-DC, 5Vin/5Vout, 4.2kVDC isolation"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10643,7 +10781,7 @@
 			)
 		)
 		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/NXJ1S0505TMC-R7_Murata.pdf"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10655,7 +10793,7 @@
 			)
 		)
 		(property "MANUFACTURER" "Murata"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10667,7 +10805,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "4.19mm"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10679,7 +10817,7 @@
 			)
 		)
 		(property "MPN" "NXJ1S0505TMC-R7"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10691,7 +10829,7 @@
 			)
 		)
 		(property "SOURCE_URL" "https://www.snapeda.com/parts/NXJ1S0505TMC-R7/Murata/view-part/"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10703,7 +10841,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10715,7 +10853,7 @@
 			)
 		)
 		(property "UNIT" "mm"
-			(at 60.96 30.48 0)
+			(at 41.91 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13623,6 +13761,87 @@
 	)
 	(symbol
 		(lib_id "Device:C")
+		(at 87.63 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f66c123-44d2-4ea8-8e70-fcfbc5a30304")
+		(property "Reference" "C41"
+			(at 83.058 28.194 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 83.058 32.512 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 88.5952 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/729/CL05B104KA5NNNC_Spec.pdf"
+			(at 87.63 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CL05B104KA5NNNC"
+			(at 87.63 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b10fd19-c3bd-4f8b-81cb-7eb0a5ac7752")
+		)
+		(pin "2"
+			(uuid "a4201ca9-5ef3-4653-b1ed-c3a624336653")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
 		(at 180.34 146.05 0)
 		(mirror y)
 		(unit 1)
@@ -15645,7 +15864,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 83.82 30.48 0)
+		(at 64.77 30.48 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -15656,7 +15875,7 @@
 		(dnp no)
 		(uuid "d732c8e7-284e-4dbd-a3f8-9ca296fe4772")
 		(property "Reference" "C25"
-			(at 83.566 28.448 0)
+			(at 64.516 28.448 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15667,7 +15886,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 83.312 32.512 0)
+			(at 64.262 32.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15678,7 +15897,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 82.8548 34.29 0)
+			(at 63.8048 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15689,7 +15908,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 30.48 0)
+			(at 64.77 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15700,7 +15919,7 @@
 			)
 		)
 		(property "Description" "C_in"
-			(at 83.82 30.48 0)
+			(at 64.77 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16428,6 +16647,88 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
 					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 80.01 30.48 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eb2de9b2-7c5d-4a48-a251-8058eca465f2")
+		(property "Reference" "C33"
+			(at 79.756 28.448 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1u"
+			(at 79.502 32.512 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 79.0448 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "C_in"
+			(at 80.01 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1466da68-3a49-4fed-a559-55775ca2128d")
+		)
+		(pin "1"
+			(uuid "1cb55486-544d-4f06-8b39-7c341aa92b0c")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/49a5a11b-8174-445d-b343-1fe5ec8c60de"
+					(reference "C33")
 					(unit 1)
 				)
 			)

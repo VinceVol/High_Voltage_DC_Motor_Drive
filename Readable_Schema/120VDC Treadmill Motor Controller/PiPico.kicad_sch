@@ -221,6 +221,228 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:Conn_01x03_Pin"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03_Pin"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_Pin_1_1"
+				(rectangle
+					(start 0.8636 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 2.54) (xy 0.8636 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 0.8636 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 0.8636 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
@@ -2717,6 +2939,19 @@
 		(uuid "98957953-5459-424e-804c-c00d7da08ff7")
 	)
 	(rectangle
+		(start 95.25 71.12)
+		(end 113.03 81.28)
+		(stroke
+			(width 0)
+			(type dash)
+			(color 255 0 255 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c1bbf421-3408-4aa4-b217-da818f931ab4")
+	)
+	(rectangle
 		(start 243.84 85.09)
 		(end 257.81 102.87)
 		(stroke
@@ -2866,6 +3101,18 @@
 		)
 		(uuid "e81f702e-6f58-45f7-a84a-60874d63d204")
 	)
+	(text "PI Pico Dbg Probe"
+		(exclude_from_sim no)
+		(at 112.522 69.342 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 0 255 1)
+			)
+			(justify right)
+		)
+		(uuid "f297eef7-6825-4f22-ba70-32ee45cffc72")
+	)
 	(text "I2C1"
 		(exclude_from_sim no)
 		(at 250.444 76.708 0)
@@ -2952,20 +3199,12 @@
 		(uuid "0b75751f-df58-483b-aa1e-875d030c8354")
 	)
 	(no_connect
-		(at 163.83 87.63)
-		(uuid "0bd37674-7276-4dd4-b481-dedfdc5ec518")
-	)
-	(no_connect
 		(at 163.83 100.33)
 		(uuid "0ca27f8a-a229-4bd4-8aea-894997482334")
 	)
 	(no_connect
 		(at 118.11 80.01)
 		(uuid "10573d8c-34b1-4cd6-b8ea-3b639fc82022")
-	)
-	(no_connect
-		(at 163.83 90.17)
-		(uuid "244edea1-4681-4b3e-b96d-61d22a375a61")
 	)
 	(no_connect
 		(at 255.27 95.25)
@@ -3067,6 +3306,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 80.01) (xy 105.41 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cc782bd-c495-4e7e-95dc-6485e53fa335")
+	)
+	(wire
+		(pts
 			(xy 231.14 85.09) (xy 232.41 85.09)
 		)
 		(stroke
@@ -3074,6 +3323,16 @@
 			(type default)
 		)
 		(uuid "0f0f20a6-84b5-4e07-a32a-a03696f80714")
+	)
+	(wire
+		(pts
+			(xy 118.11 87.63) (xy 111.76 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12cec8be-91a2-4f68-994a-6b0d8e726afe")
 	)
 	(wire
 		(pts
@@ -3207,16 +3466,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 87.63) (xy 118.11 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "356b1217-34c4-468c-92ea-29050cea2639")
-	)
-	(wire
-		(pts
 			(xy 163.83 115.57) (xy 189.23 115.57)
 		)
 		(stroke
@@ -3264,6 +3513,16 @@
 			(type default)
 		)
 		(uuid "406916fe-2b7b-4df1-9a2c-b66ac5d7a28d")
+	)
+	(wire
+		(pts
+			(xy 166.37 87.63) (xy 163.83 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44cd65f0-9b35-42a7-9124-756dabc14610")
 	)
 	(wire
 		(pts
@@ -3404,16 +3663,6 @@
 			(type default)
 		)
 		(uuid "7c79fbbe-f726-4750-80c1-4efd8388099e")
-	)
-	(wire
-		(pts
-			(xy 115.57 85.09) (xy 118.11 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cb58397-1df2-4d69-a58d-b72aad98ef68")
 	)
 	(wire
 		(pts
@@ -3607,6 +3856,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 82.55) (xy 109.22 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9ce47d9-5053-4f56-9d16-b32ca08b0d0c")
+	)
+	(wire
+		(pts
 			(xy 57.15 101.6) (xy 59.69 101.6)
 		)
 		(stroke
@@ -3687,6 +3946,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 85.09) (xy 114.3 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dee90eae-2043-4f1a-951b-a63e9efce780")
+	)
+	(wire
+		(pts
 			(xy 163.83 113.03) (xy 168.91 113.03)
 		)
 		(stroke
@@ -3697,6 +3966,26 @@
 	)
 	(wire
 		(pts
+			(xy 111.76 87.63) (xy 111.76 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8f72639-7d3b-43d8-8e31-84db8697fb5b")
+	)
+	(wire
+		(pts
+			(xy 166.37 90.17) (xy 163.83 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e95a724b-2843-4104-b95a-691bc13d729c")
+	)
+	(wire
+		(pts
 			(xy 71.12 100.33) (xy 71.12 99.06)
 		)
 		(stroke
@@ -3704,6 +3993,16 @@
 			(type default)
 		)
 		(uuid "ec971b36-be31-4032-8111-41080b1a8162")
+	)
+	(wire
+		(pts
+			(xy 118.11 85.09) (xy 114.3 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f051d44e-a24c-4edb-a992-438eaa829cb0")
 	)
 	(wire
 		(pts
@@ -3737,6 +4036,16 @@
 	)
 	(wire
 		(pts
+			(xy 114.3 74.93) (xy 105.41 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb91cb63-d15d-4a01-bfd0-8b5c7e199938")
+	)
+	(wire
+		(pts
 			(xy 163.83 92.71) (xy 195.58 92.71)
 		)
 		(stroke
@@ -3744,6 +4053,16 @@
 			(type default)
 		)
 		(uuid "fd5f9de8-41e0-4f7a-8bed-184eb235e096")
+	)
+	(wire
+		(pts
+			(xy 105.41 77.47) (xy 111.76 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdd45e12-79cc-4a26-938f-3129ba10dc22")
 	)
 	(wire
 		(pts
@@ -3776,14 +4095,14 @@
 		(uuid "29db6006-81fc-4b36-ad39-f4675f121ad1")
 	)
 	(label "Mesa_Dir"
-		(at 115.57 85.09 180)
+		(at 166.37 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "57d466c2-7ab7-4716-a253-6f78f080c139")
+		(uuid "8d42dfae-a717-45f6-b1fc-d211625a56e8")
 	)
 	(label "e_stp_out"
 		(at 115.57 107.95 180)
@@ -3925,6 +4244,17 @@
 			)
 		)
 	)
+	(hierarchical_label "drive_en"
+		(shape output)
+		(at 166.37 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "171f2278-ada4-48a0-930b-433076c8d55d")
+	)
 	(hierarchical_label "A2_mux"
 		(shape output)
 		(at 115.57 115.57 180)
@@ -4013,17 +4343,6 @@
 		)
 		(uuid "915192de-6af4-4ced-9fd8-dac1ffaaccd7")
 	)
-	(hierarchical_label "drive_en"
-		(shape output)
-		(at 115.57 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b5072e9f-d41a-457a-9580-6c9cf7523511")
-	)
 	(hierarchical_label "D_mux"
 		(shape input)
 		(at 168.91 118.11 0)
@@ -4053,7 +4372,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "014b6fb0-759f-433c-8c59-7a1e5b621914")
@@ -4100,6 +4419,17 @@
 			)
 		)
 		(property "Description" "https://www.jst.com/wp-content/uploads/2025/06/eSR_SZ.pdf"
+			(at 237.49 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "I2C" "I2C"
 			(at 237.49 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4162,7 +4492,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 197.358 105.41 90)
 			(hide yes)
 			(show_name no)
@@ -4550,7 +4880,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 202.438 86.36 90)
 			(hide yes)
 			(show_name no)
@@ -4874,6 +5204,90 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 100.33 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "408730db-4f2d-4378-a141-4d162a080f59")
+		(property "Reference" "J1"
+			(at 100.965 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DBG_UART"
+			(at 100.965 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 100.33 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 100.33 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "218d7e55-eb62-450b-984e-c249a5c0ccff")
+		)
+		(pin "1"
+			(uuid "610708e7-0ca8-4635-ad2b-b85ff96d56a9")
+		)
+		(pin "3"
+			(uuid "887cbe40-2583-44bb-a947-35fed442efeb")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 140.97 138.43 0)
 		(unit 1)
@@ -5026,6 +5440,85 @@
 			(project "120VDC Treadmill Motor Controller"
 				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
 					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 109.22 82.55 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "51b0fc99-3046-4c6d-9ca3-530ba805d574")
+		(property "Reference" "#PWR029"
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LV_GND"
+			(at 106.68 83.8199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 109.22 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c73c7fe0-2328-4a51-a117-98d90154e356")
+		)
+		(instances
+			(project "120VDC Treadmill Motor Controller"
+				(path "/319bc5c0-2dd5-4df3-a34b-9170833ebccd/dc45a2ff-df18-49a4-81ff-80d10381c9e9"
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -5385,7 +5878,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 200.152 111.76 90)
 			(hide yes)
 			(show_name no)
@@ -5464,7 +5957,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 197.358 86.36 90)
 			(hide yes)
 			(show_name no)
@@ -5635,7 +6128,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 197.358 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -5715,7 +6208,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
 			(at 200.152 121.92 90)
 			(hide yes)
 			(show_name no)
