@@ -5213,7 +5213,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "408730db-4f2d-4378-a141-4d162a080f59")
 		(property "Reference" "J1"
 			(at 100.965 69.85 0)
@@ -5226,8 +5225,9 @@
 				)
 			)
 		)
-		(property "Value" "DBG_UART"
+		(property "Value" "OSTVN03A150"
 			(at 100.965 72.39 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5261,6 +5261,16 @@
 		(property "Description" "Generic connector, single row, 01x03, script generated"
 			(at 100.33 77.47 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "name" "DBG_UART"
+			(at 102.108 72.136 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5624,7 +5634,7 @@
 				)
 			)
 		)
-		(property "Value" "TB0011-350-03BE"
+		(property "Value" "OSTVN03A150"
 			(at 52.07 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5635,7 +5645,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-03BE"
+		(property "Footprint" "Treadmill_Feet:CONN3_OSTVN03A150_OST"
 			(at 52.07 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -6577,7 +6587,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TB0011-350-04BE"
+		(property "Value" "OSTVN04A150"
 			(at 240.03 105.4099 0)
 			(hide yes)
 			(show_name no)
@@ -6589,7 +6599,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-04BE"
+		(property "Footprint" "Treadmill_Feet:CONN_OSTVN04A150_OST"
 			(at 237.49 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6600,7 +6610,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.sameskydevices.com/product/resource/tb0011-350.pdf"
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1123/OSTVNXXA150.pdf"
 			(at 237.49 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6611,7 +6621,7 @@
 				)
 			)
 		)
-		(property "Description" "4 Position Wire to Board Terminal Block Horizontal with Board 0.138\" (3.50mm) Through Hole"
+		(property "Description" "4 Position Wire to Board Terminal Block Horizontal with Board 0.100\" (2.54mm) Through Hole"
 			(at 237.49 102.87 0)
 			(hide yes)
 			(show_name no)

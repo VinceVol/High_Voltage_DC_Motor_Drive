@@ -1383,7 +1383,7 @@
         "uuid": "319bc5c0-2dd5-4df3-a34b-9170833ebccd"
       }
     ],
-    "used_designators": "#PWR29,C22,C33,C41,C72-77,J1,PS3,R81-85",
+    "used_designators": "#PWR29,#PWR36,C22,C33,C36,C41,C72-77,J1,PS3,R81-85",
     "variants": []
   },
   "sheets": [

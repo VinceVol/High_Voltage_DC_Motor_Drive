@@ -6695,7 +6695,7 @@
 				)
 			)
 		)
-		(property "Value" "TB0011-350-03BE"
+		(property "Value" "OSTVN03A150"
 			(at 24.13 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -6706,7 +6706,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Treadmill_Feet:SAMESKY_TB0011-350-03BE"
+		(property "Footprint" "Treadmill_Feet:CONN3_OSTVN03A150_OST"
 			(at 17.78 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -6779,7 +6779,7 @@
 				)
 			)
 		)
-		(property "Value" "FanA"
+		(property "Value" "Fans"
 			(at 103.505 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8674,6 +8674,7 @@
 		(uuid "7d53b189-2de0-4d58-bc73-cea406efbcb4")
 		(property "Reference" "J4"
 			(at 103.378 71.374 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8878,6 +8879,17 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "show" "3v3"
+			(at 115.57 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "4"
