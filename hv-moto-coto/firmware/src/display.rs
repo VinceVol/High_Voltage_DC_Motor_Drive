@@ -196,7 +196,7 @@ pub async fn enter_main_screen<'a, DI>(
                     //IF the motor is in manual mode the setpoing is set within this loop
                     ButtonSignal::GoRight => match current_mode {
                         MotorMode::Manual => {
-                            if last_rpm_stpt < 0 && last_rpm_stpt + 50 > 0 {
+                            if last_rpm_stpt <= 0 && last_rpm_stpt + 50 > 0 {
                                 DIR_REQ_SIG.signal(crate::pwm::Direction::Forward);
                             }
                             last_rpm_stpt += 50;
@@ -208,7 +208,7 @@ pub async fn enter_main_screen<'a, DI>(
                     },
                     ButtonSignal::GoLeft => match current_mode {
                         MotorMode::Manual => {
-                            if last_rpm_stpt > 0 && last_rpm_stpt - 50 < 0 {
+                            if last_rpm_stpt >= 0 && last_rpm_stpt - 50 < 0 {
                                 DIR_REQ_SIG.signal(crate::pwm::Direction::Reverse);
                             }
                             last_rpm_stpt -= 50;

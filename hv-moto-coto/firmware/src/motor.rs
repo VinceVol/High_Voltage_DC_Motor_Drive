@@ -1,6 +1,5 @@
 //Thinking this represents the motor struct and task runner overall. ~big brain ish portion of the firware that decides overall what the motor is doing// I think this should include the PID bits but I haven't fully decided on the best way to structure this
 
-use core_logic::interpolation::interpolate;
 use embassy_futures::select;
 use embassy_rp::{
     flash::{Async, Flash},
@@ -24,9 +23,9 @@ pub async fn run_motor(
 ) {
     //Setup PID components
     // direction
-    let dir_watch = DIR_WATCH.sender();
-    let mut dir_stpt: Direction = Direction::Forward;
-    dir_watch.send(dir_stpt); //default to forward
+    let dir_watch = DIR_WATCH.sender(); //DIR_WATCH talks directly to the pwm task to tell it which dir to drive in
+    let mut dir_stpt: Direction = Direction::Forward; // We default to forward
+    dir_watch.send(dir_stpt); //
 
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
@@ -50,12 +49,10 @@ pub async fn run_motor(
     //AUTOTUNE
     //load up the flash saved autotune parameters
     let mut mot_en = true; //Watch the motor enabled signal as autotune may need to own the pwm
-    let mut feed_forward = 0; //The lowest rpm we should output, based on the lookup table
 
     //Load the parameters into the current/speed pid helper struct
     let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
     let mut speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
-    let (floor_rpm, floor_pwm) = ControllerConfig::load_floor_table(flash_mut).await;
 
     loop {
         //check to make sure the autotune doesn't need the pwm signal
@@ -78,9 +75,6 @@ pub async fn run_motor(
         //incoming data depends on auto or manual mode
         if let Some(new_rpm_set) = rpm_stpnt_watch.try_get() {
             rpm_stpt = new_rpm_set;
-
-            //Feed Forward update based on autotune interpolation
-            feed_forward = interpolate::<u16, i32, 24>(&floor_rpm, &floor_pwm, rpm_stpt);
 
             // TODO -- FIX AUTOTUNE-----------------------------------------------
             //Update P and I components of motor_pid based on autotune interpolation
