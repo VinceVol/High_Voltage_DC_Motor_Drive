@@ -1,0 +1,3 @@
+cargo:rustc-link-search=/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/rp-pac-54c02103b55d9945/out
+cargo:rerun-if-changed=device.x
+cargo:rerun-if-changed=build.rs

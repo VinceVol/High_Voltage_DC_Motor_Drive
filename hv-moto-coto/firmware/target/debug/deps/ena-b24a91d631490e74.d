@@ -1,0 +1,11 @@
+/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/debug/deps/ena-b24a91d631490e74.d: /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/lib.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/snapshot_vec.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/undo_log.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/mod.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/backing_vec.rs
+
+/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/debug/deps/libena-b24a91d631490e74.rlib: /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/lib.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/snapshot_vec.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/undo_log.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/mod.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/backing_vec.rs
+
+/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/debug/deps/libena-b24a91d631490e74.rmeta: /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/lib.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/snapshot_vec.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/undo_log.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/mod.rs /home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/backing_vec.rs
+
+/home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/lib.rs:
+/home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/snapshot_vec.rs:
+/home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/undo_log.rs:
+/home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/mod.rs:
+/home/vvolpone/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ena-0.14.4/src/unify/backing_vec.rs:

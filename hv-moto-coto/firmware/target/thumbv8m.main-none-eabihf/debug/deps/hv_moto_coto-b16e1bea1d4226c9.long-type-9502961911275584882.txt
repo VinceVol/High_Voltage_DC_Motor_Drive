@@ -1,0 +1,1 @@
+MenuBuilder<&str, Programmed, embedded_layout::object_chain::Chain<MenuItem<&str, MenuOptions, MenuOptions, true>>, MenuOptions, StaticPosition, embedded_menu::selection_indicator::style::Line, BinaryColor>

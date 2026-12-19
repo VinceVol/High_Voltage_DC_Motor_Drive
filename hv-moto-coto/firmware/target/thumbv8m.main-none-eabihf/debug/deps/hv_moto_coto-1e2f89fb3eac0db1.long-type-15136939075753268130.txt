@@ -1,0 +1,1 @@
+Select3<impl Future<Output = ()> + Send + Sync + '_, impl Future<Output = ()> + Send + Sync + '_, impl Future<Output = ()> + Send + Sync + '_>

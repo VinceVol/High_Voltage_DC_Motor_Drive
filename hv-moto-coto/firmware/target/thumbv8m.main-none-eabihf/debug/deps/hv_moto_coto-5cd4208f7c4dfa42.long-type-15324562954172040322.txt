@@ -1,0 +1,1 @@
+Ssd1306<I2CInterface<embassy_embedded_hal::shared_bus::asynch::i2c::I2cDevice<'_, CriticalSectionRawMutex, embassy_rp::i2c::I2c<'static, I2C1, embassy_rp::i2c::Async>>>, DisplaySize128x64, BufferedGraphicsMode<DisplaySize128x64>>

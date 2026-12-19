@@ -1,0 +1,1 @@
+Ssd1306Async<I2CDisplayInterface, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>

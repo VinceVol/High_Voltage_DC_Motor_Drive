@@ -1,0 +1,3 @@
+cargo:rustc-link-search=/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/core_logic/target/debug/build/defmt-463c2e28e89a1dbb/out
+cargo:rustc-check-cfg=cfg(c_variadic)
+cargo:rustc-check-cfg=cfg(no_cas)

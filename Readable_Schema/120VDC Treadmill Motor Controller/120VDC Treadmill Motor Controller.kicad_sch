@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "319bc5c0-2dd5-4df3-a34b-9170833ebccd")
 	(paper "A4")
 	(lib_symbols)
@@ -268,11 +268,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "1fa0373b-ff98-4bf0-acad-d32450f2dcd0")
 		(property "Sheetname" "Power"
 			(at 87.63 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -282,6 +284,8 @@
 		)
 		(property "Sheetfile" "Power.kicad_sch"
 			(at 87.63 72.9746 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -329,11 +333,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "23f081f2-fcb5-4e72-b320-a9766db11ad0")
 		(property "Sheetname" "Feedback"
 			(at 112.776 95.758 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -343,6 +349,8 @@
 		)
 		(property "Sheetfile" "Feeback.kicad_sch"
 			(at 104.14 116.1546 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -451,11 +459,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "49a5a11b-8174-445d-b343-1fe5ec8c60de")
 		(property "Sheetname" "H_Bridge"
 			(at 156.21 93.2684 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -465,6 +475,8 @@
 		)
 		(property "Sheetfile" "HBridge.kicad_sch"
 			(at 156.21 125.0446 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -563,11 +575,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "dc45a2ff-df18-49a4-81ff-80d10381c9e9")
 		(property "Sheetname" "Pi Pico"
 			(at 121.92 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -577,6 +591,8 @@
 		)
 		(property "Sheetfile" "PiPico.kicad_sch"
 			(at 121.92 84.4046 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)

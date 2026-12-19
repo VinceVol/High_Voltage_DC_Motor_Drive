@@ -1,0 +1,1 @@
+impl Future<Output = core::result::Result<bool, modulino::Error<I2cDeviceError<embassy_rp::i2c::Error>>>>

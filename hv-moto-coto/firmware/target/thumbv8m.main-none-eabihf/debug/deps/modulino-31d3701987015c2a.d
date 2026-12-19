@@ -1,0 +1,26 @@
+/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/deps/modulino-31d3701987015c2a.d: /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/lib.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buttons.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buzzer.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/color.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/distance.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/error.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/hub.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/i2c_device.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/joystick.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/knob.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/latch_relay.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/led_matrix.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/light.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/motors.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/movement.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/opto_relay.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pixels.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pressure.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/thermo.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/vibro.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_i2c_device.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_knob.rs
+
+/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/deps/libmodulino-31d3701987015c2a.rmeta: /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/lib.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buttons.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buzzer.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/color.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/distance.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/error.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/hub.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/i2c_device.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/joystick.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/knob.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/latch_relay.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/led_matrix.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/light.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/motors.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/movement.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/opto_relay.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pixels.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pressure.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/thermo.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/vibro.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_i2c_device.rs /home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_knob.rs
+
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/lib.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buttons.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/buzzer.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/color.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/distance.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/error.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/hub.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/i2c_device.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/joystick.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/knob.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/latch_relay.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/led_matrix.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/light.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/motors.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/movement.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/opto_relay.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pixels.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/pressure.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/thermo.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/vibro.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_i2c_device.rs:
+/home/vvolpone/Documents/Projects/Electronics/modulino-rs/src/async_feature/async_knob.rs:

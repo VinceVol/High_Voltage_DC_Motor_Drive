@@ -1,0 +1,6 @@
+$ mkdir -p "/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/az-a7aa0c49bf66871b/out/try_track_caller"
+$ cd "/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/az-a7aa0c49bf66871b/out/try_track_caller"
+$ printf '%s' "// try_tra"... > "/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/az-a7aa0c49bf66871b/out/try_track_caller/try_track_caller.rs"
+$ cd "/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/az-a7aa0c49bf66871b/out/try_track_caller" && "/home/vvolpone/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc" "try_track_caller.rs" "--emit=dep-info,metadata" >& /dev/null
+cargo:rustc-cfg=track_caller
+$ rm -r "/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware/target/thumbv8m.main-none-eabihf/debug/build/az-a7aa0c49bf66871b/out/try_track_caller"

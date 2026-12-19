@@ -1,0 +1,2 @@
+embassy_sync::mutex::Mutex<CriticalSectionRawMutex, embassy_rp::i2c::I2c<'static, I2C1, embassy_rp::i2c::Async>>
+embassy_sync::mutex::Mutex<CriticalSectionRawMutex, embassy_rp::i2c::I2c<'static, I2C1, embassy_rp::i2c::Async>>: embedded_hal_async::i2c::I2c

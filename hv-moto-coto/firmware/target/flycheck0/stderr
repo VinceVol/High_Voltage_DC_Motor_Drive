@@ -1,0 +1,4 @@
+    Checking hv-moto-coto v0.1.0 (/home/vvolpone/Documents/Projects/Electronics/High_Voltage_DC_Motor_Drive/hv-moto-coto/firmware)
+error: could not compile `hv-moto-coto` (lib test) due to 2 previous errors; 2 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `hv-moto-coto` (bin "hv-moto-coto" test) due to 1 previous error

@@ -1,0 +1,3 @@
+bus_init::Irqs: Binding<embassy_rp::interrupt::typelevel::DMA_IRQ_0, embassy_rp::dma::InterruptHandler<DMA_CH2>>
+Binding<embassy_rp::interrupt::typelevel::DMA_IRQ_0, embassy_rp::dma::InterruptHandler<DMA_CH1>>
+Binding<embassy_rp::interrupt::typelevel::DMA_IRQ_1, embassy_rp::dma::InterruptHandler<DMA_CH0>>
