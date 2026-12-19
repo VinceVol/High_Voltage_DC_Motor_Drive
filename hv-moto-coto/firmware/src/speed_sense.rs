@@ -20,11 +20,6 @@ use crate::{
     RPM_RAW_WATCH,
 };
 
-struct HallSense {
-    pin: Input<'static>,
-    speed_list: [u64; HALL_CNT],
-}
-
 #[derive(Clone, Copy, defmt::Format)]
 pub enum HallRpm {
     Good(u16),
@@ -76,6 +71,11 @@ pub async fn double_tap<'a>(
 
         old_rpm = new_rpm;
     }
+}
+
+struct HallSense {
+    pin: Input<'static>,
+    speed_list: [u64; HALL_CNT],
 }
 
 impl HallSense {

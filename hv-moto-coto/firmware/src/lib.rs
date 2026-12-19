@@ -1,4 +1,5 @@
 #![no_std]
+// #![warn(missing_docs)]
 
 use core::sync::atomic::{AtomicU16, AtomicU32};
 
