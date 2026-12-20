@@ -1,24 +1,20 @@
 //init functions and drivers for creating a center aligned adc read with dead time
 // on pwm channels
-use core::sync::atomic::Ordering::Relaxed;
 
 use defmt::{println, Format};
 use embassy_rp::{
     interrupt::InterruptExt,
     peripherals::{PIN_14, PIN_15, PIN_2, PIN_3, PWM_SLICE1, PWM_SLICE7},
-    pwm::{Config, Pwm, SetDutyCycle},
+    pwm::{Config, Pwm},
     Peri,
 };
 use rp_pac::interrupt;
 
-use crate::{
-    DIR_WATCH, I_INTR, I_REF_RATE_US, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_HALF_TIME_US, PWM_INT_CNT,
-    PWM_RANGE, PWM_WATCH,
-};
+use crate::{I_INTR, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
 
-const CLK_FREQ: f32 = 140e6f32;
+const CLK_FREQ: f32 = 150e6f32;
 const CYCLE_CNT: f32 = CLK_FREQ / (PWM_FREQ as f32);
-const DEAD_CYCLE_CNT: f32 = PWM_DEAD_TIME_NS * CYCLE_CNT / (10e9f32 / (PWM_FREQ as f32));
+const DEAD_CYCLE_CNT: f32 = PWM_DEAD_TIME_NS * CYCLE_CNT / (1e9f32 / (PWM_FREQ as f32));
 const MIN_PWM_PCT: f32 = PWM_RANGE / 10f32;
 const LEFT_LEG_CH: usize = 1;
 const RIGHT_LEG_CH: usize = 7;
@@ -30,17 +26,13 @@ pub enum Direction {
 }
 
 pub struct FullBridge {
-    channels: (u8, u8), // (Left Leg Channel, Right Leg Channel)
     direction: Direction,
-    duty_cycle: f32,
 }
 
 impl Default for FullBridge {
     fn default() -> Self {
         Self {
-            channels: (0, 7),
             direction: Direction::Forward,
-            duty_cycle: 0f32,
         }
     }
 }
@@ -48,15 +40,15 @@ impl FullBridge {
     pub fn set_duty(&mut self, pwm_pct: f32) {
         //the A side of the channel is set to the inverse in the pwm_hard_init fn so
         // we need to take the pwm_range - pwm_pct for the high side
-        println!("Entering the set duty loop! with {}", pwm_pct);
+        // println!("Entering the set duty loop! with {}", pwm_pct);
 
         let pwm_pct = pwm_pct.clamp(MIN_PWM_PCT, PWM_RANGE);
 
-        let a_cycle_set = 0.5 * CYCLE_CNT * (1f32 - (pwm_pct / 100f32));
+        let a_cycle_set = 0.5 * CYCLE_CNT * (pwm_pct / 100f32);
         let b_cycle_set = a_cycle_set + DEAD_CYCLE_CNT;
         //Configure the pwm compare levels and duty cycle
 
-        println!("A_cycle = {}\nB_cycle = {}", a_cycle_set, b_cycle_set);
+        // println!("A_cycle = {}\nB_cycle = {}", a_cycle_set, b_cycle_set);
 
         match self.direction {
             Direction::Forward => {
@@ -83,8 +75,8 @@ impl FullBridge {
 
         let csr_read = rp_pac::PWM.ch(LEFT_LEG_CH).csr().read();
         let cc_read = rp_pac::PWM.ch(LEFT_LEG_CH).cc().read();
-        println!("The csr = {:?}", csr_read);
-        println!("The cc = {:?}", cc_read);
+        // println!("The csr = {:?}", csr_read);
+        // println!("The cc = {:?}", cc_read);
     }
 
     pub fn set_direction(&mut self, new_dir: Direction) {
@@ -130,11 +122,11 @@ pub fn pwm_hard_init(
     // leg fet. The gate drivers have built in dead time to help us out
     // Left Leg
     let mut config = Config::default();
-    config.top = ((PWM_FREQ * 3) / 16 - 1) as u16;
+    config.top = (CLK_FREQ / (2f32 * PWM_FREQ as f32)) as u16;
     config.compare_a = 0;
     config.phase_correct = true;
     config.compare_b = 0;
-    config.invert_a = true;
+    config.invert_b = true;
 
     let left_leg = Pwm::new_output_ab(pwm_slice_1, pwm_p_a, dir_p_b, config.clone());
     let right_leg = Pwm::new_output_ab(pwm_slice_7, pwm_p_b, dir_p_a, config);
@@ -165,8 +157,8 @@ pub fn pwm_hard_init(
 
 #[interrupt]
 fn PWM_IRQ_WRAP_0() {
-    debug_high(8);
     // Select ADC input channel for PIN_26 (which is ADC channel 0)
+    debug_high(8);
     rp_pac::ADC.cs().modify(|w| {
         w.set_en(true); // Select channel 0 for pin 26
         w.set_ainsel(0);
@@ -180,35 +172,13 @@ fn PWM_IRQ_WRAP_0() {
 
     // Read the 12-bit result register
     let good_v = rp_pac::ADC.result().read().result();
+    debug_low(8);
     I_INTR.signal(good_v);
 
     //Reset the interrupt -- r in int'r'
     rp_pac::PWM.intr().write(|w| w.set_ch1(true));
-    debug_low(8);
 }
 
-#[interrupt]
-fn TIMER1_IRQ_0() {
-    debug_high(8);
-    // Select ADC input channel for PIN_26 (which is ADC channel 0)
-    rp_pac::ADC.cs().modify(|w| {
-        w.set_en(true); // Select channel 0 for pin 26
-        w.set_ainsel(0);
-        w.set_start_once(true); // Trigger a single conversion
-    });
-
-    // Poll until conversion is complete (takes ~2us, safe inside an ISR)
-    while !rp_pac::ADC.cs().read().ready() {
-        // Spin-wait briefly for hardware flag
-    }
-
-    // Read the 12-bit result register
-    let good_v = rp_pac::ADC.result().read().result();
-    I_INTR.signal(good_v);
-    //Reset the interrupt -- r in int'r'
-    rp_pac::TIMER1.intr().write(|w| w.set_alarm(0, true));
-    debug_low(8);
-}
 // --- 1. SET DEBUG PIN HIGH (GPIO 8) ---
 // debug_high(8);
 // --- 3. SET DEBUG PIN LOW (GPIO 8) ---

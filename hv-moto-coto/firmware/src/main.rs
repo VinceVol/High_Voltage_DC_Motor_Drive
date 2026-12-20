@@ -62,7 +62,7 @@ async fn main(spawner: Spawner) {
         )
         .unwrap(),
     );
-    // let _ = spawner.spawn(run_motor(flash_p).unwrap());
+    let _ = spawner.spawn(run_motor(flash_p).unwrap());
 
     let _ = spawner.spawn(button_runner(knob_i2c).unwrap());
     let _ = spawner.spawn(display_runner(disp_i2c, flash_p).unwrap());
@@ -72,18 +72,19 @@ async fn main(spawner: Spawner) {
     let _ = spawner.spawn(run_i_pid(flash_p).unwrap());
     let _ = spawner.spawn(run_rpm_pid(flash_p).unwrap());
 
-    let mut pwm_freq = 0f32;
+    // let mut pwm_freq = 10f32;
 
     loop {
         // info!("LED ON");
         // led.set_high();
-        if pwm_freq < PWM_RANGE {
-            pwm_freq += 5.0;
-        } else {
-            pwm_freq = 0f32;
-        }
+        // if pwm_freq < PWM_RANGE {
+        //     ();
+        //     // pwm_freq += 5.0;
+        // } else {
+        //     pwm_freq = 0f32;
+        // }
 
-        PWM_WATCH.sender().send(pwm_freq);
+        // PWM_WATCH.sender().send(pwm_freq);
         Timer::after(Duration::from_millis(1000)).await;
 
         // info!("LED OFF");

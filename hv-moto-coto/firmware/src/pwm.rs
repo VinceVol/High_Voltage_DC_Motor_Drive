@@ -48,7 +48,7 @@ pub async fn run_pwm(
 
         //check to make sure the direction hasn't changed but don't wait on it
         match dir_watch.try_changed() {
-            Some(new_dir) => (), // h_bridge.set_direction(new_dir),
+            Some(new_dir) => h_bridge.set_direction(new_dir),
             None => (),
         }
     }

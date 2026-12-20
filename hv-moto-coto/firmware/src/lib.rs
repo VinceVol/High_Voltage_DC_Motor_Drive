@@ -36,7 +36,7 @@ pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(
 pub mod pwm;
 pub mod pwm_conductor;
 pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
-pub static PWM_FREQ: u64 = 20000; //20KHZ
+pub static PWM_FREQ: u64 = 5000; //5KHZ
 pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new();
 pub static PWM_INT_CNT: AtomicU16 = AtomicU16::new(0);
 pub static PWM_HALF_TIME_US: AtomicU32 = AtomicU32::new(0);
