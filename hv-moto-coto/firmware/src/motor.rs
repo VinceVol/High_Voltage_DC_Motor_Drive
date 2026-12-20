@@ -10,9 +10,16 @@ use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
     pwm_conductor::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH,
-    FLASH_MUT_SIZE, I_WATCH, MOT_LOOP_EN, PWM_FREQ, PWM_RANGE, PWM_WATCH, RPM_BFR_DIR_SWTCH,
-    RPM_RAW_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
+    FLASH_MUT_SIZE, I_WATCH, MOT_RUN_MODE, NEW_CONT_PARA, PWM_FREQ, PWM_RANGE, PWM_WATCH,
+    RPM_BFR_DIR_SWTCH, RPM_RAW_WATCH, RPM_REF_RATE_MS,
 };
+
+//Which mode the motor loop is in as well as the set point (f32)
+pub enum MotorRunMode {
+    Rpm(f32),    //RPM and current loop
+    Torque(f32), //current loop only
+    Pwm(f32),    //only pwm driven
+}
 
 #[embassy_executor::task]
 pub async fn run_motor(
@@ -35,58 +42,41 @@ pub async fn run_motor(
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
 
     //rpm/speed
-    let mut rpm_stpt: u16 = 0; //Representing the rpm goal
     let mut rpm_watch = RPM_RAW_WATCH.receiver().unwrap(); //Direct feed from the hall sensor
     let mut rpm = 0; //Tacking speed measurement pulling from RPM_FILT_WATCH
     let mut speed_ticker = Ticker::every(Duration::from_millis(RPM_REF_RATE_MS)); //PID Refresh Rate speed loop
-    let mut rpm_stpnt_watch = RPM_REQ_WATCH.receiver().unwrap();
     let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
 
     //pwm output
     let mut prev_pwm_out = 0f32; //PID Loop output each cycle
 
-    //AUTOTUNE
-    //load up the flash saved autotune parameters
-    let mut mot_en = true; //Watch the motor enabled signal as autotune may need to own the pwm
+    //TUNING + ADJUSTMENTS
+    // the motor loop will run differently based on what mode its in. this keeps track of that
+    let mut mot_run_mode = MotorRunMode::Rpm(0f32);
 
     //Load the parameters into the current/speed pid helper struct
     let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
     let mut speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
 
     loop {
-        //check to make sure the autotune doesn't need the pwm signal
-        if let Some(sig) = MOT_LOOP_EN.try_take() {
-            mot_en = sig;
+        //check for which mode the motor loop should be in
+        if let Some(sig) = MOT_RUN_MODE.try_take() {
+            mot_run_mode = sig;
 
             //reset the tickers to avoid weird delay buildups from missed ticks
             speed_ticker.reset();
         }
 
-        //Don't let motor_en block the rest of the firmware
-        if !mot_en {
-            // defmt::info!("Motor loop disabled!");
-            Timer::after_secs(1).await; //yield for a while
-            continue;
-        }
+        //check for new pid parameters -- from setup menu, only update with signal to avoid
+        // speed bogging down from pulling atomics out of every loop
+        if let Some(_) = NEW_CONT_PARA.try_take() {
+            current_pid = ControllerConfig::atomic_load_rpm_pid().await;
+            speed_pid = ControllerConfig::atomic_load_rpm_pid().await;
 
-        //RPM Input
-        //incoming data depends on auto or manual mode
-        if let Some(new_rpm_set) = rpm_stpnt_watch.try_get() {
-            rpm_stpt = new_rpm_set;
+            NEW_CONT_PARA.reset();
 
-            // TODO -- FIX AUTOTUNE-----------------------------------------------
-            //Update P and I components of motor_pid based on autotune interpolation
-            // motor_pid.kp = interpolate_flt::<f32, PI_TBL_CNT>(
-            //     &pid_conf.pi_table_rpm,
-            //     &pid_conf.pi_table_p,
-            //     new_rpm_set as f32,
-            // );
-            // motor_pid.ki = interpolate_flt::<f32, PI_TBL_CNT>(
-            //     &pid_conf.pi_table_rpm,
-            //     &pid_conf.pi_table_i,
-            //     new_rpm_set as f32,
-            // );
-            // TODO -- FIX AUTOTUNE-----------------------------------------------
+            //reset the tickers to avoid weird delay buildups from missed ticks
+            speed_ticker.reset();
         }
 
         //Direction change reaction
@@ -113,7 +103,10 @@ pub async fn run_motor(
                 if let Some(new_rpm) = rpm_watch.try_get() {
                     rpm = new_rpm;
                 }
-                let norm_rpm_stpnt = rpm_stpt as f32 / max_speed as f32;
+                let norm_rpm_stpnt = match mot_run_mode {
+                    MotorRunMode::Rpm(rpm_stpt) => rpm_stpt as f32 / max_speed as f32,
+                    _ => 0f32,
+                };
                 let norm_rpm = rpm as f32 / max_speed as f32;
 
                 //update pwm based on rpm and setpnt /normalize at the same time
@@ -149,6 +142,12 @@ pub async fn run_motor(
                 }
                 let current_measured_norm = current / (max_i as f32);
 
+                //If in torque mode use that setpoint otherwise use the rpm_pid cascade loop feedback
+                target_current_norm = match mot_run_mode {
+                    MotorRunMode::Torque(i_stpt) => i_stpt as f32 / max_i as f32,
+                    _ => target_current_norm,
+                };
+
                 current_pid_output = current_pid.update(
                     target_current_norm,
                     current_measured_norm,
@@ -164,16 +163,21 @@ pub async fn run_motor(
             }
         }
 
-        // Hardware PWM output scaling (0-1000)
+        // Hardware PWM output scaling (0-100)
         let pwm_float = current_pid_output * PWM_RANGE;
         prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
 
-        if rpm_stpt <= 30 {
-            prev_pwm_out = 0f32;
+        if let MotorRunMode::Rpm(rpm_stpt) = mot_run_mode {
+            if rpm_stpt <= 30f32 {
+                prev_pwm_out = 0f32;
+            }
         }
 
         //Send that pwm to the pin
-        PWM_WATCH.sender().send(prev_pwm_out);
+        match mot_run_mode {
+            MotorRunMode::Pwm(pwm_stpt) => PWM_WATCH.sender().send(pwm_stpt),
+            _ => PWM_WATCH.sender().send(prev_pwm_out),
+        }
     }
 }
 

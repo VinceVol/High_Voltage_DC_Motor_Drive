@@ -1,12 +1,16 @@
 use bytemuck::{Pod, Zeroable};
-use core::ptr;
+use core::{ptr, sync::atomic::Ordering::Relaxed};
 use embassy_rp::{
     flash::{Async, Flash},
     peripherals::FLASH,
 };
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
 
-use crate::{motor::Pid, CONFIG_START, FLASH_MUT_SIZE, FLOOR_TBL_CNT};
+use crate::{
+    manual_tune::{I_KI, I_KP, RPM_KI, RPM_KP},
+    motor::Pid,
+    CONFIG_START, FLASH_MUT_SIZE, FLOOR_TBL_CNT,
+};
 
 //The number of things needed to save on the flash are growing so this is here to give a way to access and
 // save new information
@@ -118,10 +122,10 @@ impl ControllerConfig {
 
         // 1. Flash memory must be erased before writing.
         // Erase a full 2KB sector containing our STORAGE_OFFSET.
-        flash.blocking_erase(storage_location, storage_location + SECTOR_SIZE)?;
+        //TODO flash.blocking_erase(storage_location, storage_location + SECTOR_SIZE)?;
 
         // 2. Write the bytes to the flash offset
-        flash.blocking_write(storage_location, bytes)?;
+        // TODO flash.blocking_write(storage_location, bytes)?;
 
         Ok(())
     }
@@ -240,7 +244,7 @@ impl ControllerConfig {
         current_config.save(flash_mut).await.unwrap();
     }
 
-    //Load Pid Parameters
+    //Load Pid Parameters on startup
     pub async fn load_rpm_pid(
         flash_mut: &Mutex<
             CriticalSectionRawMutex,
@@ -248,6 +252,11 @@ impl ControllerConfig {
         >,
     ) -> Pid {
         let current_config = Self::load(flash_mut).await.unwrap();
+        //load values into atomics as a starting point
+        RPM_KP.store((current_config.rpm_kp * 1000f32) as u16, Relaxed);
+        RPM_KI.store((current_config.rpm_ki * 1000f32) as u16, Relaxed);
+
+        //Return the Pid struct that the motor loop expects
         Pid {
             kp: current_config.rpm_kp,
             ki: current_config.rpm_ki,
@@ -263,9 +272,34 @@ impl ControllerConfig {
         >,
     ) -> Pid {
         let current_config = Self::load(flash_mut).await.unwrap();
+        //load values into atomics as a starting point
+        I_KP.store((current_config.i_kp * 1000f32) as u16, Relaxed);
+        I_KI.store((current_config.i_ki * 1000f32) as u16, Relaxed);
+
+        //Return the Pid struct that the motor loop expects
         Pid {
             kp: current_config.i_kp,
             ki: current_config.i_ki,
+            kd: 0.0,
+            integral: 0.0,
+            prev_error: 0.0,
+        }
+    }
+
+    //Load the atomic version of Pid Parameters for tuning adjustments
+    pub async fn atomic_load_rpm_pid() -> Pid {
+        Pid {
+            kp: RPM_KP.load(Relaxed) as f32 / 1000f32,
+            ki: RPM_KI.load(Relaxed) as f32 / 1000f32,
+            kd: 0.0,
+            integral: 0.0,
+            prev_error: 0.0,
+        }
+    }
+    pub async fn atomic_load_i_pid() -> Pid {
+        Pid {
+            kp: I_KP.load(Relaxed) as f32 / 1000f32,
+            ki: I_KI.load(Relaxed) as f32 / 1000f32,
             kd: 0.0,
             integral: 0.0,
             prev_error: 0.0,

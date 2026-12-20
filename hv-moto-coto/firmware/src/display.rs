@@ -34,15 +34,15 @@ use ssd1306::{
     I2CDisplayInterface, Ssd1306Async,
 };
 
-use crate::manual_tune::enter_man_tune_screen;
+use crate::manual_tune::{enter_i_tune_screen, enter_rpm_tune_screen};
 use crate::pwm_conductor::Direction;
 use crate::saved_param::MotorMode;
-use crate::DIR_REQ_SIG;
 use crate::{
     bus_init::TwiDevice, button::ButtonSignal, safety::ControllerCond,
     saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE, I_WATCH, RPM_RAW_WATCH,
-    RPM_REQ_WATCH, SAFETY_WATCH,
+    SAFETY_WATCH,
 };
+use crate::{DIR_REQ_SIG, MOT_RUN_MODE};
 
 #[derive(Copy, Clone, PartialEq, Eq)]
 enum ScreenOptions {
@@ -53,7 +53,9 @@ enum ScreenOptions {
 
 #[derive(Copy, Clone, PartialEq, Eq, SelectValue, Format)]
 enum MenuOptions {
-    ManualTune,
+    OpenLoop,
+    TuneRpm,
+    TuneI,
     SetRpmRange,
     SetIRange,
     SetMag,
@@ -180,7 +182,7 @@ pub async fn enter_main_screen<'a, DI>(
                     ButtonSignal::LongPress => {
                         enter_menu(rpm_raw_watch, i_watch, safety_watch, display, flash_mut).await;
                         //reset the chip so that all the firmware boots up with the new settings
-                        reboot(0x00, 50, 0, 0);
+                        //TODO reboot(0x00, 50, 0, 0);
                     }
                     ButtonSignal::SingleClick => {
                         match selected_screen {
@@ -202,7 +204,9 @@ pub async fn enter_main_screen<'a, DI>(
                             last_rpm_stpt += 50;
                             last_rpm_stpt = last_rpm_stpt
                                 .clamp(-(current_max_rpm as i16), current_max_rpm as i16);
-                            RPM_REQ_WATCH.sender().send(last_rpm_stpt.abs() as u16);
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Rpm(
+                                last_rpm_stpt.abs() as f32,
+                            ));
                         }
                         _ => (),
                     },
@@ -214,7 +218,9 @@ pub async fn enter_main_screen<'a, DI>(
                             last_rpm_stpt -= 50;
                             last_rpm_stpt = last_rpm_stpt
                                 .clamp(-(current_max_rpm as i16), current_max_rpm as i16);
-                            RPM_REQ_WATCH.sender().send(last_rpm_stpt.abs() as u16);
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Rpm(
+                                last_rpm_stpt.abs() as f32,
+                            ));
                         }
                         _ => (),
                     },
@@ -281,7 +287,9 @@ pub async fn enter_menu<'a, DI>(
     // ex: |Set Max Rpm |
     // if you click this then it opens another screen where you adust this number then when
     let mut menu = Menu::with_style("Settings", style)
-        .add_item("Manual Tune", "", |_| MenuOptions::ManualTune)
+        .add_item("Open Loop", "", |_| MenuOptions::OpenLoop)
+        .add_item("Current Tune", "", |_| MenuOptions::TuneI)
+        .add_item("Rpm Tune", "", |_| MenuOptions::TuneRpm)
         .add_item("Set Max Rpm", "", |_| MenuOptions::SetRpmRange)
         .add_item("Set Max Current", "", |_| MenuOptions::SetIRange)
         .add_item("Set #Magnets", "", |_| MenuOptions::SetMag)
@@ -322,8 +330,14 @@ pub async fn enter_menu<'a, DI>(
         if selected != selected_value {
             selected_value = selected;
             match selected_value {
-                MenuOptions::ManualTune => {
-                    enter_man_tune_screen(rpm_raw_watch, i_watch, display, flash_mut).await;
+                MenuOptions::OpenLoop => {
+                    enter_pwm_open_loop(display).await;
+                }
+                MenuOptions::TuneI => {
+                    enter_i_tune_screen(i_watch, display, flash_mut).await;
+                }
+                MenuOptions::TuneRpm => {
+                    enter_rpm_tune_screen(rpm_raw_watch, display, flash_mut).await;
                 }
                 MenuOptions::SetManualAuto => adjust_manual_auto(display, flash_mut).await,
                 //if the set rpm range menu is selected the n pull up the adjstment screen and store
@@ -432,6 +446,59 @@ where
     }
 }
 
+pub async fn enter_pwm_open_loop<DI>(
+    display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
+) where
+    DI: display_interface::AsyncWriteOnlyDataCommand,
+{
+    //Big number showing the value we're adjusting
+    let main_style = MonoTextStyleBuilder::new()
+        .font(&FONT_10X20)
+        .text_color(BinaryColor::On)
+        .build();
+    let mut main_buf: String<24> = String::new();
+
+    //Sub text marking the rpm setpoint and current max
+    let mini_style = MonoTextStyleBuilder::new()
+        .font(&FONT_6X12)
+        .text_color(BinaryColor::On)
+        .build();
+    let mini_y = main_style.font.character_size.height as i32 + 2;
+    let mini_pos = Point::new(0, mini_y);
+
+    let mut last_value = 0;
+
+    loop {
+        //Refresh display ---------------------------
+        main_buf.clear();
+        let _ = write(&mut main_buf, format_args!("{}", last_value));
+        display.clear_buffer();
+        let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
+            .draw(display);
+        let _ = Text::with_baseline("pwm %", mini_pos, mini_style, Baseline::Top).draw(display);
+        display.flush().await.unwrap();
+        //Refresh display ---------------------------
+
+        match BUTTON_SIGNAL.wait().await {
+            //Long press sets the value and goes back to main menu
+            ButtonSignal::LongPress => {
+                return;
+            }
+            //IF the motor is in manual mode the setpoing is set within this loop
+            ButtonSignal::GoRight => {
+                last_value += 1;
+                last_value = last_value.clamp(0, 100);
+                MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Pwm(last_value as f32));
+            }
+            ButtonSignal::GoLeft => {
+                last_value -= 1;
+                last_value = last_value.clamp(0, 100);
+                MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Pwm(last_value as f32));
+            }
+            _ => (),
+        }
+    }
+}
 pub async fn adjust_manual_auto<DI>(
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<

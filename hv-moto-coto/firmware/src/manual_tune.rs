@@ -3,14 +3,13 @@ use core::sync::atomic::AtomicU16;
 use core::sync::atomic::Ordering::Relaxed;
 
 use defmt::Format;
-use embassy_futures::select::{self, select, Either};
+use embassy_futures::select::{select, Either};
 use embassy_rp::{
     flash::{Async, Flash},
     peripherals::FLASH,
 };
-use embassy_sync::watch::Watch;
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
-use embassy_time::{Duration, Instant, Ticker, Timer};
+use embassy_time::{Duration, Ticker};
 use embedded_graphics::mono_font::iso_8859_1::FONT_5X8;
 use embedded_graphics::{
     geometry::Point,
@@ -24,25 +23,17 @@ use heapless::String;
 use ssd1306::{mode::BufferedGraphicsModeAsync, size::DisplaySize128x32, Ssd1306Async};
 
 use crate::{
-    button::ButtonSignal, pwm_conductor::Direction, saved_param::ControllerConfig, BUTTON_SIGNAL,
-    FLASH_MUT_SIZE, I_WATCH, PWM_FREQ, PWM_RANGE, RPM_RAW_WATCH,
+    button::ButtonSignal, saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE,
+    MOT_RUN_MODE, NEW_CONT_PARA,
 };
-use crate::{DIR_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_REF_RATE_MS};
 
 //use atomics to store the pid parameters across tasks
 // convert all back to 0->1.0 normalized scale within the tasks
-pub static I_SP: AtomicU16 = AtomicU16::new(0);
 pub static I_KP: AtomicU16 = AtomicU16::new(0);
 pub static I_KI: AtomicU16 = AtomicU16::new(0);
-pub static RPM_SP: AtomicU16 = AtomicU16::new(0);
 pub static RPM_KP: AtomicU16 = AtomicU16::new(0);
 pub static RPM_KI: AtomicU16 = AtomicU16::new(0);
 
-#[derive(Copy, Clone, PartialEq, Eq, SelectValue, Format)]
-enum ManTuneScreen {
-    CurrentPID, //Current PID Settings
-    RPMPID,     //Rpm PID Settings
-}
 #[derive(Copy, Clone, PartialEq, Eq, SelectValue, Format)]
 enum PIDOption {
     SetPoint,
@@ -60,9 +51,8 @@ impl PIDOption {
     }
 }
 
-pub async fn enter_man_tune_screen<'a, DI>(
+pub async fn enter_rpm_tune_screen<'a, DI>(
     rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
-    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
     display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<
         CriticalSectionRawMutex,
@@ -71,32 +61,15 @@ pub async fn enter_man_tune_screen<'a, DI>(
 ) where
     DI: display_interface::AsyncWriteOnlyDataCommand,
 {
-    //disable pid controlled motor loop
-    MOT_LOOP_EN.signal(false);
-    Timer::after_secs(1).await; // give the motor loop time to fully shut down
-
-    //Load up the pid atomics to share between this fn and the separate tasks
+    //Load up the pid atomics
+    let _current_pid = ControllerConfig::load_i_pid(flash_mut).await;
+    let _speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
     let mut current_config = ControllerConfig::load(flash_mut).await.unwrap();
-    I_SP.store(100u16, core::sync::atomic::Ordering::Relaxed);
-    I_KP.store(
-        (current_config.i_kp * 1000f32) as u16,
-        core::sync::atomic::Ordering::Relaxed,
-    );
-    I_KI.store(
-        (current_config.i_ki * 1000f32) as u16,
-        core::sync::atomic::Ordering::Relaxed,
-    );
-    RPM_SP.store(100u16, core::sync::atomic::Ordering::Relaxed);
-    RPM_KI.store(
-        (current_config.rpm_kp * 1000f32) as u16,
-        core::sync::atomic::Ordering::Relaxed,
-    );
-    RPM_KI.store(
-        (current_config.rpm_ki * 1000f32) as u16,
-        core::sync::atomic::Ordering::Relaxed,
-    );
 
-    //Big RPM and AMPS stlye and the buf we update with this info
+    //set the starting speed and go from there
+    let mut rpm_stpt = 0;
+
+    //Text display sizing
     let main_style = MonoTextStyleBuilder::new()
         .font(&FONT_5X8)
         .text_color(BinaryColor::On)
@@ -104,14 +77,11 @@ pub async fn enter_man_tune_screen<'a, DI>(
     let mut main_buf: String<100> = String::new();
 
     //Use selected screen to know what to upload to the buf
-    let mut selected_screen = ManTuneScreen::CurrentPID;
-    MAN_TUNE_WATCH.sender().send(ManTuneSig::CurrentLoop); //start the current loop
     let mut selected_item = PIDOption::SetPoint;
     let mut refresh_ticker = Ticker::every(Duration::from_millis(400)); //Display min refresh rate 24HZ
 
     //save last rpm and current for display
     let mut last_rpm = 0;
-    let mut last_current = 0.0;
 
     loop {
         defmt::info!("ManScreen");
@@ -126,80 +96,52 @@ pub async fn enter_man_tune_screen<'a, DI>(
         match select(refresh_ticker.next(), BUTTON_SIGNAL.wait()).await {
             Either::First(_) => {
                 last_rpm = rpm_raw_watch.get().await;
-                last_current = i_watch.get().await;
             }
             Either::Second(btn) => {
                 match btn {
-                    ButtonSignal::LongPress => match selected_screen {
-                        ManTuneScreen::CurrentPID => {
-                            selected_screen = ManTuneScreen::RPMPID;
-                            MAN_TUNE_WATCH.sender().send(ManTuneSig::RpmLoop);
-                        }
-                        ManTuneScreen::RPMPID => {
-                            MAN_TUNE_WATCH.sender().send(ManTuneSig::StandBy);
-                            MOT_LOOP_EN.signal(true); //Re enable the motor
-
-                            //Save the new tune to the flash
-                            current_config.i_kp = I_KP.load(Relaxed) as f32 / 1000f32;
-                            current_config.i_ki = I_KI.load(Relaxed) as f32 / 1000f32;
-                            current_config.rpm_kp = RPM_KP.load(Relaxed) as f32 / 1000f32;
-                            current_config.rpm_ki = RPM_KI.load(Relaxed) as f32 / 1000f32;
-                            current_config.save(flash_mut).await.unwrap();
-                            return;
-                        }
-                    },
+                    ButtonSignal::LongPress => {
+                        //Save the new tune to the flash
+                        current_config.i_kp = I_KP.load(Relaxed) as f32 / 1000f32;
+                        current_config.i_ki = I_KI.load(Relaxed) as f32 / 1000f32;
+                        current_config.rpm_kp = RPM_KP.load(Relaxed) as f32 / 1000f32;
+                        current_config.rpm_ki = RPM_KI.load(Relaxed) as f32 / 1000f32;
+                        current_config.save(flash_mut).await.unwrap();
+                        return;
+                    }
                     ButtonSignal::SingleClick => {
                         selected_item.next();
                     }
                     //Based on what we have selected update the setpoint atomic
-                    ButtonSignal::GoRight => match selected_screen {
-                        ManTuneScreen::CurrentPID => match selected_item {
-                            PIDOption::SetPoint => {
-                                let _ = I_SP.update(Relaxed, Relaxed, |sp| sp + 20);
-                            }
-                            PIDOption::KP => {
-                                let _ = I_KP.update(Relaxed, Relaxed, |sp| sp + 10);
-                            }
-                            PIDOption::KI => {
-                                let _ = I_KI.update(Relaxed, Relaxed, |sp| sp + 10);
-                            }
-                        },
-                        ManTuneScreen::RPMPID => match selected_item {
-                            PIDOption::SetPoint => {
-                                let _ = RPM_SP.update(Relaxed, Relaxed, |sp| sp + 20);
-                            }
-                            PIDOption::KP => {
-                                let _ = RPM_KP.update(Relaxed, Relaxed, |sp| sp + 10);
-                            }
-                            PIDOption::KI => {
-                                let _ = RPM_KI.update(Relaxed, Relaxed, |sp| sp + 10);
-                            }
-                        },
+                    ButtonSignal::GoRight => match selected_item {
+                        PIDOption::SetPoint => {
+                            rpm_stpt += 20;
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Rpm(rpm_stpt as f32));
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KP => {
+                            let _ = RPM_KP.update(Relaxed, Relaxed, |sp| sp + 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KI => {
+                            let _ = RPM_KI.update(Relaxed, Relaxed, |sp| sp + 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
                     },
                     //Based on what we have selected update the setpoint atomic
-                    ButtonSignal::GoLeft => match selected_screen {
-                        ManTuneScreen::CurrentPID => match selected_item {
-                            PIDOption::SetPoint => {
-                                let _ = I_SP.update(Relaxed, Relaxed, |sp| sp - 20);
-                            }
-                            PIDOption::KP => {
-                                let _ = I_KP.update(Relaxed, Relaxed, |sp| sp - 10);
-                            }
-                            PIDOption::KI => {
-                                let _ = I_KI.update(Relaxed, Relaxed, |sp| sp - 10);
-                            }
-                        },
-                        ManTuneScreen::RPMPID => match selected_item {
-                            PIDOption::SetPoint => {
-                                let _ = RPM_SP.update(Relaxed, Relaxed, |sp| sp - 20);
-                            }
-                            PIDOption::KP => {
-                                let _ = RPM_KP.update(Relaxed, Relaxed, |sp| sp - 10);
-                            }
-                            PIDOption::KI => {
-                                let _ = RPM_KI.update(Relaxed, Relaxed, |sp| sp - 10);
-                            }
-                        },
+                    ButtonSignal::GoLeft => match selected_item {
+                        PIDOption::SetPoint => {
+                            rpm_stpt -= 20;
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Rpm(rpm_stpt as f32));
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KP => {
+                            let _ = RPM_KP.update(Relaxed, Relaxed, |sp| sp - 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KI => {
+                            let _ = RPM_KI.update(Relaxed, Relaxed, |sp| sp - 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
                     },
 
                     _ => (),
@@ -207,241 +149,128 @@ pub async fn enter_man_tune_screen<'a, DI>(
             }
         }
 
-        match selected_screen {
-            ManTuneScreen::CurrentPID => {
-                main_buf.clear();
-                let _ = write(
-                    &mut main_buf,
-                    format_args!(
-                        "Current SP:{}\nKp:{}\nKi:{}\nDiff mA:{}",
-                        I_SP.load(Relaxed),
-                        (I_KP.load(Relaxed) as f32) / 1000f32,
-                        (I_KI.load(Relaxed) as f32) / 1000f32,
-                        last_current - (I_SP.load(Relaxed) as f32),
-                    ),
-                );
-            }
-            ManTuneScreen::RPMPID => {
-                main_buf.clear();
-                let _ = write(
-                    &mut main_buf,
-                    format_args!(
-                        "RPM SP:{}\nKp:{}\nKi:{}\nDiff RPM:{}",
-                        RPM_SP.load(Relaxed),
-                        (RPM_KP.load(Relaxed) as f32) / 1000f32,
-                        (RPM_KI.load(Relaxed) as f32) / 1000f32,
-                        (last_rpm as i16) - (RPM_SP.load(Relaxed) as i16),
-                    ),
-                );
-            }
-        }
+        main_buf.clear();
+        let _ = write(
+            &mut main_buf,
+            format_args!(
+                "RPM SP:{}\nKp:{}\nKi:{}\nDiff RPM:{}",
+                rpm_stpt,
+                (RPM_KP.load(Relaxed) as f32) / 1000f32,
+                (RPM_KI.load(Relaxed) as f32) / 1000f32,
+                (last_rpm as i16) - (rpm_stpt as i16),
+            ),
+        );
     }
 }
-#[derive(PartialEq, Eq, Copy, Clone)]
-pub enum ManTuneSig {
-    CurrentLoop,
-    RpmLoop,
-    StandBy,
-}
-pub static MAN_TUNE_WATCH: Watch<CriticalSectionRawMutex, ManTuneSig, 5> = Watch::new(); //Voltage Readout of caps
 
-#[embassy_executor::task]
-pub async fn run_i_pid(
+pub async fn enter_i_tune_screen<'a, DI>(
+    i_watch: &mut Receiver<'a, CriticalSectionRawMutex, f32, 10>,
+    display: &mut Ssd1306Async<DI, DisplaySize128x32, BufferedGraphicsModeAsync<DisplaySize128x32>>,
     flash_mut: &'static Mutex<
         CriticalSectionRawMutex,
         Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
     >,
-) {
-    //Setup PID components
-    // direction
-    DIR_WATCH.sender().send(Direction::Forward); //default to forward
+) where
+    DI: display_interface::AsyncWriteOnlyDataCommand,
+{
+    //Load up the pid atomics
+    let _current_pid = ControllerConfig::load_i_pid(flash_mut).await;
+    let _speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
+    let mut current_config = ControllerConfig::load(flash_mut).await.unwrap();
 
-    //current
-    let mut i_watch = I_WATCH.receiver().unwrap();
-    let mut current = 0.0; //Tracking current measurement pulling from I_WATCH
-    let mut current_pid_output;
-    let max_i = ControllerConfig::load_max_i(flash_mut).await;
+    //set the starting speed and go from there
+    let mut i_stpt = 0;
 
-    //pwm output
-    let mut prev_pwm_out = 0.0; //PID Loop output each cycle
+    //Text display sizing
+    let main_style = MonoTextStyleBuilder::new()
+        .font(&FONT_5X8)
+        .text_color(BinaryColor::On)
+        .build();
+    let mut main_buf: String<100> = String::new();
 
-    //Load the parameters into the current/speed pid helper struct
-    let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
+    //Use selected screen to know what to upload to the buf
+    let mut selected_item = PIDOption::SetPoint;
+    let mut refresh_ticker = Ticker::every(Duration::from_millis(400)); //Display min refresh rate 24HZ
 
-    //watch for our turn
-    let mut man_tune_watch = MAN_TUNE_WATCH.receiver().unwrap();
-
-    //TODO remove later
-    let mut dbg_timer = Instant::now();
-
-    loop {
-        Timer::after_millis(40).await;
-        defmt::info!("ManCurr");
-        if man_tune_watch.changed().await != ManTuneSig::CurrentLoop {
-            defmt::info!("Ignoring the current loop as saw the wrong signal");
-            continue;
-        }
-
-        defmt::info!("Starting the Current tune loop!");
-        loop {
-            if man_tune_watch
-                .try_get()
-                .is_some_and(|sig| sig != ManTuneSig::CurrentLoop)
-            {
-                break;
-            }
-            i_watch.changed().await;
-            //CURRENT LOOP
-            if let Some(new_current) = i_watch.try_changed() {
-                current = new_current;
-            }
-            let current_measured_norm = current / (max_i as f32);
-
-            //Watch the user setpoints
-            current_pid.kp = I_KP.load(Relaxed) as f32 / 1000f32;
-            current_pid.ki = I_KI.load(Relaxed) as f32 / 1000f32;
-            current_pid_output = current_pid.update(
-                I_SP.load(Relaxed) as f32 / (max_i as f32),
-                current_measured_norm,
-                1f32 / (PWM_FREQ as f32), //refresh in seconds
-                prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
-            );
-
-            if dbg_timer.elapsed().as_millis() > 400 {
-                // defmt::info!(
-                //     "CURRENT PID:\nnorm stpnt: {}\nnorm current: {}\noutput: {}\nkp:{}\nki:{}\nI(mA):{}",
-                //     I_SP.load(Relaxed) as f32 / (max_i as f32),
-                //     current_measured_norm,
-                //     current_pid_output,
-                //     current_pid.kp,
-                //     current_pid.ki,
-                //     current,
-                // );
-                defmt::info!("In the current PID Adj loop");
-                dbg_timer = Instant::now();
-            }
-
-            // Hardware PWM output scaling (0-1000)
-            let pwm_float = current_pid_output * PWM_RANGE;
-            prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
-
-            //Send that pwm to the pin
-            PWM_WATCH.sender().send(prev_pwm_out);
-        }
-    }
-}
-
-#[embassy_executor::task]
-pub async fn run_rpm_pid(
-    flash_mut: &'static Mutex<
-        CriticalSectionRawMutex,
-        Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
-    >,
-) {
-    //Setup PID components
-    // direction
-    DIR_WATCH.sender().send(Direction::Forward); //default to forward
-
-    //current
-    let mut i_watch = I_WATCH.receiver().unwrap();
-    let mut current = 0.0; //Tracking current measurement pulling from I_WATCH
-    let mut target_current_norm = 0.0;
-    let mut current_pid_output = 0.0;
-    let max_i = ControllerConfig::load_max_i(flash_mut).await;
-
-    //rpm/speed
-    let mut rpm_watch = RPM_RAW_WATCH.receiver().unwrap(); //Direct feed from the hall sensor
-    let mut rpm = 0; //Tacking speed measurement pulling from RPM_FILT_WATCH
-    let mut speed_ticker = Ticker::every(Duration::from_millis(RPM_REF_RATE_MS)); //PID Refresh Rate speed loop
-    let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
-
-    //pwm output
-    let mut prev_pwm_out = 0f32; //PID Loop output each cycle
-
-    //watch for our turn
-    let mut man_tune_watch = MAN_TUNE_WATCH.receiver().unwrap();
-
-    //Load the parameters into the current/speed pid helper struct
-    let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
-    let mut speed_pid = ControllerConfig::load_rpm_pid(flash_mut).await;
+    //save last rpm and current for display
+    let mut last_current = 0.0;
 
     loop {
-        Timer::after_millis(40).await;
-        defmt::info!("ManRpm");
-        if man_tune_watch.changed().await != ManTuneSig::RpmLoop {
-            defmt::info!("We saw not the rpmloop signal in the tune loop");
-            continue;
-        }
+        defmt::info!("ManScreen");
+        //Refresh display ---------------------------
+        display.clear_buffer();
+        let _ = Text::with_baseline(main_buf.as_str(), Point::zero(), main_style, Baseline::Top)
+            .draw(display);
+        display.flush().await.unwrap();
+        //Refresh display ---------------------------
 
-        defmt::info!("Starting the RPM tune loop!");
-        loop {
-            if man_tune_watch
-                .try_get()
-                .is_some_and(|sig| sig != ManTuneSig::RpmLoop)
-            {
-                break;
+        //Check for inputs or new rpm data
+        match select(refresh_ticker.next(), BUTTON_SIGNAL.wait()).await {
+            Either::First(_) => {
+                last_current = i_watch.get().await;
             }
-            //React to whichever ticker is up next
-            match select::select(speed_ticker.next(), i_watch.changed()).await {
-                select::Either::First(_) => {
-                    //RPM LOOP
-                    if let Some(new_rpm) = rpm_watch.try_get() {
-                        rpm = new_rpm;
+            Either::Second(btn) => {
+                match btn {
+                    ButtonSignal::LongPress => {
+                        //Save the new tune to the flash
+                        current_config.i_kp = I_KP.load(Relaxed) as f32 / 1000f32;
+                        current_config.i_ki = I_KI.load(Relaxed) as f32 / 1000f32;
+                        current_config.rpm_kp = RPM_KP.load(Relaxed) as f32 / 1000f32;
+                        current_config.rpm_ki = RPM_KI.load(Relaxed) as f32 / 1000f32;
+                        current_config.save(flash_mut).await.unwrap();
+                        return;
                     }
-                    let norm_rpm = rpm as f32 / max_speed as f32;
-
-                    speed_pid.kp = RPM_KP.load(Relaxed) as f32 / PWM_RANGE;
-                    speed_pid.ki = RPM_KI.load(Relaxed) as f32 / PWM_RANGE;
-                    //update pwm based on rpm and setpnt /normalize at the same time
-                    target_current_norm = speed_pid
-                        .update(
-                            RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
-                            norm_rpm,
-                            (RPM_REF_RATE_MS as f32) / 10e3f32, //refresh in seconds
-                            false,
-                        )
-                        .clamp(0.0, 1.0);
-
-                    // INFO ------------------------------------------------------------------
-                    // defmt::info!(
-                    //     "sending pwm {} for rpm req {}, current rpm: {}",
-                    //     prev_pwm_out,
-                    //     RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
-                    //     rpm,
-                    // );
-                    // INFO ------------------------------------------------------------------
-                    // defmt::info!(
-                    //     "SPEED PID:\nnorm stpnt: {}\nnorm rpm: {}\nTarget norm curr: {}",
-                    //     RPM_SP.load(Relaxed) as f32 / (max_speed as f32),
-                    //     norm_rpm,
-                    //     target_current_norm
-                    // );
-                }
-                select::Either::Second(_) => {
-                    //CURRENT LOOP
-                    if let Some(new_current) = i_watch.try_changed() {
-                        current = new_current;
+                    ButtonSignal::SingleClick => {
+                        selected_item.next();
                     }
-                    let current_measured_norm = current / (max_i as f32);
+                    //Based on what we have selected update the setpoint atomic
+                    ButtonSignal::GoRight => match selected_item {
+                        PIDOption::SetPoint => {
+                            i_stpt += 20;
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Torque(i_stpt as f32));
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KP => {
+                            let _ = I_KP.update(Relaxed, Relaxed, |sp| sp + 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KI => {
+                            let _ = I_KI.update(Relaxed, Relaxed, |sp| sp + 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                    },
+                    //Based on what we have selected update the setpoint atomic
+                    ButtonSignal::GoLeft => match selected_item {
+                        PIDOption::SetPoint => {
+                            i_stpt -= 20;
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Torque(i_stpt as f32));
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KP => {
+                            let _ = I_KP.update(Relaxed, Relaxed, |sp| sp - 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                        PIDOption::KI => {
+                            let _ = I_KI.update(Relaxed, Relaxed, |sp| sp - 10);
+                            NEW_CONT_PARA.signal(true);
+                        }
+                    },
 
-                    //Use previous SP
-                    current_pid.kp = I_KP.load(Relaxed) as f32 / PWM_RANGE;
-                    current_pid.ki = I_KI.load(Relaxed) as f32 / PWM_RANGE;
-                    current_pid_output = current_pid.update(
-                        target_current_norm,
-                        current_measured_norm,
-                        1f32 / (PWM_FREQ as f32), //refresh in seconds
-                        prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
-                    );
+                    _ => (),
                 }
             }
-
-            // Hardware PWM output scaling (0-1000)
-            let pwm_float = current_pid_output * PWM_RANGE;
-            prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
-
-            //Send that pwm to the pin
-            PWM_WATCH.sender().send(prev_pwm_out);
         }
+
+        main_buf.clear();
+        let _ = write(
+            &mut main_buf,
+            format_args!(
+                "Current SP:{}\nKp:{}\nKi:{}\nDiff mA:{}",
+                i_stpt,
+                (I_KP.load(Relaxed) as f32) / 1000f32,
+                (I_KI.load(Relaxed) as f32) / 1000f32,
+                last_current - (i_stpt as f32),
+            ),
+        );
     }
 }

@@ -7,7 +7,9 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::{button::ButtonSignal, pwm_conductor::Direction, safety::ControllerCond};
+use crate::{
+    button::ButtonSignal, motor::MotorRunMode, pwm_conductor::Direction, safety::ControllerCond,
+};
 
 pub mod bus_init;
 
@@ -18,10 +20,10 @@ pub mod motor;
 //
 // MAN MODE -- FALSE
 // Use the knob to change setpoints
-pub static RPM_REQ_WATCH: Watch<CriticalSectionRawMutex, u16, 5> = Watch::new(); //Voltage Readout of caps
 pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
-pub static MOT_LOOP_EN: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //during autotune we dont want motor to own the pwm
 pub static RPM_REF_RATE_MS: u64 = 1;
+pub static MOT_RUN_MODE: Signal<CriticalSectionRawMutex, MotorRunMode> = Signal::new(); //Switch between RPM/Current/pwm modes of the main motor loop
+pub static NEW_CONT_PARA: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //Let the main loop know whetehr or not to update the ki,kp for current and rpm loops
 
 //Rpms coms
 pub mod speed_sense;

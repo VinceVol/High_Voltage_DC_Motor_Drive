@@ -14,7 +14,7 @@ use signal_filters::{MedianFilter5, Pt2Filterf32, SignalFilter};
 
 use crate::{
     saved_param::ControllerConfig, CHANGE_THRESHOLD, FLASH_MUT_SIZE, I_INTR, MESA_MON_DEL_MS,
-    PWM_OVERRIDE, RPM_REQ_WATCH, V_CORR_NUM, V_CORR_OFF, V_REF_RATE_US, V_WATCH,
+    MOT_RUN_MODE, PWM_OVERRIDE, V_CORR_NUM, V_CORR_OFF, V_REF_RATE_US, V_WATCH,
 };
 use embassy_rp::{
     flash::{Async, Flash},
@@ -116,9 +116,9 @@ pub async fn adc_runner(
                         //sending the converted 4095 max to rpm max
                         if (good_v as i16 - last_set_pnt as i16).abs() > CHANGE_THRESHOLD {
                             last_set_pnt = good_v;
-                            RPM_REQ_WATCH.sender().send(
-                                ((max_speed as u64 * filtered_voltage as u64) / 4095u64) as u16,
-                            );
+                            MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Rpm(
+                                (max_speed as f32 * filtered_voltage as f32) / 4095f32,
+                            ));
                         }
                         // info!("raw_req_v: {}, filt v: {}", good_v, filtered_voltage);
                     }
