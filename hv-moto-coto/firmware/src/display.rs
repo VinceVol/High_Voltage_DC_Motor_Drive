@@ -2,7 +2,7 @@
 
 use core::fmt::write;
 
-use defmt::Format;
+use defmt::{println, Format};
 use embassy_futures::select::{select3, Either3};
 use embassy_rp::rom_data::reboot;
 use embassy_rp::{
@@ -278,6 +278,7 @@ pub async fn enter_menu<'a, DI>(
 ) where
     DI: display_interface::AsyncWriteOnlyDataCommand,
 {
+    println!("STARTING A MENU LOOP !!");
     //Build the menu
     let style = MenuStyle::new(BinaryColor::On)
         .with_font(&FONT_8X13_ITALIC)
@@ -480,10 +481,6 @@ pub async fn enter_pwm_open_loop<DI>(
         //Refresh display ---------------------------
 
         match BUTTON_SIGNAL.wait().await {
-            //Long press sets the value and goes back to main menu
-            ButtonSignal::LongPress => {
-                return;
-            }
             //IF the motor is in manual mode the setpoing is set within this loop
             ButtonSignal::GoRight => {
                 last_value += 1;
@@ -495,7 +492,9 @@ pub async fn enter_pwm_open_loop<DI>(
                 last_value = last_value.clamp(0, 100);
                 MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Pwm(last_value as f32));
             }
-            _ => (),
+            _ => SAFETY_WATCH.sender().send(ControllerCond::NG(
+                crate::safety::ControllerError::CurrentOOR,
+            )),
         }
     }
 }

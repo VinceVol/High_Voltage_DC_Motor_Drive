@@ -19,6 +19,7 @@ pub enum MotorRunMode {
     Rpm(f32),    //RPM and current loop
     Torque(f32), //current loop only
     Pwm(f32),    //only pwm driven
+    Estop,
 }
 
 #[embassy_executor::task]
@@ -61,7 +62,13 @@ pub async fn run_motor(
     loop {
         //check for which mode the motor loop should be in
         if let Some(sig) = MOT_RUN_MODE.try_take() {
-            mot_run_mode = sig;
+            match sig {
+                MotorRunMode::Estop => {
+                    PWM_WATCH.sender().send(0f32);
+                    break;
+                }
+                _ => mot_run_mode = sig,
+            }
 
             //reset the tickers to avoid weird delay buildups from missed ticks
             speed_ticker.reset();

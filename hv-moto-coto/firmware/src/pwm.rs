@@ -6,7 +6,7 @@ use embassy_rp::{
 };
 
 use crate::{
-    pwm_conductor::{pwm_hard_init, FullBridge},
+    pwm_conductor::{pwm_hard_init, FullBridge, MIN_PWM_PCT},
     DIR_WATCH, PWM_WATCH,
 };
 
@@ -35,7 +35,7 @@ pub async fn run_pwm(
         //only do something if a new pwm instruction is givin
         let new_pwm = pwm_watch.changed().await;
         if new_pwm != pwm {
-            if pwm <= 2.5 {
+            if new_pwm <= MIN_PWM_PCT {
                 h_bridge.dis_all();
             } else {
                 h_bridge.set_duty(new_pwm);

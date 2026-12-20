@@ -15,7 +15,7 @@ use crate::{I_CORR_NUM, I_INTR, I_WATCH, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
 const CLK_FREQ: f32 = 150e6f32;
 const CYCLE_CNT: f32 = CLK_FREQ / (PWM_FREQ as f32);
 const DEAD_CYCLE_CNT: f32 = PWM_DEAD_TIME_NS * CYCLE_CNT / (1e9f32 / (PWM_FREQ as f32));
-const MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
+pub static MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
 const LEFT_LEG_CH: usize = 1;
 const RIGHT_LEG_CH: usize = 7;
 

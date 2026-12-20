@@ -12,7 +12,7 @@ use embassy_time::{Instant, Timer};
 
 use crate::{
     roll_current::RollingCurrent, saved_param::ControllerConfig, FLASH_MUT_SIZE, I_CORR_OFF,
-    I_WATCH, PWM_RANGE, PWM_WATCH, RPM_RAW_WATCH, SAFETY_WATCH, V_WATCH,
+    I_WATCH, MOT_RUN_MODE, PWM_RANGE, PWM_WATCH, RPM_RAW_WATCH, SAFETY_WATCH, V_WATCH,
 };
 use embassy_rp::{
     flash::{Async, Flash},
@@ -75,7 +75,9 @@ pub async fn be_safe(e_stop_out_p: Peri<'static, PIN_9>, dig_drive_en_p: Peri<'s
             ControllerCond::NG(contr_err) => {
                 defmt::info!("Controller Error: {:?}", contr_err);
                 dr_en.set_low();
+                MOT_RUN_MODE.signal(crate::motor::MotorRunMode::Estop);
                 e_stop_out.set_high();
+                break;
             }
         }
     }
