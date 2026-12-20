@@ -13,9 +13,8 @@ use embassy_time::{Duration, Ticker};
 use signal_filters::{MedianFilter5, Pt2Filterf32, SignalFilter};
 
 use crate::{
-    saved_param::ControllerConfig, CHANGE_THRESHOLD, FLASH_MUT_SIZE, I_CORR_NUM, I_INTR,
-    I_REF_RATE_US, I_WATCH, MESA_MON_DEL_MS, PWM_OVERRIDE, RPM_REQ_WATCH, V_CORR_NUM, V_CORR_OFF,
-    V_REF_RATE_US, V_WATCH,
+    saved_param::ControllerConfig, CHANGE_THRESHOLD, FLASH_MUT_SIZE, I_INTR, MESA_MON_DEL_MS,
+    PWM_OVERRIDE, RPM_REQ_WATCH, V_CORR_NUM, V_CORR_OFF, V_REF_RATE_US, V_WATCH,
 };
 use embassy_rp::{
     flash::{Async, Flash},
@@ -39,7 +38,6 @@ pub async fn adc_runner(
     });
     let config = Config::default();
     let mut adc_v_in = Adc::new(adc_p, Irqs, config);
-    let adc_to_mv = 1000f32 * 3.3f32 / 4095f32; //4095 discrete steps in the adc read on the pico for a max of 3.3v
 
     //Seperate pins setup
     let mut voltage_in = Channel::new_pin(vol_sens_pin, embassy_rp::gpio::Pull::None);
@@ -52,11 +50,6 @@ pub async fn adc_runner(
     //need to keep track of autotune to ignore the mesa inputs
     let mut autotune_enabled: bool = false;
     let mut autotune_watch = PWM_OVERRIDE.receiver().unwrap();
-
-    //Current sense requires filtering
-    // let mut i_spike_filter = MedianFilter5::<f32>::new();
-    let mut i_lowpass_filter = Pt2Filterf32::new();
-    i_lowpass_filter.set_cutoff_frequency(70.0, (I_REF_RATE_US as f32) / 1000000f32);
 
     //voltage sense requires filtering
     let mut v_spike_filter = MedianFilter5::<f32>::new();
@@ -79,29 +72,8 @@ pub async fn adc_runner(
     loop {
         //poll the tickers to act on the next one
         match select3(I_INTR.wait(), vol_ticker.next(), mesa_ticker.next()).await {
-            Either3::First(good_v) => {
-                //sending the converted 4095 max to voltage max
-                // grab raw data
-                // 3300mV/2 comes from TMCS chip reading 0Amps on center we use I_CORR_OFF as we
-                // zero things out on boot but it should be pretty close to 1.65v
-                // (mv-3300mV/2)*(A/mv)*(1000 mA/A) = mA
-                // ADJUST BELOW BASEd ON CUR SENSE -- Board V1 is centered at 1.65*4.3/5
-                // with a sensitivity of 3.3/5*100 mv/A (Resistor divider)
-                let raw_current =
-                    ((adc_to_mv * (good_v as f32) - 1650f32 * 3.3 / 5.0) / I_CORR_NUM) * 1000f32; //mA
-
-                //TODO --remove later let raw_current = (I_CORR_NUM * good_v as f32) / 4095f32 + *I_CORR_OFF.lock().await;
-
-                //remove spikes and outliers
-                // let despooled = i_spike_filter.update(raw_current);
-
-                //go through lowpass for additional filtering
-                // let filtered_current = i_lowpass_filter.update(raw_current);
-
-                // I_WATCH.sender().send(filtered_current);
-                I_WATCH.sender().send(raw_current);
-                // info!(",Current Sense,  {}", filtered_current);
-            }
+            //FIX this fn
+            Either3::First(_) => (),
             Either3::Second(_) => {
                 match adc_v_in.read(&mut voltage_in).await {
                     Ok(good_v) => {

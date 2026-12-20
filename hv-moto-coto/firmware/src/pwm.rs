@@ -1,18 +1,14 @@
 //Use this file to control the speed of the motor
 
 use embassy_rp::{
-    interrupt::InterruptExt,
     peripherals::{PIN_14, PIN_15, PIN_2, PIN_3, PWM_SLICE1, PWM_SLICE7},
-    pwm::{Config, Pwm},
     Peri,
 };
 
 use crate::{
     pwm_conductor::{pwm_hard_init, FullBridge},
-    DIR_WATCH, PWM_FREQ, PWM_WATCH,
+    DIR_WATCH, PWM_WATCH,
 };
-
-const PWM_DELAY_US: f32 = 1000000f32 / PWM_FREQ as f32;
 
 //Not sure if I should really do anything more than this for the dir_pin
 #[embassy_executor::task]
@@ -32,7 +28,6 @@ pub async fn run_pwm(
         pwm_hard_init(pwm_p_a, dir_p_b, pwm_p_b, dir_p_a, pwm_slice_1, pwm_slice_7);
 
     //Make sure we have direction instruction to start
-    let mut dir = dir_watch.get().await;
     let mut pwm = 0f32;
 
     let mut h_bridge = FullBridge::default();
@@ -40,7 +35,11 @@ pub async fn run_pwm(
         //only do something if a new pwm instruction is givin
         let new_pwm = pwm_watch.changed().await;
         if new_pwm != pwm {
-            h_bridge.set_duty(new_pwm);
+            if pwm <= 2.5 {
+                h_bridge.dis_all();
+            } else {
+                h_bridge.set_duty(new_pwm);
+            }
             pwm = new_pwm;
         } else {
             continue;

@@ -25,9 +25,9 @@ use ssd1306::{mode::BufferedGraphicsModeAsync, size::DisplaySize128x32, Ssd1306A
 
 use crate::{
     button::ButtonSignal, pwm_conductor::Direction, saved_param::ControllerConfig, BUTTON_SIGNAL,
-    FLASH_MUT_SIZE, I_WATCH, PWM_RANGE, RPM_RAW_WATCH,
+    FLASH_MUT_SIZE, I_WATCH, PWM_FREQ, PWM_RANGE, RPM_RAW_WATCH,
 };
-use crate::{DIR_WATCH, I_REF_RATE_US, MOT_LOOP_EN, PWM_WATCH, RPM_REF_RATE_MS};
+use crate::{DIR_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_REF_RATE_MS};
 
 //use atomics to store the pid parameters across tasks
 // convert all back to 0->1.0 normalized scale within the tasks
@@ -259,7 +259,6 @@ pub async fn run_i_pid(
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
     let mut current = 0.0; //Tracking current measurement pulling from I_WATCH
-    let mut current_ticker = Ticker::every(Duration::from_micros(I_REF_RATE_US)); //PID Refresh Rate current loop
     let mut current_pid_output;
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
 
@@ -291,7 +290,7 @@ pub async fn run_i_pid(
             {
                 break;
             }
-            current_ticker.next().await;
+            i_watch.changed().await;
             //CURRENT LOOP
             if let Some(new_current) = i_watch.try_changed() {
                 current = new_current;
@@ -304,7 +303,7 @@ pub async fn run_i_pid(
             current_pid_output = current_pid.update(
                 I_SP.load(Relaxed) as f32 / (max_i as f32),
                 current_measured_norm,
-                (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
+                1f32 / (PWM_FREQ as f32), //refresh in seconds
                 prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
             );
 
@@ -346,7 +345,6 @@ pub async fn run_rpm_pid(
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
     let mut current = 0.0; //Tracking current measurement pulling from I_WATCH
-    let mut current_ticker = Ticker::every(Duration::from_micros(I_REF_RATE_US)); //PID Refresh Rate current loop
     let mut target_current_norm = 0.0;
     let mut current_pid_output = 0.0;
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
@@ -384,7 +382,7 @@ pub async fn run_rpm_pid(
                 break;
             }
             //React to whichever ticker is up next
-            match select::select(speed_ticker.next(), current_ticker.next()).await {
+            match select::select(speed_ticker.next(), i_watch.changed()).await {
                 select::Either::First(_) => {
                     //RPM LOOP
                     if let Some(new_rpm) = rpm_watch.try_get() {
@@ -432,7 +430,7 @@ pub async fn run_rpm_pid(
                     current_pid_output = current_pid.update(
                         target_current_norm,
                         current_measured_norm,
-                        (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
+                        1f32 / (PWM_FREQ as f32), //refresh in seconds
                         prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
                     );
                 }

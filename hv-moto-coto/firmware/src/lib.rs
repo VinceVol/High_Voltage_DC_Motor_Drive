@@ -21,9 +21,7 @@ pub mod motor;
 pub static RPM_REQ_WATCH: Watch<CriticalSectionRawMutex, u16, 5> = Watch::new(); //Voltage Readout of caps
 pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
 pub static MOT_LOOP_EN: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //during autotune we dont want motor to own the pwm
-pub static I_REF_RATE_US: u64 = (5 * 1000000) / PWM_FREQ; //denom is 20KHZ 5 is measureing i every 5 pwm
-                                                          // pub static I_REF_RATE_US: u64 = (1000000) / PWM_FREQ; //denom is 20KHZ 5 is measureing i every 5 pwm
-pub static RPM_REF_RATE_MS: u64 = 20;
+pub static RPM_REF_RATE_MS: u64 = 1;
 
 //Rpms coms
 pub mod speed_sense;

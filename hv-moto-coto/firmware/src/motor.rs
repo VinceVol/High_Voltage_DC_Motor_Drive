@@ -10,7 +10,7 @@ use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
     pwm_conductor::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH,
-    FLASH_MUT_SIZE, I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH,
+    FLASH_MUT_SIZE, I_WATCH, MOT_LOOP_EN, PWM_FREQ, PWM_RANGE, PWM_WATCH, RPM_BFR_DIR_SWTCH,
     RPM_RAW_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
 };
 
@@ -30,7 +30,6 @@ pub async fn run_motor(
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
     let mut current = 0.0; //Tracking current measurement pulling from I_WATCH
-    let mut current_ticker = Ticker::every(Duration::from_micros(I_REF_RATE_US)); //PID Refresh Rate current loop
     let mut target_current_norm = 0.0;
     let mut current_pid_output = 0.0;
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
@@ -60,7 +59,6 @@ pub async fn run_motor(
             mot_en = sig;
 
             //reset the tickers to avoid weird delay buildups from missed ticks
-            current_ticker.reset();
             speed_ticker.reset();
         }
 
@@ -105,12 +103,11 @@ pub async fn run_motor(
 
             //IMPORTANT -- without resetting the ticker it loops at full speed blocking all other tasks until it gets back to the current ticker
             // without this you get ~1s delay between the low rpm + current draw + direction pin switch and the pwm pin firing
-            current_ticker.reset();
             speed_ticker.reset();
         }
 
         //React to whichever ticker is up next
-        match select::select(speed_ticker.next(), current_ticker.next()).await {
+        match select::select(speed_ticker.next(), i_watch.changed()).await {
             select::Either::First(_) => {
                 //RPM LOOP
                 if let Some(new_rpm) = rpm_watch.try_get() {
@@ -155,7 +152,7 @@ pub async fn run_motor(
                 current_pid_output = current_pid.update(
                     target_current_norm,
                     current_measured_norm,
-                    (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
+                    1f32 / (PWM_FREQ as f32), //refresh in seconds
                     prev_pwm_out == 0f32 || prev_pwm_out >= 1000f32,
                 );
                 // defmt::info!(
@@ -167,12 +164,9 @@ pub async fn run_motor(
             }
         }
 
-        // Back-EMF Feed-Forward ** FIX ignoring feed forward for now**
-        let total_command = current_pid_output; // + (feed_forward as f32) / 1000f32;
-
         // Hardware PWM output scaling (0-1000)
-        let pwm_float = total_command * 1000.0;
-        prev_pwm_out = pwm_float.clamp(0.0, 1000.0);
+        let pwm_float = current_pid_output * PWM_RANGE;
+        prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
 
         if rpm_stpt <= 30 {
             prev_pwm_out = 0f32;

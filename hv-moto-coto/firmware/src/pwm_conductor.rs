@@ -10,12 +10,12 @@ use embassy_rp::{
 };
 use rp_pac::interrupt;
 
-use crate::{I_INTR, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
+use crate::{I_CORR_NUM, I_INTR, I_WATCH, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
 
 const CLK_FREQ: f32 = 150e6f32;
 const CYCLE_CNT: f32 = CLK_FREQ / (PWM_FREQ as f32);
 const DEAD_CYCLE_CNT: f32 = PWM_DEAD_TIME_NS * CYCLE_CNT / (1e9f32 / (PWM_FREQ as f32));
-const MIN_PWM_PCT: f32 = PWM_RANGE / 10f32;
+const MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
 const LEFT_LEG_CH: usize = 1;
 const RIGHT_LEG_CH: usize = 7;
 
@@ -72,18 +72,13 @@ impl FullBridge {
                 });
             }
         }
-
-        let csr_read = rp_pac::PWM.ch(LEFT_LEG_CH).csr().read();
-        let cc_read = rp_pac::PWM.ch(LEFT_LEG_CH).cc().read();
-        // println!("The csr = {:?}", csr_read);
-        // println!("The cc = {:?}", cc_read);
     }
 
     pub fn set_direction(&mut self, new_dir: Direction) {
         self.direction = new_dir;
     }
 
-    pub fn dis_all() {
+    pub fn dis_all(&mut self) {
         rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
             w.set_a(0u16);
             w.set_b(0u16);
@@ -155,6 +150,7 @@ pub fn pwm_hard_init(
     (left_leg, right_leg)
 }
 
+const ADC_TO_MV: f32 = 1000f32 * 3.3f32 / 4095f32; //4095 discrete steps in the adc read on the pico for a max of 3.3v
 #[interrupt]
 fn PWM_IRQ_WRAP_0() {
     // Select ADC input channel for PIN_26 (which is ADC channel 0)
@@ -172,8 +168,15 @@ fn PWM_IRQ_WRAP_0() {
 
     // Read the 12-bit result register
     let good_v = rp_pac::ADC.result().read().result();
+    //sending the converted 4095 max to voltage max
+    // grab raw data
+    // 3300mV/2 comes from TMCS chip reading 0Amps on center we use I_CORR_OFF as we
+    // (mv-3300mV/2)*(A/mv)*(1000 mA/A) = mA
+    // ADJUST BELOW BASEd ON CUR SENSE -- Board V1 is centered at 1.65*4.3/5
+    // with a sensitivity of 3.3/5*100 mv/A (Resistor divider)
+    let raw_current = ((ADC_TO_MV * (good_v as f32) - 1650f32 * 3.3 / 5.0) / I_CORR_NUM) * 1000f32; //mA
+    I_WATCH.sender().send(raw_current);
     debug_low(8);
-    I_INTR.signal(good_v);
 
     //Reset the interrupt -- r in int'r'
     rp_pac::PWM.intr().write(|w| w.set_ch1(true));
