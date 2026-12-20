@@ -3,7 +3,7 @@
 use embassy_futures::select::{select, Either};
 use embassy_rp::{gpio::Input, peripherals::PIN_0, Peri};
 
-use crate::{DIR_REQ_SIG, PWM_OVERRIDE};
+use crate::{pwm_conductor::Direction, DIR_REQ_SIG, PWM_OVERRIDE};
 
 #[embassy_executor::task]
 pub async fn read_mesa_dir(dir_set: Peri<'static, PIN_0>) {
@@ -20,12 +20,8 @@ pub async fn read_mesa_dir(dir_set: Peri<'static, PIN_0>) {
                     continue;
                 };
                 match dir_in.get_level() {
-                    embassy_rp::gpio::Level::High => {
-                        DIR_REQ_SIG.signal(crate::pwm::Direction::Forward)
-                    }
-                    embassy_rp::gpio::Level::Low => {
-                        DIR_REQ_SIG.signal(crate::pwm::Direction::Reverse)
-                    }
+                    embassy_rp::gpio::Level::High => DIR_REQ_SIG.signal(Direction::Forward),
+                    embassy_rp::gpio::Level::Low => DIR_REQ_SIG.signal(Direction::Reverse),
                 }
             }
             Either::Second(new_tune) => {

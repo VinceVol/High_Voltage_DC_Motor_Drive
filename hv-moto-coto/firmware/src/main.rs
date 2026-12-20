@@ -10,7 +10,7 @@ use hv_moto_coto::display::display_runner;
 use hv_moto_coto::manual_tune::{run_i_pid, run_rpm_pid, ManTuneSig, MAN_TUNE_WATCH};
 use hv_moto_coto::motor::run_motor;
 use hv_moto_coto::safety::{are_we_safe, be_safe};
-use hv_moto_coto::{adc_runner, mesa};
+use hv_moto_coto::{adc_runner, mesa, DIR_REQ_SIG, DIR_WATCH, PWM_RANGE, PWM_WATCH};
 use panic_probe as _;
 
 use embassy_executor::Spawner;
@@ -62,7 +62,7 @@ async fn main(spawner: Spawner) {
         )
         .unwrap(),
     );
-    let _ = spawner.spawn(run_motor(flash_p).unwrap());
+    // let _ = spawner.spawn(run_motor(flash_p).unwrap());
 
     let _ = spawner.spawn(button_runner(knob_i2c).unwrap());
     let _ = spawner.spawn(display_runner(disp_i2c, flash_p).unwrap());
@@ -72,13 +72,22 @@ async fn main(spawner: Spawner) {
     let _ = spawner.spawn(run_i_pid(flash_p).unwrap());
     let _ = spawner.spawn(run_rpm_pid(flash_p).unwrap());
 
+    let mut pwm_freq = 0f32;
+
     loop {
         // info!("LED ON");
         // led.set_high();
-        Timer::after(Duration::from_millis(3000)).await;
+        if pwm_freq < PWM_RANGE {
+            pwm_freq += 5.0;
+        } else {
+            pwm_freq = 0f32;
+        }
+
+        PWM_WATCH.sender().send(pwm_freq);
+        Timer::after(Duration::from_millis(1000)).await;
 
         // info!("LED OFF");
         // led.set_low();
-        Timer::after(Duration::from_millis(3000)).await;
+        Timer::after(Duration::from_millis(1000)).await;
     }
 }

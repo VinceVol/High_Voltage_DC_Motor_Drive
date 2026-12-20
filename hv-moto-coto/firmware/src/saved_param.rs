@@ -4,13 +4,9 @@ use embassy_rp::{
     flash::{Async, Flash},
     peripherals::FLASH,
 };
-use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, watch::Receiver};
-use embassy_time::{Duration, Timer};
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex};
 
-use crate::{
-    motor::Pid, speed_sense::double_tap, CONFIG_START, FLASH_MUT_SIZE, FLOOR_TBL_CNT, MOT_LOOP_EN,
-    PWM_WATCH,
-};
+use crate::{motor::Pid, CONFIG_START, FLASH_MUT_SIZE, FLOOR_TBL_CNT};
 
 //The number of things needed to save on the flash are growing so this is here to give a way to access and
 // save new information
@@ -274,64 +270,5 @@ impl ControllerConfig {
             integral: 0.0,
             prev_error: 0.0,
         }
-    }
-
-    pub async fn load_floor_table(
-        flash_mut: &Mutex<
-            CriticalSectionRawMutex,
-            Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
-        >,
-    ) -> ([u16; FLOOR_TBL_CNT], [u16; FLOOR_TBL_CNT]) {
-        let current_config = Self::load(flash_mut).await.unwrap();
-        (
-            current_config.floor_table_rpm,
-            current_config.floor_table_pwm,
-        )
-    }
-
-    pub async fn gen_floor_tbl<'a>(
-        rpm_raw_watch: &mut Receiver<'a, CriticalSectionRawMutex, u16, 100>,
-        flash_mut: &Mutex<
-            CriticalSectionRawMutex,
-            Flash<'static, FLASH, Async, { FLASH_MUT_SIZE }>,
-        >,
-    ) {
-        defmt::info!("A");
-        //pull the current config
-        let mut current_config = Self::load(flash_mut).await.unwrap();
-
-        defmt::info!("B");
-        //disable pid controlled motor loop
-        MOT_LOOP_EN.signal(false);
-        Timer::after_secs(1).await; // give the motor loop time to fully shut down
-
-        //Find the max pwm for the rated rpm of the motor moving in 1% increments
-        let mut max_pwm = 0;
-        for pwm in (0..100).map(|i| (1000 as f64 * i as f64 / (FLOOR_TBL_CNT as f64 - 1.0)) as u16)
-        {
-            defmt::info!("Sending pwm {}", pwm);
-            PWM_WATCH.sender().send(pwm);
-            Timer::after(Duration::from_millis(50)).await; //short pause to allow controller to react
-
-            let new_rpm = double_tap(rpm_raw_watch).await;
-            if new_rpm >= current_config.max_rpm {
-                break;
-            }
-            max_pwm = pwm;
-        }
-
-        //rip through divisions of FLOOR_TBL_CNT pwm signals
-        for (i, pwm) in (0..FLOOR_TBL_CNT)
-            .map(|i| (max_pwm as f64 * i as f64 / (FLOOR_TBL_CNT as f64 - 1.0)) as u16)
-            .enumerate()
-        {
-            PWM_WATCH.sender().send(pwm);
-            Timer::after(Duration::from_millis(50)).await; //short pause to allow controller to react
-
-            current_config.floor_table_rpm[i] = double_tap(rpm_raw_watch).await;
-            current_config.floor_table_pwm[i] = pwm;
-        }
-        MOT_LOOP_EN.signal(true);
-        current_config.save(flash_mut).await.unwrap();
     }
 }

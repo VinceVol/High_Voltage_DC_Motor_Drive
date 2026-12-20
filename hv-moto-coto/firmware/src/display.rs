@@ -35,6 +35,7 @@ use ssd1306::{
 };
 
 use crate::manual_tune::enter_man_tune_screen;
+use crate::pwm_conductor::Direction;
 use crate::saved_param::MotorMode;
 use crate::DIR_REQ_SIG;
 use crate::{
@@ -53,7 +54,6 @@ enum ScreenOptions {
 #[derive(Copy, Clone, PartialEq, Eq, SelectValue, Format)]
 enum MenuOptions {
     ManualTune,
-    Autotune,
     SetRpmRange,
     SetIRange,
     SetMag,
@@ -197,7 +197,7 @@ pub async fn enter_main_screen<'a, DI>(
                     ButtonSignal::GoRight => match current_mode {
                         MotorMode::Manual => {
                             if last_rpm_stpt <= 0 && last_rpm_stpt + 50 > 0 {
-                                DIR_REQ_SIG.signal(crate::pwm::Direction::Forward);
+                                DIR_REQ_SIG.signal(Direction::Forward);
                             }
                             last_rpm_stpt += 50;
                             last_rpm_stpt = last_rpm_stpt
@@ -209,7 +209,7 @@ pub async fn enter_main_screen<'a, DI>(
                     ButtonSignal::GoLeft => match current_mode {
                         MotorMode::Manual => {
                             if last_rpm_stpt >= 0 && last_rpm_stpt - 50 < 0 {
-                                DIR_REQ_SIG.signal(crate::pwm::Direction::Reverse);
+                                DIR_REQ_SIG.signal(Direction::Reverse);
                             }
                             last_rpm_stpt -= 50;
                             last_rpm_stpt = last_rpm_stpt
@@ -282,7 +282,6 @@ pub async fn enter_menu<'a, DI>(
     // if you click this then it opens another screen where you adust this number then when
     let mut menu = Menu::with_style("Settings", style)
         .add_item("Manual Tune", "", |_| MenuOptions::ManualTune)
-        .add_item("Autotune", "", |_| MenuOptions::Autotune)
         .add_item("Set Max Rpm", "", |_| MenuOptions::SetRpmRange)
         .add_item("Set Max Current", "", |_| MenuOptions::SetIRange)
         .add_item("Set #Magnets", "", |_| MenuOptions::SetMag)
@@ -323,9 +322,6 @@ pub async fn enter_menu<'a, DI>(
         if selected != selected_value {
             selected_value = selected;
             match selected_value {
-                MenuOptions::Autotune => {
-                    ControllerConfig::gen_floor_tbl(rpm_raw_watch, flash_mut).await;
-                }
                 MenuOptions::ManualTune => {
                     enter_man_tune_screen(rpm_raw_watch, i_watch, display, flash_mut).await;
                 }

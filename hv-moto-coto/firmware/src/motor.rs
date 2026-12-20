@@ -9,9 +9,9 @@ use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, w
 use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
-    pwm::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH, FLASH_MUT_SIZE,
-    I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH, RPM_RAW_WATCH,
-    RPM_REF_RATE_MS, RPM_REQ_WATCH,
+    pwm_conductor::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH,
+    FLASH_MUT_SIZE, I_REF_RATE_US, I_WATCH, MOT_LOOP_EN, PWM_WATCH, RPM_BFR_DIR_SWTCH,
+    RPM_RAW_WATCH, RPM_REF_RATE_MS, RPM_REQ_WATCH,
 };
 
 #[embassy_executor::task]
@@ -44,7 +44,7 @@ pub async fn run_motor(
     let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
 
     //pwm output
-    let mut prev_pwm_out = 0; //PID Loop output each cycle
+    let mut prev_pwm_out = 0f32; //PID Loop output each cycle
 
     //AUTOTUNE
     //load up the flash saved autotune parameters
@@ -156,7 +156,7 @@ pub async fn run_motor(
                     target_current_norm,
                     current_measured_norm,
                     (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
-                    prev_pwm_out == 0 || prev_pwm_out >= 1000,
+                    prev_pwm_out == 0f32 || prev_pwm_out >= 1000f32,
                 );
                 // defmt::info!(
                 //     "CURRENT PID:\nnorm stpnt: {}\nnorm current: {}\noutput: {}",
@@ -172,14 +172,14 @@ pub async fn run_motor(
 
         // Hardware PWM output scaling (0-1000)
         let pwm_float = total_command * 1000.0;
-        prev_pwm_out = pwm_float.clamp(0.0, 1000.0) as i32;
+        prev_pwm_out = pwm_float.clamp(0.0, 1000.0);
 
         if rpm_stpt <= 30 {
-            prev_pwm_out = 0;
+            prev_pwm_out = 0f32;
         }
 
         //Send that pwm to the pin
-        PWM_WATCH.sender().send(prev_pwm_out as u16);
+        PWM_WATCH.sender().send(prev_pwm_out);
     }
 }
 
@@ -189,7 +189,7 @@ async fn change_directions<'a>(
 ) {
     let mut rpm = RPM_BFR_DIR_SWTCH + 100;
     //Turn motor off before switching
-    PWM_WATCH.sender().send(0);
+    PWM_WATCH.sender().send(0f32);
     while rpm > RPM_BFR_DIR_SWTCH {
         Timer::after(Duration::from_millis(20)).await;
 

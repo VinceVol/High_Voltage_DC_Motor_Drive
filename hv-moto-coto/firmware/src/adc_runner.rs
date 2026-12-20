@@ -54,7 +54,7 @@ pub async fn adc_runner(
     let mut autotune_watch = PWM_OVERRIDE.receiver().unwrap();
 
     //Current sense requires filtering
-    let mut i_spike_filter = MedianFilter5::<f32>::new();
+    // let mut i_spike_filter = MedianFilter5::<f32>::new();
     let mut i_lowpass_filter = Pt2Filterf32::new();
     i_lowpass_filter.set_cutoff_frequency(70.0, (I_REF_RATE_US as f32) / 1000000f32);
 
@@ -93,12 +93,13 @@ pub async fn adc_runner(
                 //TODO --remove later let raw_current = (I_CORR_NUM * good_v as f32) / 4095f32 + *I_CORR_OFF.lock().await;
 
                 //remove spikes and outliers
-                let despooled = i_spike_filter.update(raw_current);
+                // let despooled = i_spike_filter.update(raw_current);
 
                 //go through lowpass for additional filtering
-                let filtered_current = i_lowpass_filter.update(despooled);
+                // let filtered_current = i_lowpass_filter.update(raw_current);
 
-                I_WATCH.sender().send(filtered_current);
+                // I_WATCH.sender().send(filtered_current);
+                I_WATCH.sender().send(raw_current);
                 // info!(",Current Sense,  {}", filtered_current);
             }
             Either3::Second(_) => {

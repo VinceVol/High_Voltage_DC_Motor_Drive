@@ -7,7 +7,7 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::{button::ButtonSignal, pwm::Direction, safety::ControllerCond};
+use crate::{button::ButtonSignal, pwm_conductor::Direction, safety::ControllerCond};
 
 pub mod bus_init;
 
@@ -22,6 +22,7 @@ pub static RPM_REQ_WATCH: Watch<CriticalSectionRawMutex, u16, 5> = Watch::new();
 pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
 pub static MOT_LOOP_EN: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //during autotune we dont want motor to own the pwm
 pub static I_REF_RATE_US: u64 = (5 * 1000000) / PWM_FREQ; //denom is 20KHZ 5 is measureing i every 5 pwm
+                                                          // pub static I_REF_RATE_US: u64 = (1000000) / PWM_FREQ; //denom is 20KHZ 5 is measureing i every 5 pwm
 pub static RPM_REF_RATE_MS: u64 = 20;
 
 //Rpms coms
@@ -33,10 +34,13 @@ pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(
 
 //PWM coms to gate driver -- ie directly related to motor speed
 pub mod pwm;
+pub mod pwm_conductor;
+pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
 pub static PWM_FREQ: u64 = 20000; //20KHZ
-pub static PWM_WATCH: Watch<CriticalSectionRawMutex, u16, 5> = Watch::new();
+pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new();
 pub static PWM_INT_CNT: AtomicU16 = AtomicU16::new(0);
 pub static PWM_HALF_TIME_US: AtomicU32 = AtomicU32::new(0);
+pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
 
 //Direction coms
 pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on

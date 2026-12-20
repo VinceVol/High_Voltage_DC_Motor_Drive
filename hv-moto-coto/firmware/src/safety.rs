@@ -12,7 +12,7 @@ use embassy_time::{Instant, Timer};
 
 use crate::{
     roll_current::RollingCurrent, saved_param::ControllerConfig, FLASH_MUT_SIZE, I_CORR_OFF,
-    I_WATCH, PWM_WATCH, RPM_RAW_WATCH, SAFETY_WATCH, V_WATCH,
+    I_WATCH, PWM_RANGE, PWM_WATCH, RPM_RAW_WATCH, SAFETY_WATCH, V_WATCH,
 };
 use embassy_rp::{
     flash::{Async, Flash},
@@ -181,7 +181,7 @@ pub async fn are_we_safe(
                 }
             }
             embassy_futures::select::Either4::Third(new_rpm) => {
-                if new_rpm < STALL_RPM && cur_pwm > 300 {
+                if new_rpm < STALL_RPM && cur_pwm > 0.3 * PWM_RANGE {
                     SAFETY_WATCH
                         .sender()
                         .send(ControllerCond::NG(ControllerError::Stall));

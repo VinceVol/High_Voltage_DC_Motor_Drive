@@ -24,8 +24,8 @@ use heapless::String;
 use ssd1306::{mode::BufferedGraphicsModeAsync, size::DisplaySize128x32, Ssd1306Async};
 
 use crate::{
-    button::ButtonSignal, saved_param::ControllerConfig, BUTTON_SIGNAL, FLASH_MUT_SIZE, I_WATCH,
-    RPM_RAW_WATCH,
+    button::ButtonSignal, pwm_conductor::Direction, saved_param::ControllerConfig, BUTTON_SIGNAL,
+    FLASH_MUT_SIZE, I_WATCH, PWM_RANGE, RPM_RAW_WATCH,
 };
 use crate::{DIR_WATCH, I_REF_RATE_US, MOT_LOOP_EN, PWM_WATCH, RPM_REF_RATE_MS};
 
@@ -254,7 +254,7 @@ pub async fn run_i_pid(
 ) {
     //Setup PID components
     // direction
-    DIR_WATCH.sender().send(crate::pwm::Direction::Forward); //default to forward
+    DIR_WATCH.sender().send(Direction::Forward); //default to forward
 
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
@@ -264,7 +264,7 @@ pub async fn run_i_pid(
     let max_i = ControllerConfig::load_max_i(flash_mut).await;
 
     //pwm output
-    let mut prev_pwm_out = 0; //PID Loop output each cycle
+    let mut prev_pwm_out = 0.0; //PID Loop output each cycle
 
     //Load the parameters into the current/speed pid helper struct
     let mut current_pid = ControllerConfig::load_i_pid(flash_mut).await;
@@ -305,7 +305,7 @@ pub async fn run_i_pid(
                 I_SP.load(Relaxed) as f32 / (max_i as f32),
                 current_measured_norm,
                 (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
-                prev_pwm_out == 0 || prev_pwm_out >= 1000,
+                prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
             );
 
             if dbg_timer.elapsed().as_millis() > 400 {
@@ -323,11 +323,11 @@ pub async fn run_i_pid(
             }
 
             // Hardware PWM output scaling (0-1000)
-            let pwm_float = current_pid_output * 1000.0;
-            prev_pwm_out = pwm_float.clamp(0.0, 1000.0) as i32;
+            let pwm_float = current_pid_output * PWM_RANGE;
+            prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
 
             //Send that pwm to the pin
-            PWM_WATCH.sender().send(prev_pwm_out as u16);
+            PWM_WATCH.sender().send(prev_pwm_out);
         }
     }
 }
@@ -341,7 +341,7 @@ pub async fn run_rpm_pid(
 ) {
     //Setup PID components
     // direction
-    DIR_WATCH.sender().send(crate::pwm::Direction::Forward); //default to forward
+    DIR_WATCH.sender().send(Direction::Forward); //default to forward
 
     //current
     let mut i_watch = I_WATCH.receiver().unwrap();
@@ -358,7 +358,7 @@ pub async fn run_rpm_pid(
     let max_speed = ControllerConfig::load_max_rpm(flash_mut).await;
 
     //pwm output
-    let mut prev_pwm_out = 0; //PID Loop output each cycle
+    let mut prev_pwm_out = 0f32; //PID Loop output each cycle
 
     //watch for our turn
     let mut man_tune_watch = MAN_TUNE_WATCH.receiver().unwrap();
@@ -392,8 +392,8 @@ pub async fn run_rpm_pid(
                     }
                     let norm_rpm = rpm as f32 / max_speed as f32;
 
-                    speed_pid.kp = RPM_KP.load(Relaxed) as f32 / 1000f32;
-                    speed_pid.ki = RPM_KI.load(Relaxed) as f32 / 1000f32;
+                    speed_pid.kp = RPM_KP.load(Relaxed) as f32 / PWM_RANGE;
+                    speed_pid.ki = RPM_KI.load(Relaxed) as f32 / PWM_RANGE;
                     //update pwm based on rpm and setpnt /normalize at the same time
                     target_current_norm = speed_pid
                         .update(
@@ -427,23 +427,23 @@ pub async fn run_rpm_pid(
                     let current_measured_norm = current / (max_i as f32);
 
                     //Use previous SP
-                    current_pid.kp = I_KP.load(Relaxed) as f32 / 1000f32;
-                    current_pid.ki = I_KI.load(Relaxed) as f32 / 1000f32;
+                    current_pid.kp = I_KP.load(Relaxed) as f32 / PWM_RANGE;
+                    current_pid.ki = I_KI.load(Relaxed) as f32 / PWM_RANGE;
                     current_pid_output = current_pid.update(
                         target_current_norm,
                         current_measured_norm,
                         (I_REF_RATE_US as f32) / 10e6f32, //refresh in seconds
-                        prev_pwm_out == 0 || prev_pwm_out >= 1000,
+                        prev_pwm_out == 0f32 || prev_pwm_out >= PWM_RANGE,
                     );
                 }
             }
 
             // Hardware PWM output scaling (0-1000)
-            let pwm_float = current_pid_output * 1000.0;
-            prev_pwm_out = pwm_float.clamp(0.0, 1000.0) as i32;
+            let pwm_float = current_pid_output * PWM_RANGE;
+            prev_pwm_out = pwm_float.clamp(0.0, PWM_RANGE);
 
             //Send that pwm to the pin
-            PWM_WATCH.sender().send(prev_pwm_out as u16);
+            PWM_WATCH.sender().send(prev_pwm_out);
         }
     }
 }
