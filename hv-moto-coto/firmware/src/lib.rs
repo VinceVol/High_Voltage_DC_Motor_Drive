@@ -62,7 +62,7 @@ pub mod roll_current;
 pub static V_REF_RATE_US: u64 = (200 * 1000000) / PWM_FREQ;
 
 //Voltage sense -- AMC1311BDWVR
-pub static V_WATCH: Watch<CriticalSectionRawMutex, i64, 5> = Watch::new(); //Voltage Readout of caps
+pub static V_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //Voltage Readout of caps
 pub static V_CORR_NUM: f32 = 683f32; //Correction factor for the voltage sense/ tune on bench
 pub static V_CORR_OFF: f32 = -300f32; //Votlage offset from zero in the current sense loop
 

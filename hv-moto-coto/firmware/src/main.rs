@@ -8,7 +8,7 @@ use embassy_rp::gpio::{Input, Output};
 use hv_moto_coto::button::button_runner;
 use hv_moto_coto::display::display_runner;
 use hv_moto_coto::motor::run_motor;
-use hv_moto_coto::safety::{are_we_safe, be_safe};
+use hv_moto_coto::safety::be_safe;
 use hv_moto_coto::{adc_runner, mesa};
 use panic_probe as _;
 
@@ -42,13 +42,13 @@ async fn main(spawner: Spawner) {
 
     let _ = spawner.spawn(run_hall(p.PIN_6.into(), flash_p).unwrap());
     info!("Hall sense initiated");
-    let _ = spawner.spawn(adc_runner::adc_runner(p.PIN_28, p.PIN_27, p.ADC, flash_p).unwrap());
+    // let _ = spawner.spawn(adc_runner::adc_runner(p.PIN_28, p.PIN_27, p.ADC, flash_p).unwrap());
     info!("adc runner initiated");
-    let _ = spawner.spawn(be_safe(p.PIN_9, p.PIN_1).unwrap());
+    let _ = spawner.spawn(be_safe(p.PIN_9, p.PIN_1, p.PIN_20).unwrap());
     info!("Spawned safety loop");
-    let _ = spawner.spawn(are_we_safe(p.PIN_20, flash_p).unwrap());
+    // let _ = spawner.spawn(are_we_safe(p.PIN_20, flash_p).unwrap());
     info!("Spawned second safety loop");
-    let _ = spawner.spawn(mesa::read_mesa_dir(p.PIN_0).unwrap());
+    // let _ = spawner.spawn(mesa::read_mesa_dir(p.PIN_0).unwrap());
     info!("mesa read direction pin initiated");
     let _ = spawner.spawn(
         hv_moto_coto::pwm::run_pwm(

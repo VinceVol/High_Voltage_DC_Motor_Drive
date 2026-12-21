@@ -74,24 +74,7 @@ pub async fn adc_runner(
         match select3(I_INTR.wait(), vol_ticker.next(), mesa_ticker.next()).await {
             //FIX this fn
             Either3::First(_) => (),
-            Either3::Second(_) => {
-                match adc_v_in.read(&mut voltage_in).await {
-                    Ok(good_v) => {
-                        let raw_voltage = ((V_CORR_NUM * good_v as f32) / 4095f32) + V_CORR_OFF;
-
-                        //remove spikes and outliers
-                        let despooled = v_spike_filter.update(raw_voltage);
-
-                        //go through lowpass for additional filtering
-                        let filtered_voltage = v_lowpass_filter.update(despooled);
-                        V_WATCH.sender().send(filtered_voltage as i64);
-                        // info!("voltage sense = {}", (&filtered_voltage));
-                    }
-                    Err(_adc_error) => {
-                        info!("Error reading adc pin -- req voltage");
-                    }
-                }
-            }
+            Either3::Second(_) => (),
             Either3::Third(_) => {
                 //If you;re in manual mode then skip reading/ sending this adc info
                 match motor_mode {

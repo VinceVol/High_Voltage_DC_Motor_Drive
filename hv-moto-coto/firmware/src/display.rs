@@ -469,6 +469,8 @@ pub async fn enter_pwm_open_loop<DI>(
 
     let mut last_value = 0;
 
+    //FIX -- Reverse for now as Q2 failed open
+    DIR_REQ_SIG.signal(Direction::Reverse);
     loop {
         //Refresh display ---------------------------
         main_buf.clear();

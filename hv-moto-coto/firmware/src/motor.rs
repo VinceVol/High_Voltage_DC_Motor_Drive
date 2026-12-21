@@ -9,9 +9,10 @@ use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, w
 use embassy_time::{Duration, Ticker, Timer};
 
 use crate::{
-    pwm_conductor::Direction, saved_param::ControllerConfig, DIR_REQ_SIG, DIR_WATCH,
-    FLASH_MUT_SIZE, I_WATCH, MOT_RUN_MODE, NEW_CONT_PARA, PWM_FREQ, PWM_RANGE, PWM_WATCH,
-    RPM_BFR_DIR_SWTCH, RPM_RAW_WATCH, RPM_REF_RATE_MS,
+    pwm_conductor::{debug_low, Direction},
+    saved_param::ControllerConfig,
+    DIR_REQ_SIG, DIR_WATCH, FLASH_MUT_SIZE, I_WATCH, MOT_RUN_MODE, NEW_CONT_PARA, PWM_FREQ,
+    PWM_RANGE, PWM_WATCH, RPM_BFR_DIR_SWTCH, RPM_RAW_WATCH, RPM_REF_RATE_MS,
 };
 
 //Which mode the motor loop is in as well as the set point (f32)
@@ -143,6 +144,7 @@ pub async fn run_motor(
                 // );
             }
             select::Either::Second(_) => {
+                debug_low(8);
                 //CURRENT LOOP
                 if let Some(new_current) = i_watch.try_changed() {
                     current = new_current;
