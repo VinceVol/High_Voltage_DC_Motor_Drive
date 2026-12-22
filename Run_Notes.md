@@ -60,12 +60,78 @@ Here were the after effects alongside an image of all the cooked components.
 <div align="center">
   <img src="images/12_12_Fried_Fets_and_Drive.png" alt="the big fry" width="800">
 </div>
-
 <p align="center">
   <b>Figure 12.06.26.4:</b> <i>The BIG Fry</i>
 </p>
 
-- Q1 & Q2 G->S shorted
-- Gate Drive U1 fried & VDDB shorted to VSSB
+- Q1, Q2 & Q5 G->S shorted
+- Gate Drive U1/U2 & U5 fried & VDDB shorted to VSSB
 - R20 fried
+- CR1 Zener Shorted 
+- LS PS fried
+- Q4 cooked open
+
+## 12-19 -> 12-21
+**Firmware**
+Going into this weekend there were lots of issues, one of the biggest being the lack of dead time on the software side and relying purely on
+hardware. We believe the current 450ns dead time was the reason the board blew up at 170VDC. I learned that the needed dead time changes with
+switching voltage. Below we see the clean 450ns HW dead time set by the 45K resistor.
+
+<div align="center">
+  <img src="images/hw_dead_time.jpg" alt="hwdt" width="800">
+</div>
+<p align="center">
+  <b>Figure 12.19.26.1:</b> <i>Hardware dead time = 450ns</i>
+</p>
+
+We were able to add software dead time by using the counter compare register values alongside phase correct mode.
+
+<div align="center">
+  <img src="images/phase correct mode.png" alt="hwdt" width="800">
+</div>
+<p align="center">
+  <b>Figure 12.19.26.2:</b> <i>Phase correct mode rp2350</i>
+</p>
+
+The biggest thing here is the phase correct allows the pwm wrap interrupt to happen on center of the pwm signal, which is much more robust for
+center aligned adc reads. The counter compare A&B reg values then allow for a software dead time by seting them differently.
+
+<div align="center">
+  <img src="images/phase correct mode.png" alt="hwdt" width="800">
+</div>
+<p align="center">
+  <b>Figure 12.19.26.3:</b> <i>Phase correct mode rp2350</i>
+</p>
+
+This update also exposes some of the architectural issues with the current program. Up to this point almost everything was running on one main embassy executor
+with varying await points and lack of priorities. In reality we need something like:
+
+  *INTERRUPT DRIVEN:* **Center aligned pwm interrupt -> adc reads and safety checks -> pid loop** 
+  *EMBASSY HIGH PRIORITY EXECUTOR:* **Additional safety checks** 
+  *EMBASSY LOW PRIORITY EXECUTOR:* **Display + button + Mesa board inputs** 
+
+Without this "architecture", if you can even call it that, there can be varying delays between the pwm interrupt + adc read and when the pid loop actually receives that information.
+
+<div align="center">
+  <img src="images/Del_Pid_Resp.png" alt="hwdt" width="800">
+</div>
+<p align="center">
+  <b>Figure 12.19.26.4:</b> <i>Turquoise width = time adc read -> time pid receive| purple = pwm sig| yellow  = current sense</i>
+</p>
+
+Above you can see that when we set the screen persistence to inf that the reaction time of the pid can lag with the current setup.
+
+**Hardware**
+Stupidly I'd placed my RC filters at the things outputting the data rather than the adc pins reading the data. which left me with annoying amounts of noise. Below is an image of
+the Vsense where you can see that the isolated dc/dc power supply I used to measure the voltage was bein annoying.
+
+<div align="center">
+  <img src="images/Del_Pid_Resp.png" alt="hwdt" width="800">
+</div>
+<p align="center">
+  <b>Figure 12.19.26.5:</b> <i>1.47MHZ 93.6mv sawtooth Vsense noise</i>
+</p>
+
+This was easily fixed with some well selected rc filters soldered right to the pins of the pico board.
+
 
