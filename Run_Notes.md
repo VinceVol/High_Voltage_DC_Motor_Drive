@@ -97,10 +97,10 @@ The biggest thing here is the phase correct allows the pwm wrap interrupt to hap
 center aligned adc reads. The counter compare A&B reg values then allow for a software dead time by seting them differently.
 
 <div align="center">
-  <img src="images/phase correct mode.png" alt="hwdt" width="800">
+  <img src="images/Counter Compare.png" alt="hwdt" width="800">
 </div>
 <p align="center">
-  <b>Figure 12.19.26.3:</b> <i>Phase correct mode rp2350</i>
+  <b>Figure 12.19.26.3:</b> <i>Using counter compare to create software dead time</i>
 </p>
 
 This update also exposes some of the architectural issues with the current program. Up to this point almost everything was running on one main embassy executor
