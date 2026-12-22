@@ -97,7 +97,7 @@ The biggest thing here is the phase correct allows the pwm wrap interrupt to hap
 center aligned adc reads. The counter compare A&B reg values then allow for a software dead time by seting them differently.
 
 <div align="center">
-  <img src="images/Counter Compare.png" alt="hwdt" width="800">
+  <img src="images/Counter  Compare.png" alt="hwdt" width="800">
 </div>
 <p align="center">
   <b>Figure 12.19.26.3:</b> <i>Using counter compare to create software dead time</i>
@@ -126,7 +126,7 @@ Stupidly I'd placed my RC filters at the things outputting the data rather than 
 the Vsense where you can see that the isolated dc/dc power supply I used to measure the voltage was bein annoying.
 
 <div align="center">
-  <img src="images/Del_Pid_Resp.png" alt="hwdt" width="800">
+  <img src="images/Vsense_noise.png" alt="hwdt" width="800">
 </div>
 <p align="center">
   <b>Figure 12.19.26.5:</b> <i>1.47MHZ 93.6mv sawtooth Vsense noise</i>
