@@ -3,7 +3,7 @@
 use embassy_futures::select::{select, Either};
 use embassy_rp::{gpio::Input, peripherals::PIN_0, Peri};
 
-use crate::{pwm_conductor::Direction, DIR_REQ_SIG, PWM_OVERRIDE};
+use crate::{pwm_low_level::Direction, DIR_REQ_SIG, PWM_OVERRIDE};
 
 #[embassy_executor::task]
 pub async fn read_mesa_dir(dir_set: Peri<'static, PIN_0>) {

@@ -6,13 +6,13 @@ use embassy_rp::{
 };
 
 use crate::{
-    pwm_conductor::{pwm_hard_init, FullBridge, MIN_PWM_PCT},
+    pwm_low_level::{pwm_hard_init, FullBridge, MIN_PWM_PCT},
     DIR_WATCH, PWM_WATCH,
 };
 
 //Not sure if I should really do anything more than this for the dir_pin
 #[embassy_executor::task]
-pub async fn run_pwm(
+pub async fn pwm_init_and_listen(
     pwm_p_a: Peri<'static, PIN_2>,  //High Side Slice 1A
     dir_p_b: Peri<'static, PIN_3>,  //Low Side Slice 1B
     pwm_p_b: Peri<'static, PIN_14>, //High Side Slice 7A

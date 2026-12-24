@@ -8,10 +8,23 @@ use embassy_sync::{
 };
 
 use crate::{
-    button::ButtonSignal, motor::MotorRunMode, pwm_conductor::Direction, safety::ControllerCond,
+    button::ButtonSignal, motor::MotorRunMode, pwm_low_level::Direction,
+    safety_top_level::ControllerCond,
 };
 
-pub mod bus_init;
+//debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
+pub mod dbg_pin;
+
+//HIGH SPEED | HIGH PRIORITY -----------------------------------------------------------
+//Everything in here is interrupt driven and based on the pwm frequency
+//
+//Interrupt driven main loop
+pub mod i_am_speed;
+//PWM -- The faster half of the pwm firmware where  the main interrupt setting the pace gets fired
+pub mod pwm_low_level; //In charge of interrupts, software dead time which pins to use given a direction
+pub static PWM_FREQ: u64 = 5000; //5KHZ -- The main overarching speed setting for everything
+pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
+pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
 
 //motor loop driven by req signals
 pub mod motor;
@@ -31,30 +44,39 @@ pub static RPM_BFR_DIR_SWTCH: u16 = 100;
 pub static HALL_CNT: usize = 4; //how many samples needed for rpm feedback
 pub static CURR_DRAW_THRESH_FOR_ZERO: f32 = 0.02; //The current draw at which we say with some confidence motor is off
 pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(); //The real rpm uploads here
+                                                                                   //HIGH SPEED | HIGH PRIORITY -----------------------------------------------------------
 
-//PWM coms to gate driver -- ie directly related to motor speed
-pub mod pwm;
-pub mod pwm_conductor;
-pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
-pub static PWM_FREQ: u64 = 5000; //5KHZ
-pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new();
-pub static PWM_INT_CNT: AtomicU16 = AtomicU16::new(0);
-pub static PWM_HALF_TIME_US: AtomicU32 = AtomicU32::new(0);
-pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
+//MED SPEED | HIGH PRIORITY
+//Also important but happening over embassy exector -- safety checks mainly
+//
+//The slower half of the pwm firmware that runs on the executor
+pub mod pwm_top_level; //In charge of communicating low speed setpoint changes to the pwm_low_level
+pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //The pwm setpoint the rest of the program is requesting
+
+//LOW SPEED | LOW PRIORITY
+//Embassy executor driven -- i2c communications and other input changes from mesa
+pub mod bus_init;
+
+//DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
+pub mod display;
+
+//button -- reading the rotary encoder and sending that information to the rest of the program
+// the rotary encoder also includes a clickable button, hence the name
+pub mod button;
+pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
 
 //Direction coms
 pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on
 
 //Safety Coms
-pub mod safety;
-pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Watch::new();
+pub mod safety_top_level;
+pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Watch::new(); //low speed coms on errors
 
 //--------------------------------------------------------------------------
 //ADC Pins -- need to be checked together -- Current/Voltage/mesa stpt sense
 pub mod adc_runner;
 // Current sense TMCS1126B4
 pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 10> = Watch::new(); //Current Sense
-pub static I_CORR_NUM: f32 = 100.0 * 3.3 / 5.0; //Correction factor for the current sense 100mv/A
 pub static I_CORR_OFF: Mutex<CriticalSectionRawMutex, f32> = Mutex::new(1650f32); //Current offset from zero in the current sense loop. Calibrate when motor off
 pub static I_DEL_MS: u64 = 50; //how often should we even check the current
 pub static I_INTR: Signal<CriticalSectionRawMutex, u16> = Signal::new();
@@ -86,11 +108,3 @@ pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new();
 pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
 pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
 pub mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
-
-//DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
-pub mod display;
-
-//button -- reading the rotary encoder and sending that information to the rest of the program
-// the rotary encoder also includes a clickable button, hence the name
-pub mod button;
-pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();

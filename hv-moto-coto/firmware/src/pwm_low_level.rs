@@ -1,20 +1,13 @@
 //init functions and drivers for creating a center aligned adc read with dead time
 // on pwm channels
 
-use core::task::RawWaker;
-
-use defmt::{println, Format};
+use crate::{PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
+use defmt::Format;
 use embassy_rp::{
     interrupt::InterruptExt,
     peripherals::{PIN_14, PIN_15, PIN_2, PIN_3, PWM_SLICE1, PWM_SLICE7},
     pwm::{Config, Pwm},
     Peri,
-};
-use rp_pac::interrupt;
-
-use crate::{
-    I_CORR_NUM, I_INTR, I_WATCH, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE, V_CORR_NUM, V_CORR_OFF,
-    V_WATCH,
 };
 
 const CLK_FREQ: f32 = 150e6f32;
@@ -153,83 +146,4 @@ pub fn pwm_hard_init(
 
     //Important!! Return these so they dont get dropped
     (left_leg, right_leg)
-}
-
-const ADC_TO_MV: f32 = 1000f32 * 3.3f32 / 4095f32; //4095 discrete steps in the adc read on the pico for a max of 3.3v
-
-//This was measured when the mcu regulated voltage was = 3.3061v
-const HV_SCALE: f32 = 0.165207334;
-const HV_OFFSET: f32 = 294.0213835 + 2.0; //Adding 2.0 for adc drift
-#[interrupt]
-fn PWM_IRQ_WRAP_0() {
-    // Select ADC input channel for PIN_26 (which is ADC channel 0)
-    debug_high(8);
-    //CURRENT SENSE -------------------------------------
-    rp_pac::ADC.cs().modify(|w| {
-        w.set_en(true); // Select channel 0 for pin 26
-        w.set_ainsel(0);
-        w.set_start_once(true); // Trigger a single conversion
-    });
-
-    // Poll until conversion is complete (takes ~2us, safe inside an ISR)
-    while !rp_pac::ADC.cs().read().ready() {
-        // Spin-wait briefly for hardware flag
-    }
-
-    // Read the 12-bit result register
-    let adc_i_v = rp_pac::ADC.result().read().result();
-    //sending the converted 4095 max to voltage max
-    // grab raw data
-    // 3300mV/2 comes from TMCS chip reading 0Amps on center we use I_CORR_OFF as we
-    // (mv-3300mV/2)*(A/mv)*(1000 mA/A) = mA
-    // ADJUST BELOW BASEd ON CUR SENSE -- Board V1 is centered at 1.65*4.3/5
-    // with a sensitivity of 3.3/5*100 mv/A (Resistor divider)
-    let raw_current =
-        ((ADC_TO_MV * (adc_i_v as f32) - (1650f32 * 3.3 / 5.0)) / I_CORR_NUM) * 1000f32; //mA
-    I_WATCH.sender().send(raw_current);
-    // println!("{}", &raw_current);
-    //CURRENT SENSE -------------------------------------
-
-    //VOLTAGE SENSE -------------------------------------
-    rp_pac::ADC.cs().modify(|w| {
-        w.set_en(true); // Select channel 0 for pin 26
-        w.set_ainsel(2);
-        w.set_start_once(true); // Trigger a single conversion
-    });
-
-    while !rp_pac::ADC.cs().read().ready() {}
-
-    // Read the 12-bit result register
-    let adc_hv_v = rp_pac::ADC.result().read().result();
-    let raw_voltage = HV_SCALE * (adc_hv_v as f32) - HV_OFFSET;
-    V_WATCH.sender().send(raw_voltage);
-    //VOLTAGE SENSE -------------------------------------
-
-    //Reset the interrupt -- r in int'r'
-    rp_pac::PWM.intr().write(|w| w.set_ch1(true));
-}
-
-// --- 1. SET DEBUG PIN HIGH (GPIO 8) ---
-// debug_high(8);
-// --- 3. SET DEBUG PIN LOW (GPIO 8) ---
-// debug_low(8);
-// Define the SIO register base addresses as constants
-const SIO_BASE: usize = 0xD000_0000;
-const GPIO_OUT_SET: usize = SIO_BASE + 0x018;
-const GPIO_OUT_CLR: usize = SIO_BASE + 0x020;
-
-#[inline(always)]
-pub fn debug_high(pin: u32) {
-    unsafe {
-        // Writing a 1 to a bit in GPIO_OUT_SET forces that pin high instantly
-        core::ptr::write_volatile(GPIO_OUT_SET as *mut u32, 1 << pin);
-    }
-}
-
-#[inline(always)]
-pub fn debug_low(pin: u32) {
-    unsafe {
-        // Writing a 1 to a bit in GPIO_OUT_CLR forces that pin low instantly
-        core::ptr::write_volatile(GPIO_OUT_CLR as *mut u32, 1 << pin);
-    }
 }
