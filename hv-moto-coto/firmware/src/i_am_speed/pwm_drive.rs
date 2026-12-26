@@ -1,3 +1,4 @@
+//functions for initializing the pwm and adjusting its output
 //init functions and drivers for creating a center aligned adc read with dead time
 // on pwm channels
 
@@ -23,69 +24,52 @@ pub enum Direction {
     Reverse,
 }
 
-pub struct FullBridge {
-    direction: Direction,
-}
+pub fn h_bridge_set_duty(dir: Direction, pwm_pct: f32) {
+    //the A side of the channel is set to the inverse in the pwm_hard_init fn so
+    // we need to take the pwm_range - pwm_pct for the high side
+    // println!("Entering the set duty loop! with {}", pwm_pct);
 
-impl Default for FullBridge {
-    fn default() -> Self {
-        Self {
-            direction: Direction::Forward,
+    let pwm_pct = pwm_pct.clamp(MIN_PWM_PCT, PWM_RANGE);
+
+    let a_cycle_set = 0.5 * CYCLE_CNT * (pwm_pct / 100f32);
+    let b_cycle_set = a_cycle_set + DEAD_CYCLE_CNT;
+    //Configure the pwm compare levels and duty cycle
+
+    // println!("A_cycle = {}\nB_cycle = {}", a_cycle_set, b_cycle_set);
+
+    match dir {
+        Direction::Forward => {
+            rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
+                w.set_a(0u16);
+                w.set_b(0u16);
+            });
+            rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
+                w.set_a(a_cycle_set as u16);
+                w.set_b(b_cycle_set as u16);
+            });
+        }
+        Direction::Reverse => {
+            rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
+                w.set_a(0u16);
+                w.set_b(0u16);
+            });
+            rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
+                w.set_a(a_cycle_set as u16);
+                w.set_b(b_cycle_set as u16);
+            });
         }
     }
 }
-impl FullBridge {
-    pub fn set_duty(&mut self, pwm_pct: f32) {
-        //the A side of the channel is set to the inverse in the pwm_hard_init fn so
-        // we need to take the pwm_range - pwm_pct for the high side
-        // println!("Entering the set duty loop! with {}", pwm_pct);
 
-        let pwm_pct = pwm_pct.clamp(MIN_PWM_PCT, PWM_RANGE);
-
-        let a_cycle_set = 0.5 * CYCLE_CNT * (pwm_pct / 100f32);
-        let b_cycle_set = a_cycle_set + DEAD_CYCLE_CNT;
-        //Configure the pwm compare levels and duty cycle
-
-        // println!("A_cycle = {}\nB_cycle = {}", a_cycle_set, b_cycle_set);
-
-        match self.direction {
-            Direction::Forward => {
-                rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
-                    w.set_a(0u16);
-                    w.set_b(0u16);
-                });
-                rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
-                    w.set_a(a_cycle_set as u16);
-                    w.set_b(b_cycle_set as u16);
-                });
-            }
-            Direction::Reverse => {
-                rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
-                    w.set_a(0u16);
-                    w.set_b(0u16);
-                });
-                rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
-                    w.set_a(a_cycle_set as u16);
-                    w.set_b(b_cycle_set as u16);
-                });
-            }
-        }
-    }
-
-    pub fn set_direction(&mut self, new_dir: Direction) {
-        self.direction = new_dir;
-    }
-
-    pub fn dis_all(&mut self) {
-        rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
-            w.set_a(0u16);
-            w.set_b(0u16);
-        });
-        rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
-            w.set_a(0u16);
-            w.set_b(0u16);
-        });
-    }
+pub fn h_bridge_dis_all() {
+    rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
+        w.set_a(0u16);
+        w.set_b(0u16);
+    });
+    rp_pac::PWM.ch(RIGHT_LEG_CH).cc().write(|w| {
+        w.set_a(0u16);
+        w.set_b(0u16);
+    });
 }
 
 pub fn pwm_hard_init(

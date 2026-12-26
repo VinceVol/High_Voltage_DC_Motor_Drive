@@ -11,7 +11,7 @@ pub fn adc_read(c_to_r: AdcCh) -> u16 {
     let channel = match c_to_r {
         AdcCh::ISense => 0,
         AdcCh::MesaSense => 1,
-        AdcCh::Vsense => 2,
+        AdcCh::VSense => 2,
     };
     rp_pac::ADC.cs().modify(|w| {
         w.set_en(true); // Select channel 0 for pin 26

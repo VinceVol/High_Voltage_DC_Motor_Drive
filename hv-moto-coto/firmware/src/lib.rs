@@ -1,16 +1,11 @@
 #![no_std]
-// #![warn(missing_docs)]
-
-use core::sync::atomic::{AtomicU16, AtomicU32};
+#![warn(missing_docs)]
 
 use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::{
-    button::ButtonSignal, motor::MotorRunMode, pwm_low_level::Direction,
-    safety_top_level::ControllerCond,
-};
+use crate::{button::ButtonSignal, pwm_low_level::Direction, safety_top_level::ControllerCond};
 
 //debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
 pub mod dbg_pin;
@@ -27,7 +22,7 @@ pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
 pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
 
 //motor loop driven by req signals
-pub mod motor;
+// pub mod motor;
 //AUTO MODE -- TRUE
 // Read the voltage readout from the mesa pin
 //
@@ -35,11 +30,11 @@ pub mod motor;
 // Use the knob to change setpoints
 pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
 pub static RPM_REF_RATE_MS: u64 = 1;
-pub static MOT_RUN_MODE: Signal<CriticalSectionRawMutex, MotorRunMode> = Signal::new(); //Switch between RPM/Current/pwm modes of the main motor loop
+// pub static MOT_RUN_MODE: Signal<CriticalSectionRawMutex, MotorRunMode> = Signal::new(); //Switch between RPM/Current/pwm modes of the main motor loop
 pub static NEW_CONT_PARA: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //Let the main loop know whetehr or not to update the ki,kp for current and rpm loops
 
 //Rpms coms
-pub mod speed_sense;
+// pub mod speed_sense;
 pub static RPM_BFR_DIR_SWTCH: u16 = 100;
 pub static HALL_CNT: usize = 4; //how many samples needed for rpm feedback
 pub static CURR_DRAW_THRESH_FOR_ZERO: f32 = 0.02; //The current draw at which we say with some confidence motor is off
@@ -69,12 +64,9 @@ pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal
 pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on
 
 //Safety Coms
-pub mod safety_top_level;
 pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Watch::new(); //low speed coms on errors
 
 //--------------------------------------------------------------------------
-//ADC Pins -- need to be checked together -- Current/Voltage/mesa stpt sense
-pub mod adc_runner;
 // Current sense TMCS1126B4
 pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 10> = Watch::new(); //Current Sense
 pub static I_CORR_OFF: Mutex<CriticalSectionRawMutex, f32> = Mutex::new(1650f32); //Current offset from zero in the current sense loop. Calibrate when motor off

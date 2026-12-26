@@ -79,6 +79,19 @@ async fn main(spawner: Spawner) {
     let debug_pin = Output::new(p.PIN_8, embassy_rp::gpio::Level::Low);
     core::mem::forget(debug_pin); // Keeps pin configured, avoids ownership headaches
 
+    //Initialize int driven mutexes and pwm peripherals
+    let pre_chg_fet_gpio = Output::new(p.PIN_20, embassy_rp::gpio::Level::Low);
+    let dr_en = Output::new(p.PIN_1, embassy_rp::gpio::Level::Low);
+
+    //init mutexes
+    hv_moto_coto::i_am_speed::PRE_CHG_FET.lock(|cell| *cell.borrow_mut() = Some(pre_chg_fet_gpio));
+    hv_moto_coto::i_am_speed::DR_EN.lock(|cell| *cell.borrow_mut() = Some(dr_en));
+    hv_moto_coto::i_am_speed::PWM_COMMAND.lock(|cell| *cell.borrow_mut() = 0f32);
+
+    //pwm hardware init
+    let (_left, _right) =
+        pwm_hard_init(pwm_p_a, dir_p_b, pwm_p_b, dir_p_a, pwm_slice_1, pwm_slice_7);
+
     // Configure and start the HIGH priority executor FIRST.
     // On Cortex-M33 (RP2350), lower priority numbers = higher urgency (P0 > P1 > ... > P15).
     // IMPORTANT: You MUST set the priority BEFORE calling `.start()` and NOT unmask it manually.
