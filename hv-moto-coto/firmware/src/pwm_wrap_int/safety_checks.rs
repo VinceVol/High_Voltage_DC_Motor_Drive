@@ -8,8 +8,8 @@ use embassy_sync::{
 };
 use embassy_time::Instant;
 
-use crate::i_am_speed::{
-    pwm_drive::{h_bridge_dis_all, h_bridge_set_duty, Direction},
+use crate::pwm_wrap_int::{
+    pwm_drive::{h_bridge_dis_all, h_bridge_set_duty},
     *,
 };
 
@@ -31,8 +31,8 @@ pub enum ControllerState {
 impl ControllerState {
     fn startup() -> Self {
         //disable eveything on startup
-        PRE_CHG_FET.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //Go through pre charge resistor
-        DR_EN.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //disable gate drives
+        PRE_CHG_FET_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //Go through pre charge resistor
+        DR_EN_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //disable gate drives
         h_bridge_dis_all(); //turn pwm fully off
 
         //Run the precharge fn
@@ -44,15 +44,15 @@ impl ControllerState {
     }
     fn set_normal(&mut self) {
         if *self == ControllerState::PreCharge {
-            PRE_CHG_FET.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_high()); //bypass pre charge resistor
-            DR_EN.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_high()); //enable gate drives
+            PRE_CHG_FET_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_high()); //bypass pre charge resistor
+            DR_EN_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_high()); //enable gate drives
 
             let cur_dir = DIR_COMMAND.lock(|cell| cell.borrow().clone());
             *self = ControllerState::NormalOp(cur_dir);
         }
     }
     fn trig_err(&mut self, error_state: ControllerError) {
-        DR_EN.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //disable gate drives
+        DR_EN_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_low()); //disable gate drives
         h_bridge_dis_all(); //turn pwm fully off
         *self = ControllerState::NG(error_state);
     }

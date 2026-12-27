@@ -1,8 +1,9 @@
-//functions for initializing the pwm and adjusting its output
-//init functions and drivers for creating a center aligned adc read with dead time
-// on pwm channels
+/*!
+functions for initializing the pwm and adjusting its output
+init functions and drivers for creating a center aligned adc read with dead time on pwm channels
+ */
 
-use crate::{PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
+use crate::{pwm_wrap_int::MIN_PWM_PCT, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
 use defmt::Format;
 use embassy_rp::{
     interrupt::InterruptExt,
@@ -11,12 +12,17 @@ use embassy_rp::{
     Peri,
 };
 
+///#Local Variables
 const CLK_FREQ: f32 = 150e6f32;
+///MCU Clock Frequency
 const CYCLE_CNT: f32 = CLK_FREQ / (PWM_FREQ as f32);
+///Number of counts in one pwm cycle wrap
 const DEAD_CYCLE_CNT: f32 = PWM_DEAD_TIME_NS * CYCLE_CNT / (1e9f32 / (PWM_FREQ as f32));
-pub static MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
+///Number of counts between b_cycle_set and a_cycle_set to achieve dead time
 const LEFT_LEG_CH: usize = 1;
+///Hardware channel pertaining to the left leg of the h bridge
 const RIGHT_LEG_CH: usize = 7;
+///Hardware channel pertaining to the right leg of the h bridge
 
 #[derive(Clone, Copy, PartialEq, Eq, Format)]
 pub enum Direction {
@@ -24,6 +30,14 @@ pub enum Direction {
     Reverse,
 }
 
+/// This function sets the duty cycle of the **LEFT_LEG_CH** & **RIGHT_LEG_CH** using the counter compare *.cc()*
+/// the *a_cycle_set* & *b_cycle_set* signify the upper and lower same leg fet signals and hence *b_cycle_set - a_cycle_set =* **DEAD_TIME**.
+/// Figure 118 in the [datasheet](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-3-rp2350-datasheet.pdf#page=977)
+/// shows the use of *counter compare* alongside *phase-correct mode* to achieve something similar to what we're doing here.
+///
+/// #Safety
+/// *b_cycle_set - a_cycle_set =* **DEAD_TIME** must be positive or you'll be relying soley on hardware dead time which has shown itslef to be
+/// fatal at 400us
 pub fn h_bridge_set_duty(dir: Direction, pwm_pct: f32) {
     //the A side of the channel is set to the inverse in the pwm_hard_init fn so
     // we need to take the pwm_range - pwm_pct for the high side

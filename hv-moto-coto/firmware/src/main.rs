@@ -52,12 +52,7 @@ async fn low_prio_task() {
 }
 
 #[entry]
-fn main() -> ! {
-    let _p = embassy_rp::init(Default::default());
-}
-
-#[entry]
-async fn main(spawner: Spawner) {
+async fn main(spawner: Spawner) -> ! {
     // Initialize RP2350 peripherals/i2c/spi
     let p = embassy_rp::init(Default::default());
 

@@ -1,11 +1,11 @@
 #![no_std]
+// #![deny(missing_docs)]
 #![warn(missing_docs)]
+#![warn(clippy::missing_docs_in_private_items)]
 
 use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
-
-use crate::{button::ButtonSignal, pwm_low_level::Direction, safety_top_level::ControllerCond};
 
 //debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
 pub mod dbg_pin;
@@ -14,9 +14,8 @@ pub mod dbg_pin;
 //Everything in here is interrupt driven and based on the pwm frequency
 //
 //Interrupt driven main loop
-pub mod i_am_speed;
+pub mod pwm_wrap_int;
 //PWM -- The faster half of the pwm firmware where  the main interrupt setting the pace gets fired
-pub mod pwm_low_level; //In charge of interrupts, software dead time which pins to use given a direction
 pub static PWM_FREQ: u64 = 5000; //5KHZ -- The main overarching speed setting for everything
 pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
 pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
@@ -28,7 +27,7 @@ pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
 //
 // MAN MODE -- FALSE
 // Use the knob to change setpoints
-pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
+// pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
 pub static RPM_REF_RATE_MS: u64 = 1;
 // pub static MOT_RUN_MODE: Signal<CriticalSectionRawMutex, MotorRunMode> = Signal::new(); //Switch between RPM/Current/pwm modes of the main motor loop
 pub static NEW_CONT_PARA: Signal<CriticalSectionRawMutex, bool> = Signal::new(); //Let the main loop know whetehr or not to update the ki,kp for current and rpm loops
@@ -45,7 +44,6 @@ pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(
 //Also important but happening over embassy exector -- safety checks mainly
 //
 //The slower half of the pwm firmware that runs on the executor
-pub mod pwm_top_level; //In charge of communicating low speed setpoint changes to the pwm_low_level
 pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //The pwm setpoint the rest of the program is requesting
 
 //LOW SPEED | LOW PRIORITY
@@ -53,18 +51,18 @@ pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //T
 pub mod bus_init;
 
 //DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
-pub mod display;
+// pub mod display;
 
 //button -- reading the rotary encoder and sending that information to the rest of the program
 // the rotary encoder also includes a clickable button, hence the name
-pub mod button;
-pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
+// pub mod button;
+// pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
 
 //Direction coms
-pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on
+// pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on
 
 //Safety Coms
-pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Watch::new(); //low speed coms on errors
+// pub static SAFETY_WATCH: Watch<CriticalSectionRawMutex, ControllerCond, 5> = Watch::new(); //low speed coms on errors
 
 //--------------------------------------------------------------------------
 // Current sense TMCS1126B4
@@ -81,7 +79,7 @@ pub static V_CORR_NUM: f32 = 683f32; //Correction factor for the voltage sense/ 
 pub static V_CORR_OFF: f32 = -300f32; //Votlage offset from zero in the current sense loop
 
 //Mesa coms -- communications from either a mesa board or user buttons (CNC or manual machine)
-pub mod mesa;
+// pub mod mesa;
 pub static CHANGE_THRESHOLD: i16 = 150; //Assuming the voltage output is imperfect out of the mesa, what's the threshold
 pub static MESA_MON_DEL_MS: u64 = 50; //how often should we even check the mesa board outputs
 
@@ -92,11 +90,11 @@ unsafe extern "C" {
     static CONFIG_START: u32;
 }
 pub static FLASH_MUT_SIZE: usize = 2048 * 1024; //The allocated space for all saved variables
-pub mod saved_param; //module to save all the configuration information for the controller
+                                                // pub mod saved_param; //module to save all the configuration information for the controller
 
 //Autotune -- Want to use a lookup table to get close to the requested speed and obviously tune the PID perameters to prevent oscillations but promote fast response
 // pub mod autotune;
 pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
 pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
 pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
-pub mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
+                                  // pub mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune
