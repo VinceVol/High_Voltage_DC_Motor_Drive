@@ -1,7 +1,7 @@
 use defmt::Format;
 use embassy_time::{Duration, Instant, Ticker, Timer};
+use modulino::Knob;
 //tasks related to interfacing with the rotary encoder/ button
-use modulino::async_feature::Knob;
 
 use crate::{bus_init::TwiDevice, BUTTON_SIGNAL};
 

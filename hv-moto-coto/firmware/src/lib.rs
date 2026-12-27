@@ -7,6 +7,8 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
+use crate::button::ButtonSignal;
+
 //debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
 pub mod dbg_pin;
 
@@ -55,8 +57,8 @@ pub mod bus_init;
 
 //button -- reading the rotary encoder and sending that information to the rest of the program
 // the rotary encoder also includes a clickable button, hence the name
-// pub mod button;
-// pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
+pub mod button;
+pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
 
 //Direction coms
 // pub static DIR_WATCH: Watch<CriticalSectionRawMutex, Direction, 5> = Watch::new(); //The direction set by the motor loop for others to act on
@@ -70,7 +72,6 @@ pub static I_WATCH: Watch<CriticalSectionRawMutex, f32, 10> = Watch::new(); //Cu
 pub static I_CORR_OFF: Mutex<CriticalSectionRawMutex, f32> = Mutex::new(1650f32); //Current offset from zero in the current sense loop. Calibrate when motor off
 pub static I_DEL_MS: u64 = 50; //how often should we even check the current
 pub static I_INTR: Signal<CriticalSectionRawMutex, u16> = Signal::new();
-pub mod roll_current;
 pub static V_REF_RATE_US: u64 = (200 * 1000000) / PWM_FREQ;
 
 //Voltage sense -- AMC1311BDWVR

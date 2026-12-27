@@ -3,7 +3,13 @@ functions for initializing the pwm and adjusting its output
 init functions and drivers for creating a center aligned adc read with dead time on pwm channels
  */
 
-use crate::{pwm_wrap_int::MIN_PWM_PCT, PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE};
+use crate::{
+    pwm_wrap_int::{
+        safety_checks::{get_controller_state, ControllerState},
+        MIN_PWM_PCT,
+    },
+    PWM_DEAD_TIME_NS, PWM_FREQ, PWM_RANGE,
+};
 use defmt::Format;
 use embassy_rp::{
     interrupt::InterruptExt,
@@ -26,19 +32,30 @@ const RIGHT_LEG_CH: usize = 7;
 
 #[derive(Clone, Copy, PartialEq, Eq, Format)]
 pub enum Direction {
+    /// Motor goes clockwise
     Forward,
+
+    /// Motor goes counter clockwise
     Reverse,
 }
 
-/// This function sets the duty cycle of the **LEFT_LEG_CH** & **RIGHT_LEG_CH** using the counter compare *.cc()*
-/// the *a_cycle_set* & *b_cycle_set* signify the upper and lower same leg fet signals and hence *b_cycle_set - a_cycle_set =* **DEAD_TIME**.
+/// # PWM CONTROL - MCU
+/// This function sets the duty cycle of the `LEFT_LEG_CH` & `RIGHT_LEG_CH` using the counter compare `.cc()`
+/// the `a_cycle_set` & `b_cycle_set` signify the upper and lower same leg fet signals and hence `b_cycle_set - a_cycle_set = DEAD_TIME`.
 /// Figure 118 in the [datasheet](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-3-rp2350-datasheet.pdf#page=977)
 /// shows the use of *counter compare* alongside *phase-correct mode* to achieve something similar to what we're doing here.
 ///
 /// #Safety
-/// *b_cycle_set - a_cycle_set =* **DEAD_TIME** must be positive or you'll be relying soley on hardware dead time which has shown itslef to be
+/// `b_cycle_set - a_cycle_set = DEAD_TIME` must be positive or you'll be relying soley on hardware dead time which has shown itslef to be
 /// fatal at 400us
 pub fn h_bridge_set_duty(dir: Direction, pwm_pct: f32) {
+    // IMPORTANT: Before doing anything with this public facing fn we need to make sure
+    // the controller state in in NormalOp
+    if !matches!(get_controller_state(), ControllerState::NormalOp(_)) {
+        h_bridge_dis_all();
+        return;
+    }
+
     //the A side of the channel is set to the inverse in the pwm_hard_init fn so
     // we need to take the pwm_range - pwm_pct for the high side
     // println!("Entering the set duty loop! with {}", pwm_pct);
@@ -75,6 +92,7 @@ pub fn h_bridge_set_duty(dir: Direction, pwm_pct: f32) {
     }
 }
 
+/// Public fn for disabling the drives
 pub fn h_bridge_dis_all() {
     rp_pac::PWM.ch(LEFT_LEG_CH).cc().write(|w| {
         w.set_a(0u16);
@@ -86,6 +104,9 @@ pub fn h_bridge_dis_all() {
     });
 }
 
+/// Public pwm/ pwm interrupt initialization function
+/// uses a mix of embassy and pac tools to set up the `PWM_WRAP_INT0` to be phase aligned
+/// and associated with the proper pwm slices
 pub fn pwm_hard_init(
     pwm_p_a: Peri<'static, PIN_2>,  //High Side Slice 1A
     dir_p_b: Peri<'static, PIN_3>,  //Low Side Slice 1B
