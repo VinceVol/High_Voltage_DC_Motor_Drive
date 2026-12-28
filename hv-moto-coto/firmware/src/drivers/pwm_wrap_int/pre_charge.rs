@@ -66,6 +66,11 @@ impl PreChargeState {
     }
 }
 
+struct PreChargeCircuit {
+    state: PreChargeState,
+    todo!();
+}
+
 // ****************************************************************************************************************************************************
 // # LOCAL VARIABLES
 // ****************************************************************************************************************************************************
@@ -259,6 +264,7 @@ fn converged(new_volt: u16) -> bool {
     if RIPPLE_CNT_IN_CLEAR.load(Relaxed) == 0 {
         RIPPLE_MIN.store(new_volt, Relaxed);
         RIPPLE_MAX.store(new_volt, Relaxed);
+        RIPPLE_CNT_IN_CLEAR.fetch_add(1, Relaxed);
         return false;
     }
 
@@ -273,6 +279,8 @@ fn converged(new_volt: u16) -> bool {
     if RIPPLE_MAX.load(Relaxed) - RIPPLE_MIN.load(Relaxed) <= RIPPLE_VPP_TO_CLEAR {
         RIPPLE_CNT_IN_CLEAR.fetch_add(1, Relaxed);
     } else {
+        RIPPLE_MIN.store(0, Relaxed);
+        RIPPLE_MAX.store(200, Relaxed);
         RIPPLE_CNT_IN_CLEAR.store(0, Relaxed);
     }
 
