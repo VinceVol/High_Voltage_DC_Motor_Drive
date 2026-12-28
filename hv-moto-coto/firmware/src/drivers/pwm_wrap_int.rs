@@ -20,6 +20,7 @@ pub mod adc_reader;
 pub mod pre_charge;
 pub mod pwm_drive;
 pub mod safety_checks;
+pub mod pid;
 
 // ****************************************************************************************************************************************************
 // # GLOBAL VARIABLES

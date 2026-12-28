@@ -45,7 +45,7 @@ pub enum Direction {
 /// Figure 118 in the [datasheet](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-3-rp2350-datasheet.pdf#page=977)
 /// shows the use of *counter compare* alongside *phase-correct mode* to achieve something similar to what we're doing here.
 ///
-/// #Safety
+/// # Safety
 /// `b_cycle_set - a_cycle_set = DEAD_TIME` must be positive or you'll be relying soley on hardware dead time which has shown itslef to be
 /// fatal at 400us
 pub fn h_bridge_set_duty(dir: Direction, pwm_pct: f32) {
