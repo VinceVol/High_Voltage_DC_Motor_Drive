@@ -7,28 +7,72 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::button::ButtonSignal;
+use crate::app::button::ButtonSignal;
+
+// ****************************************************************************************************************************************************
+// # MODULES
+// ****************************************************************************************************************************************************
+pub mod drivers {
+    //! **High priority items running at the hardware level**
+    //!
+    //! # Priority 1 -- Hall Sensor
+    //! The hall sensor/ rpm readout is the number one priority and can be done through the **TODO INT**.
+    //! I believe the goal here will be to write the last gap in rising or falling edges on the hall readout
+    //! to DMA to be interpreted in the `pwm_wrap_int`
+    //!
+    //! # Priority 2 -- Current Sense & PWM Loop
+    //! Driven by the main high speed frequency setting `PWM_FREQ` and triggering at each pwm wrap, this
+    //! line item is contained in the `pwm_wrap_int` module. At a high level this module is responsible for the following
+    //! tasks:
+    //!    1. Reading the ADC pins
+    //!    2. Doing safety checks on ADC readings
+    //!    3. Owning the precharge circuit
+    //!    4. Owning PWM operation -- duty cycle -- dead time -- shut down
+    //!
+    pub mod pwm_wrap_int;
+}
+
+pub mod app {
+    //! **Low priority items running on an embassy executor**
+    //!
+    //! # I2C Bus
+    //! Setup to run asynchronously -- coinciding with the embassy executor -- the i2c bus
+    //! holds the `button` and `display` modules whilst being initialized by the `bus_init` module.
+    //!
+    //! ## Display
+    //! The display itself is a ssd1306 and uses the `manual_tune` module as an aid for going through
+    //! the tuning parameters of the motor. The `display` module itself contains all the methods that
+    //! create a cruddy GUI for the motor controller.
+    //!
+    //! # The Flash
+    //! The flash is being written and read in the `saved_param` module
+    //!
+    //! # Mesa
+    //! The `mesa` module holes all things related to communicating with *Linux CNC* or other controllers
+    //! through:
+    //!   1. GPIO for direction
+    //!   2. ADC for speed setpoint
+    //!
+    pub mod bus_init;
+    pub mod button;
+    // pub mod mesa;
+    // pub mod display;
+    // pub mod manual_tune;
+    // pub mod saved_param;
+}
 
 //debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
 pub mod dbg_pin;
 
-//HIGH SPEED | HIGH PRIORITY -----------------------------------------------------------
-//Everything in here is interrupt driven and based on the pwm frequency
+// ****************************************************************************************************************************************************
+// # GLOBAL VARIABLES
+// ****************************************************************************************************************************************************
+// TODO: All these global variables need lots of cleaning up that i'll do in future revisions
 //
-//Interrupt driven main loop
-pub mod pwm_wrap_int;
-//PWM -- The faster half of the pwm firmware where  the main interrupt setting the pace gets fired
 pub static PWM_FREQ: u64 = 5000; //5KHZ -- The main overarching speed setting for everything
 pub static PWM_RANGE: f32 = 100.0; //100 = fully on || 0 = fully off
 pub static PWM_DEAD_TIME_NS: f32 = 2000f32; //rising and falling edge dead time
 
-//motor loop driven by req signals
-// pub mod motor;
-//AUTO MODE -- TRUE
-// Read the voltage readout from the mesa pin
-//
-// MAN MODE -- FALSE
-// Use the knob to change setpoints
 // pub static DIR_REQ_SIG: Signal<CriticalSectionRawMutex, Direction> = Signal::new(); //Voltage Readout of caps
 pub static RPM_REF_RATE_MS: u64 = 1;
 // pub static MOT_RUN_MODE: Signal<CriticalSectionRawMutex, MotorRunMode> = Signal::new(); //Switch between RPM/Current/pwm modes of the main motor loop
@@ -41,23 +85,10 @@ pub static HALL_CNT: usize = 4; //how many samples needed for rpm feedback
 pub static CURR_DRAW_THRESH_FOR_ZERO: f32 = 0.02; //The current draw at which we say with some confidence motor is off
 pub static RPM_RAW_WATCH: Watch<CriticalSectionRawMutex, u16, 100> = Watch::new(); //The real rpm uploads here
                                                                                    //HIGH SPEED | HIGH PRIORITY -----------------------------------------------------------
-
-//MED SPEED | HIGH PRIORITY
-//Also important but happening over embassy exector -- safety checks mainly
-//
-//The slower half of the pwm firmware that runs on the executor
 pub static PWM_WATCH: Watch<CriticalSectionRawMutex, f32, 5> = Watch::new(); //The pwm setpoint the rest of the program is requesting
-
-//LOW SPEED | LOW PRIORITY
-//Embassy executor driven -- i2c communications and other input changes from mesa
-pub mod bus_init;
-
-//DISPLAY -- Self explanatory, want to know the rpm readout and be able to change settings on the fly
-// pub mod display;
 
 //button -- reading the rotary encoder and sending that information to the rest of the program
 // the rotary encoder also includes a clickable button, hence the name
-pub mod button;
 pub static BUTTON_SIGNAL: Signal<CriticalSectionRawMutex, ButtonSignal> = Signal::new();
 
 //Direction coms
@@ -80,7 +111,6 @@ pub static V_CORR_NUM: f32 = 683f32; //Correction factor for the voltage sense/ 
 pub static V_CORR_OFF: f32 = -300f32; //Votlage offset from zero in the current sense loop
 
 //Mesa coms -- communications from either a mesa board or user buttons (CNC or manual machine)
-// pub mod mesa;
 pub static CHANGE_THRESHOLD: i16 = 150; //Assuming the voltage output is imperfect out of the mesa, what's the threshold
 pub static MESA_MON_DEL_MS: u64 = 50; //how often should we even check the mesa board outputs
 
@@ -98,4 +128,3 @@ pub static FLASH_MUT_SIZE: usize = 2048 * 1024; //The allocated space for all sa
 pub static PWM_OVERRIDE: Watch<CriticalSectionRawMutex, bool, 5> = Watch::new(); //tells mesa loop to stop requesting direction and rpm
 pub static FLOOR_TBL_CNT: usize = 24; //Number of items in the floor lookup table for pwm to rpm
 pub static PI_TBL_CNT: usize = 3; //Number of items in the PID lookup table
-                                  // pub mod manual_tune; //The sequencing and display adjustments needed to walk user throguh a manual tune

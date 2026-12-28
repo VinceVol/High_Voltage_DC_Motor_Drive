@@ -18,7 +18,7 @@ use embassy_rp::gpio::Output;
 use embassy_sync::blocking_mutex::{raw::CriticalSectionRawMutex, Mutex};
 use embassy_time::Instant;
 
-use crate::pwm_wrap_int::safety_checks::{
+use crate::drivers::pwm_wrap_int::safety_checks::{
     get_controller_state, set_controller_normal, trig_controller_err, ControllerState,
 };
 
