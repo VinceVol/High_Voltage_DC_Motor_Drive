@@ -6,6 +6,7 @@ use defmt_rtt as _;
 use embassy_embedded_hal::shared_bus::asynch::i2c::I2cDevice;
 use embassy_rp::gpio::{Input, Output};
 use hv_moto_coto::{
+    drivers::pwm_wrap_int::{init_pre_charge_slot, pre_charge::PreChargeCircuit},
     pwm_wrap_int::{pwm_drive::pwm_hard_init, safety_checks::startup_controller},
     *,
 };
@@ -36,11 +37,14 @@ async fn main(spawner: Spawner) {
     let debug_pin = Output::new(p.PIN_8, embassy_rp::gpio::Level::Low);
     core::mem::forget(debug_pin); // Keeps pin configured, avoids ownership headaches
 
-    //Initialize the mutexes that control
-    let dr_en_gpio = Output::new(p.PIN_1, embassy_rp::gpio::Level::Low);
-    pwm_wrap_int::safety_checks::init_dr_en_gpio(dr_en_gpio);
+    //Initialize precharge
+    // SAFETY: pre_charge_gpio must start low or we'll blow everything up
     let pre_charge_gpio = Output::new(p.PIN_20, embassy_rp::gpio::Level::Low);
-    pwm_wrap_int::pre_charge::init_pre_charge_gpio(pre_charge_gpio);
+    let pre_charge_circuit = PreChargeCircuit::init(pre_charge_gpio);
+    init_pre_charge_slot(pre_charge_circuit);
+
+    //Initialize controller
+    let dr_en_gpio = Output::new(p.PIN_1, embassy_rp::gpio::Level::Low);
 
     //Initialize pwm -- _left and _right need to live on so the embassy initialized
     // pwm objects dont get dropped

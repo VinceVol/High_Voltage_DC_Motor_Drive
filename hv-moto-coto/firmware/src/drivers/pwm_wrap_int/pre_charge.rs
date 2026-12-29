@@ -10,6 +10,8 @@
 //!
 //! Furthermore a few public facing functions are used to interface with opening and
 //! closing the fet
+use core::sync::atomic::{AtomicU8, Ordering};
+
 use embassy_rp::gpio::Output;
 use embassy_time::Instant;
 
@@ -53,18 +55,15 @@ pub enum PreChargeFault {
     ImproperTrigger,
 }
 
-/// Simple methods for PreChargeState to indicate status
-impl PreChargeState {
-    /// Check whether the pre charge state is generally faulted
-    fn is_faulted(&self) -> bool {
-        matches!(self, Self::Faulted(_))
-    }
-}
+/// `AtomicU8` wrapper for `PreChargeState` such that the state can be written and read to at high speeds
+pub struct AtomicPreChargeState(AtomicU8);
 
 ///`PreChargeCircuit` marks the struct containing all pertanent information for the precharge circuit that must live on past
 /// a single function call
+///
+/// The `PreChargeState` itself needs to be accessible to other functions and is stored within it's own atomic: `AtomicPreChargeState`
 pub struct PreChargeCircuit {
-    /// state = current state of the ciruit
+    /// `state` owns the ISR `PreChargeState`
     state: PreChargeState,
 
     /// `fet` controls the gpio that en or disables the fet
@@ -85,24 +84,62 @@ pub struct PreChargeCircuit {
 }
 
 // ****************************************************************************************************************************************************
+// # GLOBAL VARIABLES
+// ****************************************************************************************************************************************************
+//
+/// publicly accessible pre charge circuit state.
+/// - `.store` is only happening within the module
+/// - `.load` is accessible everywhere
+///
+/// The atomic should mainly be used by the *app/controller.rs* module to decide when the controller is
+/// ok to move into the `NormalOp` state
+pub static PRE_CHARGE_STATE: AtomicPreChargeState =
+    AtomicPreChargeState::new(PreChargeState::FetOpenCharging);
+
+// ****************************************************************************************************************************************************
 // # LOCAL VARIABLES
 // ****************************************************************************************************************************************************
-/// ### Timeout Fault
+// ### Timeout Fault
 /// How much time do we have to hit the `THRESH_VOLT_CHG`
 const THRESH_TIME_TO_PANIC_MS: u64 = 500;
 /// The voltage threwhold we'd like to cross during precharge
 const THRESH_VOLT_CHG: f32 = 150f32;
 
-/// ### Ripple Fault
+// ### Ripple Fault
+/// How much total time the precharge circuit must be in action to stop trying to reach a steady state voltage on the bus.
 const RIPPLE_TIME_TO_PANIC_MS: u64 = THRESH_TIME_TO_PANIC_MS + 500;
+
+/// The number of good in range voltage readings needed to wrap up the precharge sequence
 const RIPPLE_CNT_TO_PASS: u16 = 1000;
+
+/// The voltage range *vpp* allowed to continue adding to the `RIPPLE_CNT_TO_PASS`
 const RIPPLE_VPP_TO_CLEAR: u16 = 3;
+
+/// Default max ripple setting
 const RIPPLE_MAX_DEF: u16 = 200;
+
+/// Default min ripple setting
 const RIPPLE_MIN_DEF: u16 = 0;
 
 // ****************************************************************************************************************************************************
 // # PUBLIC FUNCTIONS
 // ****************************************************************************************************************************************************
+/// Simple methods for PreChargeState to indicate status
+impl PreChargeState {
+    /// Check whether the pre charge state is generally faulted
+    pub fn is_faulted(&self) -> bool {
+        matches!(self, Self::Faulted(_))
+    }
+}
+
+impl AtomicPreChargeState {
+    /// Classic load fn for an atomic
+    #[inline]
+    pub fn load(&self) -> Option<PreChargeState> {
+        PreChargeState::decode_u8(self.0.load(Ordering::Acquire))
+    }
+}
+
 impl PreChargeCircuit {
     /// This function allows for the initialization of the struct, given that we only want this to be contstructed
     /// once, the `PreChargeCircuit` struct should live inside of a `StaticCell` or a `Mutex<RefCell<>>` initialized
@@ -125,9 +162,13 @@ impl PreChargeCircuit {
         }
     }
 
-    /// Function that checks the current state of the pre charge circuit
-    pub fn get_state(&self) -> &PreChargeState {
-        &self.state
+    /// Public facing fn so the ISR can call to update the atomic state of the `PreChargeCircuit`: `PRE_CHARGE_STATE`.
+    /// This way all internal state checks and changes happen fast but in the ISR we can call for an `.update_atomic()`
+    /// so the rest of the program knows the state.
+    ///
+    /// This is notably also the only location that the `PRE_CHARGE_STATE` sees a `.store()` method call
+    pub fn update_atomic(&self) {
+        PRE_CHARGE_STATE.store(self.state)
     }
 
     /// Function that boots up the pre charge
@@ -213,6 +254,67 @@ impl PreChargeCircuit {
 // # PRIVATE FUNCTIONS
 // ****************************************************************************************************************************************************
 //
+/// Simple methods for PreChargeState to indicate status
+impl PreChargeState {
+    /// Encodes the `PreChargeState` into a u8 so it can be stored in an atomic
+    #[inline(always)]
+    const fn encode_u8(&self) -> u8 {
+        match *self {
+            Self::FetOpenCharging => 0,
+            Self::FetOpenNotConverged => 1,
+            Self::FetOpenConverged => 2,
+            Self::FetClosed => 3,
+            Self::Faulted(fault) => {
+                0x80 | match fault {
+                    PreChargeFault::Timeout => 0,
+                    PreChargeFault::Ripple => 1,
+                    PreChargeFault::ImproperTrigger => 2,
+                }
+            }
+        }
+    }
+
+    /// Decodes a `u8` into a `PreChargeState`
+    ///
+    /// # Safety
+    /// The numbers being matches here need to match the numbers seen in `encode_u8`,
+    /// it would be safer to use constants for this but I dont want to gum up the module.
+    #[inline(always)]
+    fn decode_u8(num: u8) -> Option<PreChargeState> {
+        match num {
+            0 => Some(PreChargeState::FetOpenCharging),
+            1 => Some(PreChargeState::FetOpenNotConverged),
+            2 => Some(PreChargeState::FetOpenConverged),
+            3 => Some(PreChargeState::FetClosed),
+            0x80 => Some(PreChargeState::Faulted(PreChargeFault::Timeout)),
+            0x81 => Some(PreChargeState::Faulted(PreChargeFault::Ripple)),
+            0x82 => Some(PreChargeState::Faulted(PreChargeFault::ImproperTrigger)),
+            _ => None,
+        }
+    }
+}
+
+impl AtomicPreChargeState {
+    /// Classic initialization fn for an atomic
+    const fn new(state: PreChargeState) -> Self {
+        Self(AtomicU8::new(state.encode_u8()))
+    }
+
+    /// Store fn for atomic
+    ///
+    /// # Safety
+    /// This function is intentionally private such that only this module can change the global
+    /// `AtomicPreChargeState` state.
+    ///
+    /// Additionally, this function is checking that the state is not faulted before allowing for a change
+    #[inline]
+    fn store(&self, state: PreChargeState) {
+        if self.load().is_none_or(|s| !s.is_faulted()) {
+            self.0.store(state.encode_u8(), Ordering::Release);
+        }
+    }
+}
+
 impl PreChargeCircuit {
     /// Helper function to check:
     /// - Is the controller in the right state? `ControllerState::PreCharge`
@@ -222,6 +324,8 @@ impl PreChargeCircuit {
     #[inline]
     fn improper_trigger(&mut self) -> bool {
         if get_controller_state() != ControllerState::PreCharge {
+            //The store function is already preventing overwriting a fault which is why I don't bother
+            // filtering for a fault vs is_none
             self.state = PreChargeState::Faulted(PreChargeFault::ImproperTrigger);
             return true;
         } else if self.state.is_faulted() {
@@ -240,7 +344,7 @@ impl PreChargeCircuit {
             PreChargeState::FetOpenCharging
                 if self
                     .timer
-                    .is_some_and(|t| t.as_millis() >= THRESH_TIME_TO_PANIC_MS) =>
+                    .is_some_and(|t| t.elapsed().as_millis() >= THRESH_TIME_TO_PANIC_MS) =>
             {
                 self.state = PreChargeState::Faulted(PreChargeFault::Timeout);
                 return true;

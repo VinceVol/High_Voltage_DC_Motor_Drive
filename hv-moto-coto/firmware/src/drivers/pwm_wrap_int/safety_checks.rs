@@ -18,10 +18,8 @@ use embassy_sync::{
 };
 
 use crate::drivers::pwm_wrap_int::{
-    pre_charge::{finish_precharge, get_pre_chg_state, start_pre_chg, PreChargeState},
-    pwm_drive::h_bridge_dis_all,
-    safety_checks::ControllerState::NormalOp,
-    *,
+    pre_charge::PreChargeState, pwm_drive::h_bridge_dis_all,
+    safety_checks::ControllerState::NormalOp, *,
 };
 
 // ****************************************************************************************************************************************************
@@ -134,7 +132,8 @@ pub fn startup_controller() {
     h_bridge_dis_all(); //turn pwm fully off
 
     //Run the precharge fn
-    start_pre_chg();
+    // TODO
+    // start_pre_chg();
 
     //Update state
     set_cont_state(ControllerState::PreCharge);
@@ -146,21 +145,22 @@ pub fn startup_controller() {
 /// pub facing fn for transitioning from the precharge state to the normal operating state
 /// gets called furing `update_pre_charge(raw_hv)` in *pwm_wrap_int.rs* once the voltage converges
 pub fn set_controller_normal() {
-    if get_controller_state() == ControllerState::PreCharge
-        && get_pre_chg_state() == PreChargeState::FetOpenConverged
-    {
-        //attempt to conclude the precharge stage if it fails any reason latch into an
-        // error state
-        if finish_precharge().is_none() {
-            trig_controller_err(ControllerError::PreChargeError);
-            //important to return otherwise the trig_error
-            return;
-        }
+    //TODO
+    // if get_controller_state() == ControllerState::PreCharge
+    //     && get_pre_chg_state() == PreChargeState::FetOpenConverged
+    // {
+    //     //attempt to conclude the precharge stage if it fails any reason latch into an
+    //     // error state
+    //     if finish_precharge().is_none() {
+    //         trig_controller_err(ControllerError::PreChargeError);
+    //         //important to return otherwise the trig_error
+    //         return;
+    //     }
 
-        enable_drives();
-        let cur_dir = DIR_COMMAND.lock(|cell| *cell.borrow());
-        set_cont_state(NormalOp(cur_dir));
-    }
+    //     enable_drives();
+    //     let cur_dir = DIR_COMMAND.lock(|cell| *cell.borrow());
+    //     set_cont_state(NormalOp(cur_dir));
+    // }
 }
 
 /// This is a public fn for latching the controller into an error state

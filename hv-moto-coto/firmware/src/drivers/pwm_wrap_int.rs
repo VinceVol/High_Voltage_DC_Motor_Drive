@@ -1,4 +1,4 @@
-use core::cell::RefCell;
+use core::cell::{RefCell, UnsafeCell};
 
 use embassy_rp::gpio::Output;
 //Where we want to keep all the super fast stuff
@@ -9,6 +9,7 @@ use crate::{
     dbg_pin::debug_high,
     drivers::pwm_wrap_int::{
         adc_reader::{adc_read, adc_to_hv, adc_to_i},
+        pre_charge::PreChargeCircuit,
         pwm_drive::Direction,
         safety_checks::{check_current, check_high_volt, get_controller_state, ControllerState},
     },
@@ -22,6 +23,18 @@ pub mod pwm_drive;
 pub mod safety_checks;
 
 // ****************************************************************************************************************************************************
+// # TYPE DEFINITIONS
+// ****************************************************************************************************************************************************
+//
+/// Wrapper to place an ISR-only state machine in `static`.
+///
+/// # Safety
+/// Must only be initialized once before `PWM_IRQ_WRAP_0` is unmasked, and
+/// mutated exclusively from `PWM_IRQ_WRAP_0` (never re-entered on the same core).
+struct PreChgSlot(UnsafeCell<Option<PreChargeCircuit>>);
+unsafe impl Sync for PreChgSlot {}
+
+// ****************************************************************************************************************************************************
 // # GLOBAL VARIABLES
 // ****************************************************************************************************************************************************
 /// Mutex that directly controls the direction in the h bridge
@@ -30,6 +43,14 @@ pub static DIR_COMMAND: Mutex<CriticalSectionRawMutex, RefCell<Direction>> =
 
 /// Minimum pwm percent to get a full ADC read in
 pub static MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
+
+// ****************************************************************************************************************************************************
+// # LOCAL VARIABLES
+// ****************************************************************************************************************************************************
+//
+/// Local static mut of `PreChargeCircuit`, allowing us to have a struct contained within the `PWM_IRQ_WRAP_0` without the overhead of accessing
+/// a mutex every int cycle
+static PRE_CHARGE_SLOT: PreChgSlot = PreChgSlot(UnsafeCell::new(None));
 
 // ****************************************************************************************************************************************************
 // # INTERRUPT DEFINITION
@@ -46,6 +67,9 @@ pub static MIN_PWM_PCT: f32 = (2.5 / 100.0) * PWM_RANGE;
 fn PWM_IRQ_WRAP_0() {
     debug_high(8); //Monitor on scope time to read adc to time to react in the pid loop
 
+    // SAFETY: Pre Charge struct can only live here in the interrupt
+    let pre_charge_circuit = unsafe { &mut *PRE_CHARGE_SLOT.0.get() };
+
     // Read high priority adcs
     // Current Sense
     let adc_i_cnt = adc_read(adc_reader::AdcCh::Current);
@@ -58,7 +82,10 @@ fn PWM_IRQ_WRAP_0() {
     // Safety Checks
     match get_controller_state() {
         ControllerState::PreCharge => {
-            update_pre_charge(raw_hv);
+            if let Some(pcc) = pre_charge_circuit {
+                pcc.update(raw_hv);
+                pcc.update_atomic();
+            }
         }
         ControllerState::NormalOp(_) => {
             check_high_volt(raw_hv);
@@ -73,4 +100,21 @@ fn PWM_IRQ_WRAP_0() {
 
     // Reset the interrupt -- r in int'r'
     rp_pac::PWM.intr().write(|w| w.set_ch1(true));
+}
+
+// ****************************************************************************************************************************************************
+// # PUBLIC FUNCTIONS
+// ****************************************************************************************************************************************************
+//
+/// How we intialize the `PRE_CHARGE_SLOT` with the peripherals taken in main.
+/// if this is called more than once, `debug_assert` will panic
+pub fn init_pre_charge_slot(circuit: PreChargeCircuit) {
+    circuit.update_atomic();
+    // SAFETY: Called once in `main` before `PWM_IRQ_WRAP_0` is unmasked;
+    // no concurrent ISR or Core 1 access exists at this point.
+    unsafe {
+        let slot = &mut *PRE_CHARGE_SLOT.0.get();
+        debug_assert!(slot.is_none(), "PRE_CHARGE_SLOT initialized more than once");
+        *slot = Some(circuit);
+    }
 }
