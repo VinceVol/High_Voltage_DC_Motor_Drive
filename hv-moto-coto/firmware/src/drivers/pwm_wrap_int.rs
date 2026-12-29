@@ -9,7 +9,6 @@ use crate::{
     dbg_pin::debug_high,
     drivers::pwm_wrap_int::{
         adc_reader::{adc_read, adc_to_hv, adc_to_i},
-        pre_charge::update_pre_charge,
         pwm_drive::Direction,
         safety_checks::{check_current, check_high_volt, get_controller_state, ControllerState},
     },
@@ -17,10 +16,10 @@ use crate::{
 };
 
 pub mod adc_reader;
+pub mod pid;
 pub mod pre_charge;
 pub mod pwm_drive;
 pub mod safety_checks;
-pub mod pid;
 
 // ****************************************************************************************************************************************************
 // # GLOBAL VARIABLES

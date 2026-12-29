@@ -10,12 +10,7 @@
 //!
 //! Furthermore a few public facing functions are used to interface with opening and
 //! closing the fet
-use core::{
-    cell::RefCell,
-    sync::atomic::{AtomicU16, Ordering::Relaxed},
-};
 use embassy_rp::gpio::Output;
-use embassy_sync::blocking_mutex::{raw::CriticalSectionRawMutex, Mutex};
 use embassy_time::Instant;
 
 use crate::drivers::pwm_wrap_int::safety_checks::{
@@ -92,22 +87,6 @@ pub struct PreChargeCircuit {
 // ****************************************************************************************************************************************************
 // # LOCAL VARIABLES
 // ****************************************************************************************************************************************************
-/// This mutex represents the locally accessible state of the pre charge circuit
-/// We keep it local so that the rest of the program cannot write to the state
-static PRE_CHG_STATE: Mutex<CriticalSectionRawMutex, RefCell<PreChargeState>> =
-    Mutex::new(RefCell::new(PreChargeState::FetOpenNotConverged));
-
-/// ## FET CONTROL
-/// Mutex that directly controls the General Purpose Output *(GPO)* that turns on and off the precharge fet.
-/// we keep this local so that the only way to control this output is through exposed public fns.
-static PRE_CHG_FET_GPO: Mutex<CriticalSectionRawMutex, RefCell<Option<Output<'static>>>> =
-    Mutex::new(RefCell::new(None));
-
-/// ## THRESHOLDS TO PANIC
-/// Local timer to mark the start of the pre charge
-static TIME_STARTED: Mutex<CriticalSectionRawMutex, RefCell<Option<Instant>>> =
-    Mutex::new(RefCell::new(None));
-
 /// ### Timeout Fault
 /// How much time do we have to hit the `THRESH_VOLT_CHG`
 const THRESH_TIME_TO_PANIC_MS: u64 = 500;
@@ -217,16 +196,14 @@ impl PreChargeCircuit {
     pub fn finish_precharge(&mut self) -> Option<()> {
         if self.state == PreChargeState::FetOpenConverged {
             //Update state
-            PRE_CHG_STATE.lock(|cell| *cell.borrow_mut() = PreChargeState::FetClosed);
+            self.state = PreChargeState::FetClosed;
 
             //close actual fet to bypass precharge resistor
-            PRE_CHG_FET_GPO.lock(|cell| cell.borrow_mut().as_mut().unwrap().set_high());
+            self.fet.set_high();
             Some(())
         } else {
             //throw error if calling the finish precharge during the wrong state
-            PRE_CHG_STATE.lock(|cell| {
-                *cell.borrow_mut() = PreChargeState::Faulted(PreChargeFault::ImproperTrigger)
-            });
+            self.state = PreChargeState::Faulted(PreChargeFault::ImproperTrigger);
             None
         }
     }
@@ -261,15 +238,17 @@ impl PreChargeCircuit {
     fn timed_out(&mut self) -> bool {
         match self.state {
             PreChargeState::FetOpenCharging
-                if TIME_STARTED.lock(|cell| cell.borrow().unwrap().elapsed().as_millis())
-                    > THRESH_TIME_TO_PANIC_MS =>
+                if self
+                    .timer
+                    .is_some_and(|t| t.as_millis() >= THRESH_TIME_TO_PANIC_MS) =>
             {
                 self.state = PreChargeState::Faulted(PreChargeFault::Timeout);
                 return true;
             }
             PreChargeState::FetOpenNotConverged
-                if TIME_STARTED.lock(|cell| cell.borrow().unwrap().elapsed().as_millis())
-                    > RIPPLE_TIME_TO_PANIC_MS =>
+                if self
+                    .timer
+                    .is_some_and(|t| t.as_millis() >= RIPPLE_TIME_TO_PANIC_MS) =>
             {
                 self.state = PreChargeState::Faulted(PreChargeFault::Ripple);
                 return true;
