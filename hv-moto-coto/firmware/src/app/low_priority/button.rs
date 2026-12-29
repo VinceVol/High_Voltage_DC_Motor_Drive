@@ -3,7 +3,7 @@ use embassy_time::{Duration, Instant, Ticker, Timer};
 use modulino::Knob;
 //tasks related to interfacing with the rotary encoder/ button
 
-use crate::{app::bus_init::TwiDevice, BUTTON_SIGNAL};
+use crate::{app::low_priority::bus_init::TwiDevice, BUTTON_SIGNAL};
 
 const BUT_REF_MS: u64 = 10;
 const BUT_DBNC_MS: u64 = 200;

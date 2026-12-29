@@ -7,7 +7,7 @@ use embassy_sync::{
     blocking_mutex::raw::CriticalSectionRawMutex, mutex::Mutex, signal::Signal, watch::Watch,
 };
 
-use crate::app::button::ButtonSignal;
+use crate::app::low_priority::button::ButtonSignal;
 
 // ****************************************************************************************************************************************************
 // # MODULES
@@ -29,40 +29,65 @@ pub mod drivers {
     //!    3. Owning the precharge circuit
     //!    4. Owning PWM operation -- duty cycle -- dead time -- shut down
     //!
+    pub mod dbg_pin;
     pub mod pwm_wrap_int;
 }
 
 pub mod app {
-    //! **Low priority items running on an embassy executor**
+    //! Every module not operating at the hardware level lives here.
+    //! The exception to *not operating at the hardware level* lies with hardware control that's abstracted
+    //! through embassy.
     //!
-    //! # I2C Bus
-    //! Setup to run asynchronously -- coinciding with the embassy executor -- the i2c bus
-    //! holds the `button` and `display` modules whilst being initialized by the `bus_init` module.
+    //! # Example
+    //! ```
+    //! let pre_charge_gpio = Output::new(p.PIN_20, embassy_rp::gpio::Level::Low);
+    //! pre_charge_gpio.set_high();
+    //! ```
+    //! `.set_high()` is an embassy abstracted function and it is not necessary for its use to
+    //! dictate that the module should live in `drivers` even though it's doing things to hardware
     //!
-    //! ## Display
-    //! The display itself is a ssd1306 and uses the `manual_tune` module as an aid for going through
-    //! the tuning parameters of the motor. The `display` module itself contains all the methods that
-    //! create a cruddy GUI for the motor controller.
-    //!
-    //! # The Flash
-    //! The flash is being written and read in the `saved_param` module
-    //!
-    //! # Mesa
-    //! The `mesa` module holes all things related to communicating with *Linux CNC* or other controllers
-    //! through:
-    //!   1. GPIO for direction
-    //!   2. ADC for speed setpoint
-    //!
-    pub mod bus_init;
-    pub mod button;
-    // pub mod mesa;
-    // pub mod display;
-    // pub mod manual_tune;
-    // pub mod saved_param;
+    pub mod high_priority {
+        //! **High priority modules running at high speed but not directly controlling hardware**
+        //!
+        //! # Controller
+        //! The heart of it all! The controller module owns the overarching `ControllerState` in which every
+        //! other operation basis itself on
+        //!
+        //! # Pre-Charge Circuit
+        //! This module is responsible for telling the controller the `PreChargeState` and not allowing the board
+        //! to blow itself
+        pub mod controller;
+        pub mod pre_charge;
+    }
+    pub mod low_priority {
+        //! **Low priority items running on an embassy executor**
+        //!
+        //! # I2C Bus
+        //! Setup to run asynchronously -- coinciding with the embassy executor -- the i2c bus
+        //! holds the `button` and `display` modules whilst being initialized by the `bus_init` module.
+        //!
+        //! ## Display
+        //! The display itself is a ssd1306 and uses the `manual_tune` module as an aid for going through
+        //! the tuning parameters of the motor. The `display` module itself contains all the methods that
+        //! create a cruddy GUI for the motor controller.
+        //!
+        //! # The Flash
+        //! The flash is being written and read in the `saved_param` module
+        //!
+        //! # Mesa
+        //! The `mesa` module holes all things related to communicating with *Linux CNC* or other controllers
+        //! through:
+        //!   1. GPIO for direction
+        //!   2. ADC for speed setpoint
+        //!
+        pub mod bus_init;
+        pub mod button;
+        // pub mod mesa;
+        // pub mod display;
+        // pub mod manual_tune;
+        // pub mod saved_param;
+    }
 }
-
-//debug pin is how we can inline switch the gpio 8 pin on and off. Nicer to consolodate to a mod
-pub mod dbg_pin;
 
 // ****************************************************************************************************************************************************
 // # GLOBAL VARIABLES

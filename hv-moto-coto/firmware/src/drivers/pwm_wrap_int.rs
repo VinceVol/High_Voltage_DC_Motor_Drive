@@ -1,3 +1,5 @@
+//! This module is responsible for the pwm_wrap_int and what it is doing each cycle
+
 use core::cell::{RefCell, UnsafeCell};
 
 use embassy_rp::gpio::Output;
@@ -6,19 +8,22 @@ use embassy_sync::blocking_mutex::{raw::CriticalSectionRawMutex, Mutex};
 use rp_pac::interrupt;
 
 use crate::{
-    dbg_pin::debug_high,
-    drivers::pwm_wrap_int::{
-        adc_reader::{adc_read, adc_to_hv, adc_to_i},
-        pre_charge::PreChargeCircuit,
-        pwm_drive::Direction,
-        safety_checks::{check_current, check_high_volt, get_controller_state, ControllerState},
+    app::high_priority::pre_charge::PreChargeCircuit,
+    drivers::{
+        dbg_pin::debug_high,
+        pwm_wrap_int::{
+            adc_reader::{adc_read, adc_to_hv, adc_to_i},
+            pwm_drive::Direction,
+            safety_checks::{
+                check_current, check_high_volt, get_controller_state, ControllerState,
+            },
+        },
     },
     I_WATCH, PWM_RANGE, V_WATCH,
 };
 
 pub mod adc_reader;
 pub mod pid;
-pub mod pre_charge;
 pub mod pwm_drive;
 pub mod safety_checks;
 

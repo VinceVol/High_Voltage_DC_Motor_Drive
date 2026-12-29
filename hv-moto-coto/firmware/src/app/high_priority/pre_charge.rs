@@ -16,7 +16,8 @@ use embassy_rp::gpio::Output;
 use embassy_time::Instant;
 
 use crate::drivers::pwm_wrap_int::safety_checks::{
-    get_controller_state, set_controller_normal, trig_controller_err, ControllerState,
+    get_controller_state, set_controller_normal, trig_controller_err, ControllerError,
+    ControllerState,
 };
 
 // ****************************************************************************************************************************************************
@@ -205,13 +206,13 @@ impl PreChargeCircuit {
     pub fn update(&mut self, cur_hv: f32) {
         //improper_trigger() checks and updates the state accordingly
         if self.improper_trigger() {
-            trig_controller_err(super::safety_checks::ControllerError::PreChargeError);
+            trig_controller_err(ControllerError::PreChargeError);
             return;
         }
 
         //timed_out() checks and updates the state accordingly
         if self.timed_out() {
-            trig_controller_err(super::safety_checks::ControllerError::PreChargeError);
+            trig_controller_err(ControllerError::PreChargeError);
             return;
         }
 

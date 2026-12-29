@@ -17,10 +17,7 @@ use embassy_sync::{
     watch::Watch,
 };
 
-use crate::drivers::pwm_wrap_int::{
-    pre_charge::PreChargeState, pwm_drive::h_bridge_dis_all,
-    safety_checks::ControllerState::NormalOp, *,
-};
+use crate::drivers::pwm_wrap_int::{pwm_drive::h_bridge_dis_all, *};
 
 // ****************************************************************************************************************************************************
 // # TYPE DEFINITIONS
