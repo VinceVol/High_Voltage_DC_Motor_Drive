@@ -50,13 +50,17 @@ pub mod app {
         //! **High priority modules running at high speed but not directly controlling hardware**
         //!
         //! # Controller
-        //! The heart of it all! The controller module owns the overarching `ControllerState` in which every
+        //! The heart of it all! The controller module owns the overarching controller superstate in which every
         //! other operation basis itself on
         //!
         //! # Pre-Charge Circuit
         //! This module is responsible for telling the controller the `PreChargeState` and not allowing the board
         //! to blow itself
-        pub mod controller;
+        pub mod controller {
+            //! Controller module split by runner and superstate for testability
+            mod runner;
+            mod superstate;
+        }
         pub mod pre_charge;
     }
     pub mod low_priority {
