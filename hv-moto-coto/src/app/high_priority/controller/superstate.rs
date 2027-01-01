@@ -62,7 +62,7 @@ pub struct ControllerHSM {
 /// `ControllerHSM` actions for the runner wrapper -- this in itself is what allows
 /// for portability and testability of the HSM
 ///
-/// We use Option<bool> as it marks three states:
+/// We use `Option<bool>` as it marks three states:
 /// 1. Some(true): do this
 /// 2. Some(false): don't do this
 /// 3. None: ignore this

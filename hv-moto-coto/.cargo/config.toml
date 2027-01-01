@@ -1,6 +1,5 @@
 
 
-
 [build]
 # Set the default target to match the Cortex-M33 in the RP2350
 target = "thumbv8m.main-none-eabihf"
@@ -33,4 +32,3 @@ runner = "probe-rs run --chip RP2350 --protocol swd"
 
 [env]
 DEFMT_LOG = "debug" 
-
