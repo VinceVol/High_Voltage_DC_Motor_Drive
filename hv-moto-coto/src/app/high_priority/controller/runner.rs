@@ -2,8 +2,9 @@
 
 use embassy_rp::gpio::Output;
 
-use crate::app::high_priority::controller::superstate::{
-    ControllerActions, ControllerEvent, ControllerHSM,
+use crate::app::high_priority::{
+    controller::superstate::{ControllerActions, ControllerEvent, ControllerHSM, ControllerState},
+    pre_charge::hsm::PreChargeEvent,
 };
 
 // ****************************************************************************************************************************************************
@@ -16,15 +17,17 @@ use crate::app::high_priority::controller::superstate::{
 /// environment
 pub struct ControllerStepOutcome {
     /// PreCharge instruction
-    pub pre_charge: Option<bool>,
+    pub pre_charge: Option<PreChargeEvent>,
     //TODO lots of missing outcomes
 }
 /// This struct is a wrapper around the `ControllerHSM` that takes ownership of the controlled peripherals
-struct ControllerRunner {
+pub struct ControllerRunner {
     /// Owns the gpio that enables or disables the gate drives
     dr_en_fet: Output<'static>,
     /// Controller state that lives within the struct
     hsm: ControllerHSM,
+    /// Owns the most recent instruction (action)
+    instruction: ControllerActions,
 }
 
 // ****************************************************************************************************************************************************
@@ -32,7 +35,18 @@ struct ControllerRunner {
 // ****************************************************************************************************************************************************
 //
 impl ControllerRunner {
-    pub fn step(&mut self, event: ControllerEvent) -> ControllerStepOutcome {
+    /// Initialization function to be called in main to pass ownership of the output from
+    /// peripherals to the `ControllerRunner`
+    pub fn init(dr_en_fet: Output<'static>) -> Self {
+        Self {
+            dr_en_fet,
+            hsm: ControllerHSM::init(),
+            instruction: ControllerActions::default(),
+        }
+    }
+
+    /// Method called in the isr to update the `ControllerHSM` and `ControllerStepOutcome`
+    pub fn step(&mut self, event: ControllerEvent) {
         let actions = self.hsm.dispatch(event);
 
         // React to enable drive instructions
@@ -43,19 +57,16 @@ impl ControllerRunner {
                 self.dr_en_fet.set_low();
             }
         }
-        ControllerStepOutcome::from_actions(actions)
+        self.instruction = actions;
     }
-}
 
-// ****************************************************************************************************************************************************
-// # PRIVATE FUNCTIONS
-// ****************************************************************************************************************************************************
-//
-impl ControllerStepOutcome {
-    /// Helper fn to generate a `ControllerStepOutcome` from `ControllerActions`
-    fn from_actions(actions: ControllerActions) -> Self {
-        Self {
-            pre_charge: actions.pre_charge_active,
-        }
+    /// Runner state getter
+    pub fn get_state(&self) -> ControllerState {
+        self.hsm.get_state()
+    }
+
+    /// instruction getter
+    pub fn get_inst(&self) -> ControllerActions {
+        self.instruction
     }
 }

@@ -6,8 +6,11 @@ use defmt_rtt as _;
 use embassy_embedded_hal::shared_bus::asynch::i2c::I2cDevice;
 use embassy_rp::gpio::{Input, Output};
 use hv_moto_coto::{
-    drivers::pwm_wrap_int::{init_pre_charge_slot, pre_charge::PreChargeCircuit},
-    pwm_wrap_int::{pwm_drive::pwm_hard_init, safety_checks::startup_controller},
+    app::high_priority::controller::runner::ControllerRunner,
+    drivers::pwm_wrap_int::{
+        init_controller_slot, init_pre_charge_slot, pre_charge::PreChargeCircuit,
+    },
+    drivers::pwm_wrap_int::{pwm_drive::pwm_hard_init, safety_checks::startup_controller},
     *,
 };
 use panic_probe as _;
@@ -15,7 +18,7 @@ use panic_probe as _;
 use embassy_executor::Spawner;
 use embassy_time::{Duration, Timer};
 
-use hv_moto_coto::bus_init::{flash_init, i2c_init, spi_init};
+use hv_moto_coto::app::low_priority::bus_init::{flash_init, i2c_init, spi_init};
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
@@ -44,7 +47,10 @@ async fn main(spawner: Spawner) {
     init_pre_charge_slot(pre_charge_circuit);
 
     //Initialize controller
+    // SAFETY: dr_en_gpio must start low or we'll blow everything up
     let dr_en_gpio = Output::new(p.PIN_1, embassy_rp::gpio::Level::Low);
+    let controller_runner = ControllerRunner::init(dr_en_gpio);
+    init_controller_slot(controller_runner);
 
     //Initialize pwm -- _left and _right need to live on so the embassy initialized
     // pwm objects dont get dropped

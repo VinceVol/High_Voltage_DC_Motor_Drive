@@ -58,10 +58,14 @@ pub mod app {
         //! to blow itself
         pub mod controller {
             //! Controller module split by runner and superstate for testability
-            mod runner;
-            mod superstate;
+            pub mod runner;
+            pub mod superstate;
         }
-        pub mod pre_charge;
+        pub mod pre_charge {
+            //! pre_charge module split by runner and hsm for testability
+            pub mod hsm;
+            pub mod runner;
+        }
     }
     pub mod low_priority {
         //! **Low priority items running on an embassy executor**

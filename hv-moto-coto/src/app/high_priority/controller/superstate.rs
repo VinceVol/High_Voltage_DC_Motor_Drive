@@ -2,7 +2,7 @@
 
 use defmt::Format;
 
-use crate::app::high_priority::pre_charge::PreChargeState;
+use crate::app::high_priority::pre_charge::hsm::{PreChargeEvent, PreChargeState};
 
 // ****************************************************************************************************************************************************
 // # TYPE DEFINITIONS
@@ -66,12 +66,13 @@ pub struct ControllerHSM {
 /// 1. Some(true): do this
 /// 2. Some(false): don't do this
 /// 3. None: ignore this
+#[derive(Copy, Clone)]
 pub struct ControllerActions {
     /// Enable the gate drives
     pub drive_en: Option<bool>,
     /// Start the pre-charge circuit when active and ignore it when inactive
-    pub pre_charge_active: Option<bool>,
-    /// Fault in the event commands givien
+    pub pre_charge_inst: Option<PreChargeEvent>,
+    /// Fault in the event commands givin
     pub event_fault: Option<bool>,
 }
 
@@ -80,6 +81,16 @@ pub struct ControllerActions {
 // ****************************************************************************************************************************************************
 //
 impl ControllerHSM {
+    ///Initialization function
+    pub fn init() -> Self {
+        Self {
+            state: ControllerState::StartUp,
+        }
+    }
+    /// state getter
+    pub fn get_state(&self) -> ControllerState {
+        self.state
+    }
     /// `dispatch` gets called by the runner
     pub fn dispatch(&mut self, event: ControllerEvent) -> ControllerActions {
         let mut actions = ControllerActions::default();
@@ -92,6 +103,7 @@ impl ControllerHSM {
             }
             (ControllerState::StartUp, ControllerEvent::StartPreCharge) => {
                 self.transition_to(ControllerState::PreCharge, &mut actions);
+                actions.pre_charge_inst = Some(PreChargeEvent::StartPreCharge)
             }
             (ControllerState::PreCharge, ControllerEvent::PreCharge(pcs)) => match pcs {
                 //Currently not doing anything extra with the precharge fault type
@@ -101,13 +113,12 @@ impl ControllerHSM {
                         &mut actions,
                     );
                 }
-                PreChargeState::FetClosed => {
+                PreChargeState::FetOpenConverged => {
                     self.transition_to(ControllerState::MotorTransient, &mut actions);
                     //context dependent action
-                    actions.pre_charge_active = Some(false);
+                    actions.pre_charge_inst = Some(PreChargeEvent::FinishPreCharge);
                 }
-                //only react to fault of fet_closed condition, the rest dont matter to the superstate
-                _ => (),
+                _ => actions.pre_charge_inst = Some(PreChargeEvent::CheckPreCharge),
             },
 
             //TODO -- dont allow for _ => () in final release here
@@ -133,7 +144,6 @@ impl ControllerHSM {
             }
             ControllerState::PreCharge => {
                 actions.drive_en = Some(false);
-                actions.pre_charge_active = Some(true);
                 self.state = ControllerState::PreCharge;
             }
             ControllerState::MotorTransient => {
@@ -156,7 +166,7 @@ impl Default for ControllerActions {
     fn default() -> Self {
         Self {
             drive_en: None,
-            pre_charge_active: None,
+            pre_charge_inst: None,
             event_fault: None,
         }
     }
